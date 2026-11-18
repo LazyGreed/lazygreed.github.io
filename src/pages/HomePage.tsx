@@ -1,0 +1,290 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { SeoHead } from '../components/SeoHead';
+import { EditorialContainer } from '../components/EditorialContainer';
+import { SectionHeading } from '../components/SectionHeading';
+import { HeroStatement } from '../components/HeroStatement';
+import { ProjectArtwork } from '../components/ProjectArtwork';
+import { ResearchGraph } from '../components/ResearchGraph';
+import { projects } from '../data/projects';
+import { fieldNotes } from '../data/notes';
+
+export function HomePage() {
+  const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const fintechOcr = projects.find((p) => p.slug === 'fintech-ocr')!;
+  const murmur = projects.find((p) => p.slug === 'murmur')!;
+  const pmm = projects.find((p) => p.slug === 'pmm')!;
+
+  return (
+    <>
+      <SeoHead path="/" />
+
+      {/* Section 01 — Monumental Hero */}
+      <HeroStatement />
+
+      {/* Section 02 — Selected Work (Asymmetric Editorial Showcase) */}
+      <section id="selected-work" className="scroll-mt-20 py-16 md:py-28">
+        <EditorialContainer>
+          <SectionHeading
+            label="01 / SELECTED WORK"
+            actionLabel={`All ${projects.length} projects`}
+            actionTo="/work"
+          />
+
+          {/* Featured #1: FinTech OCR (Dominant asymmetric feature block) */}
+          <article
+            onMouseEnter={() => setHoveredSlug(fintechOcr.slug)}
+            onMouseLeave={() => setHoveredSlug(null)}
+            className="mt-10 md:mt-14 border-b border-[#DCDDD5] pb-12 md:pb-16"
+          >
+            <Link
+              to={`/work/${fintechOcr.slug}`}
+              className="group grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center"
+            >
+              <div className="lg:col-span-5 flex flex-col justify-between">
+                <div>
+                  <div className="flex items-center gap-3 font-mono text-xs text-[#737775]">
+                    <span className="text-[#485BFF] font-medium">{fintechOcr.index}</span>
+                    <span aria-hidden="true">/</span>
+                    <span>{fintechOcr.category}</span>
+                  </div>
+
+                  <h3 className="mt-4 font-sans text-4xl sm:text-5xl font-bold tracking-[-0.035em] text-[#17191B] group-hover:text-[#485BFF] transition-colors duration-200">
+                    {fintechOcr.title}
+                  </h3>
+
+                  <p className="mt-4 text-base sm:text-lg leading-[1.6] text-[#17191B]">
+                    {fintechOcr.summary}
+                  </p>
+                </div>
+
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#DCDDD5] pt-4">
+                  <span className="font-mono text-xs text-[#737775]">
+                    {fintechOcr.statusLabel} · Khmer–English Pipeline
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-[0.06em] text-[#17191B] group-hover:text-[#485BFF] transition-colors">
+                    <span>Read Case Study</span>
+                    <ArrowUpRight
+                      className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                      aria-hidden="true"
+                    />
+                  </span>
+                </div>
+              </div>
+
+              <div className="lg:col-span-7 border border-[#DCDDD5] bg-[#EFEFE8]/45 p-4 sm:p-6 transition-transform duration-300 group-hover:-translate-y-0.5">
+                <ProjectArtwork
+                  type={fintechOcr.diagramType}
+                  isActive={hoveredSlug === fintechOcr.slug}
+                />
+              </div>
+            </Link>
+          </article>
+
+          {/* Featured #2 & #3: Murmur & PMM (Uniform, horizontally aligned pair) */}
+          <div className="mt-12 md:mt-14 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-10 lg:items-stretch">
+            {/* Murmur */}
+            <article
+              onMouseEnter={() => setHoveredSlug(murmur.slug)}
+              onMouseLeave={() => setHoveredSlug(null)}
+              className="border-b border-[#DCDDD5] pb-10 lg:border-b-0 lg:border-r lg:pr-10 lg:pb-0"
+            >
+              <Link to={`/work/${murmur.slug}`} className="group flex h-full flex-col">
+                <div className="border border-[#DCDDD5] bg-[#EFEFE8]/40 p-5 sm:p-6 h-[240px] sm:h-[260px] flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-0.5">
+                  <ProjectArtwork
+                    type={murmur.diagramType}
+                    isActive={hoveredSlug === murmur.slug}
+                    className="max-h-full w-full"
+                  />
+                </div>
+
+                <div className="mt-6 flex items-center gap-3 font-mono text-xs text-[#737775]">
+                  <span className="text-[#485BFF] font-medium">{murmur.index}</span>
+                  <span aria-hidden="true">/</span>
+                  <span>{murmur.category}</span>
+                </div>
+
+                <div className="mt-3 flex items-baseline justify-between gap-4">
+                  <h3 className="font-sans text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#17191B] group-hover:text-[#485BFF] transition-colors duration-200">
+                    {murmur.title}
+                  </h3>
+                  <ArrowUpRight
+                    className="h-5 w-5 shrink-0 text-[#737775] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#485BFF]"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <p className="mt-3 text-base leading-[1.6] text-[#17191B] max-w-[54ch]">
+                  {murmur.summary}
+                </p>
+              </Link>
+            </article>
+
+            {/* PMM */}
+            <article
+              onMouseEnter={() => setHoveredSlug(pmm.slug)}
+              onMouseLeave={() => setHoveredSlug(null)}
+            >
+              <Link to={`/work/${pmm.slug}`} className="group flex h-full flex-col">
+                <div className="border border-[#DCDDD5] bg-[#EFEFE8]/40 p-5 sm:p-6 h-[240px] sm:h-[260px] flex items-center justify-center transition-transform duration-300 group-hover:-translate-y-0.5">
+                  <ProjectArtwork
+                    type={pmm.diagramType}
+                    isActive={hoveredSlug === pmm.slug}
+                    className="max-h-full w-full"
+                  />
+                </div>
+
+                <div className="mt-6 flex items-center gap-3 font-mono text-xs text-[#737775]">
+                  <span className="text-[#485BFF] font-medium">{pmm.index}</span>
+                  <span aria-hidden="true">/</span>
+                  <span>{pmm.category}</span>
+                </div>
+
+                <div className="mt-3 flex items-baseline justify-between gap-4">
+                  <h3 className="font-sans text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#17191B] group-hover:text-[#485BFF] transition-colors duration-200">
+                    {pmm.title}
+                  </h3>
+                  <ArrowUpRight
+                    className="h-5 w-5 shrink-0 text-[#737775] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#485BFF]"
+                    aria-hidden="true"
+                  />
+                </div>
+
+                <p className="mt-3 text-base leading-[1.6] text-[#17191B] max-w-[54ch]">
+                  {pmm.summary}
+                </p>
+              </Link>
+            </article>
+          </div>
+        </EditorialContainer>
+      </section>
+
+      {/* Section 03 — Research Landscape */}
+      <section id="research-landscape" className="scroll-mt-20 py-16 md:py-28 border-t border-[#DCDDD5]">
+        <EditorialContainer>
+          <SectionHeading label="02 / RESEARCH LANDSCAPE" />
+          <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <h3 className="lg:col-span-6 editorial-headline font-sans text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#17191B]">
+              Where ideas become systems.
+            </h3>
+            <p className="lg:col-span-6 text-base leading-[1.6] text-[#737775] max-w-[60ch]">
+              An interactive map of the research areas I explore, the systems I&apos;ve built, and the connections between them.
+            </p>
+          </div>
+
+          <ResearchGraph />
+        </EditorialContainer>
+      </section>
+
+      {/* Section 04 — Selected Notes */}
+      <section id="field-notes" className="scroll-mt-20 py-16 md:py-28 border-t border-[#DCDDD5]">
+        <EditorialContainer>
+          <SectionHeading
+            label="03 / FIELD NOTES"
+            actionLabel="All Notes"
+            actionTo="/notes"
+          />
+
+          <div className="mt-4 divide-y divide-[#DCDDD5]">
+            {fieldNotes.map((note) => (
+              <article key={note.slug} className="py-7 md:py-9">
+                <Link
+                  to={`/notes/${note.slug}`}
+                  className="group grid grid-cols-1 gap-4 md:grid-cols-12 md:items-baseline"
+                >
+                  <div className="md:col-span-3 flex items-center gap-3 font-mono text-xs text-[#737775]">
+                    <span className="text-[#17191B]">{note.index}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{note.dateLabel || note.statusNote}</span>
+                  </div>
+
+                  <div className="md:col-span-6">
+                    <h3 className="font-sans text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#17191B] group-hover:text-[#485BFF] transition-colors duration-150">
+                      {note.title}
+                    </h3>
+                    <p className="mt-2 text-sm sm:text-base leading-[1.6] text-[#737775]">
+                      {note.summary}
+                    </p>
+                  </div>
+
+                  <div className="md:col-span-3 flex items-center justify-between md:justify-end gap-3">
+                    <span className="font-mono text-xs text-[#737775]">
+                      {note.category}
+                    </span>
+                    <ArrowUpRight
+                      className="h-4 w-4 shrink-0 text-[#737775] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#485BFF]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                </Link>
+              </article>
+            ))}
+          </div>
+        </EditorialContainer>
+      </section>
+
+      {/* Section 05 — About Preview */}
+      <section
+        id="about-preview"
+        className="scroll-mt-20 py-14 md:py-20 border-t border-[#DCDDD5]"
+      >
+        <EditorialContainer>
+          <SectionHeading
+            label="04 / ABOUT"
+            rightLabel="A LITTLE ABOUT ME"
+          />
+
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 md:mt-10 grid grid-cols-1 gap-7 lg:grid-cols-12 lg:gap-12"
+          >
+            <div className="lg:col-span-5">
+              <h3 className="editorial-headline max-w-[14ch] font-sans text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.03em] leading-[1.05] text-[#17191B]">
+                I follow questions into code.
+              </h3>
+            </div>
+
+            <div className="lg:col-span-7 space-y-5">
+              <div className="space-y-4 text-base sm:text-lg leading-[1.7] text-[#17191B] max-w-[60ch]">
+                <p>
+                  I&apos;m a software engineer exploring efficient machine learning, language technologies, and experimental developer tools.
+                </p>
+                <p>
+                  My work ranges from Khmer–English OCR to predictive memory experiments and AI-agent systems. I like turning questions into working prototypes, testing assumptions, and understanding why things succeed or fail.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-[#DCDDD5] pt-5 font-mono text-xs tracking-[0.08em] text-[#17191B]">
+                <span>LANGUAGE SYSTEMS</span>
+                <span className="text-[#485BFF]" aria-hidden="true">/</span>
+                <span>MODEL RESEARCH</span>
+                <span className="text-[#485BFF]" aria-hidden="true">/</span>
+                <span>DEVELOPER TOOLS</span>
+              </div>
+
+              <div className="pt-1">
+                <Link
+                  to="/about"
+                  className="group inline-flex items-center gap-1.5 font-sans text-sm sm:text-base font-semibold text-[#17191B] underline decoration-[#485BFF] underline-offset-4 hover:text-[#485BFF] transition-colors"
+                >
+                  <span>More about me</span>
+                  <ArrowUpRight
+                    className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    aria-hidden="true"
+                  />
+                </Link>
+              </div>
+            </div>
+          </motion.div>
+        </EditorialContainer>
+      </section>
+    </>
+  );
+}

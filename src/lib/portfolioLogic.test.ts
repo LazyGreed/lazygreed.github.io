@@ -1,0 +1,171 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {
+  computeLandscapeSelectionState,
+  computePmmTrajectory,
+  computePolarPoint,
+  estimateReadingMinutes,
+  extractTableOfContents,
+  filterNotes,
+  filterProjects,
+  getConnectedDisciplinesForProject,
+  getConnectedDomainsForProject,
+  getConnectedProjectsForDomain,
+  getDomainsForDiscipline,
+  getProjectsForDiscipline,
+  RESEARCH_PROCESS_STAGES,
+  searchCommandItems,
+} from './portfolioLogic';
+import { projects } from '../data/projects';
+import { fieldNotes } from '../data/notes';
+import {
+  researchDisciplines,
+  researchDomains,
+  researchEdges,
+} from '../data/researchGraph';
+
+test('filterProjects returns all 8 projects for "all" and filters accurately by domain', () => {
+  const all = filterProjects(projects, 'all');
+  assert.equal(all.length, 8);
+
+  const ocrProjects = filterProjects(projects, 'ocr');
+  assert.deepEqual(
+    ocrProjects.map((p) => p.slug),
+    ['fintech-ocr', 'ocr-foundry'],
+  );
+
+  const agentProjects = filterProjects(projects, 'agent-systems');
+  assert.deepEqual(
+    agentProjects.map((p) => p.slug),
+    ['murmur', 'albert'],
+  );
+});
+
+test('filterNotes filters notes by category or returns all', () => {
+  assert.equal(filterNotes(fieldNotes, 'all').length, fieldNotes.length);
+  const agentNotes = filterNotes(fieldNotes, 'Agent Systems');
+  assert.equal(agentNotes.length, 1);
+  assert.equal(agentNotes[0].slug, 'investigating-bounded-communication-between-ai-agents');
+});
+
+test('research graph lookup resolves bidirectional connections accurately', () => {
+  const sysProjects = getConnectedProjectsForDomain('systems-engineering', researchEdges, projects);
+  const slugs = sysProjects.map((entry) => entry.project.slug);
+  assert.ok(slugs.includes('fintech-ocr'));
+  assert.ok(slugs.includes('kanade'));
+  assert.ok(slugs.includes('khmer-asr'));
+
+  const ocrFoundryDomains = getConnectedDomainsForProject(
+    'ocr-foundry',
+    researchEdges,
+    researchDomains,
+  );
+  assert.deepEqual(
+    ocrFoundryDomains.map((entry) => entry.domain.id),
+    ['ocr', 'developer-tooling'],
+  );
+
+  const ocrFoundryProject = projects.find((p) => p.slug === 'ocr-foundry')!;
+  const ocrFoundryDisciplines = getConnectedDisciplinesForProject(
+    ocrFoundryProject,
+    researchDisciplines,
+  );
+  assert.deepEqual(
+    ocrFoundryDisciplines.map((d) => d.id),
+    ['language-perception', 'agents-tooling'],
+  );
+});
+
+test('discipline helpers and computeLandscapeSelectionState highlight connected nodes accurately', () => {
+  const langDomains = getDomainsForDiscipline('language-perception', researchDomains);
+  assert.deepEqual(
+    langDomains.map((d) => d.id),
+    ['ocr', 'speech-recognition', 'speech-synthesis'],
+  );
+
+  const memoryProjects = getProjectsForDiscipline('memory-learning', projects);
+  assert.deepEqual(
+    memoryProjects.map((p) => p.slug),
+    ['pmm'],
+  );
+
+  // Domain selection highlights connected projects and disciplines
+  const ocrState = computeLandscapeSelectionState(
+    { kind: 'domain', id: 'ocr' },
+    projects,
+    researchDomains,
+    researchEdges,
+  );
+  assert.ok(ocrState.activeDomainIds.has('ocr'));
+  assert.ok(ocrState.activeProjectSlugs.has('fintech-ocr'));
+  assert.ok(ocrState.activeProjectSlugs.has('ocr-foundry'));
+  assert.ok(!ocrState.activeProjectSlugs.has('pmm'));
+  assert.ok(ocrState.activeDisciplineIds.has('language-perception'));
+  assert.ok(ocrState.activeDisciplineIds.has('systems-engineering'));
+  assert.ok(ocrState.activeDisciplineIds.has('agents-tooling'));
+
+  // Project selection highlights all domains connected to that project
+  const foundryState = computeLandscapeSelectionState(
+    { kind: 'project', slug: 'ocr-foundry' },
+    projects,
+    researchDomains,
+    researchEdges,
+  );
+  assert.deepEqual(Array.from(foundryState.activeDomainIds).sort(), [
+    'developer-tooling',
+    'ocr',
+  ]);
+  assert.deepEqual(Array.from(foundryState.activeProjectSlugs), ['ocr-foundry']);
+  assert.deepEqual(Array.from(foundryState.activeDisciplineIds).sort(), [
+    'agents-tooling',
+    'language-perception',
+  ]);
+});
+
+test('extractTableOfContents and estimateReadingMinutes handle note blocks', () => {
+  const firstNote = fieldNotes[0];
+  const toc = extractTableOfContents(firstNote.blocks);
+  assert.ok(toc.length >= 2);
+  assert.equal(toc[0].id, 'geometry-of-stacked-clusters');
+
+  const minutes = estimateReadingMinutes(firstNote.blocks);
+  assert.ok(minutes >= 1);
+});
+
+test('computePmmTrajectory produces bounded deterministic state progression', () => {
+  const trajectory = computePmmTrajectory();
+  assert.equal(trajectory.length, 6);
+  // Step 2 is low-novelty noise, so writeGate should be noticeably lower than Step 1
+  assert.ok(trajectory[2].writeGate < trajectory[1].writeGate);
+  // All memory slots stay bounded within [0, 1]
+  for (const step of trajectory) {
+    for (const val of step.memorySlots) {
+      assert.ok(val >= 0 && val <= 1);
+    }
+  }
+});
+
+test('searchCommandItems matches projects, notes, and pages case-insensitively', () => {
+  const all = searchCommandItems('', projects, fieldNotes);
+  assert.equal(all.length, 4 + projects.length + fieldNotes.length);
+
+  const khmerResults = searchCommandItems('khmer', projects, fieldNotes);
+  assert.ok(khmerResults.some((item) => item.id === 'project-khmer-asr'));
+  assert.ok(khmerResults.some((item) => item.id === 'project-khmer-tts'));
+  assert.ok(khmerResults.some((item) => item.id === 'note-designing-efficient-khmer-ocr-architectures'));
+});
+
+test('RESEARCH_PROCESS_STAGES defines 5 ordered loop stages plus INSIGHT and computePolarPoint places top node accurately', () => {
+  const loopStages = RESEARCH_PROCESS_STAGES.filter((s) => s.id !== 'insight');
+  assert.deepEqual(
+    loopStages.map((s) => s.label),
+    ['QUESTION', 'MODEL', 'BUILD', 'TEST', 'REFINE'],
+  );
+  const insight = RESEARCH_PROCESS_STAGES.find((s) => s.id === 'insight');
+  assert.equal(insight?.label, 'INSIGHT');
+
+  const top = computePolarPoint(230, 176, 104, -90);
+  assert.equal(top.x, 230);
+  assert.equal(top.y, 72);
+});
+

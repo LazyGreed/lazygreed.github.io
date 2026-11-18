@@ -1,0 +1,6 @@
+{
+  "name": "Living Notebook — Independent Engineering & AI Research",
+  "description": "An experimental editorial portfolio and research notebook exploring intelligent systems, language technologies, and software engineering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
