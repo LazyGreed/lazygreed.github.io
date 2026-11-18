@@ -4,10 +4,10 @@ import { computePmmTrajectory } from '../../lib/portfolioLogic';
 import { TechnicalFigure } from '../TechnicalFigure';
 
 const SLOT_LABELS = [
-  'Slot 0 · Sequence Anchor',
-  'Slot 1 · Key Feature',
-  'Slot 2 · Local Noise',
-  'Slot 3 · Regime Shift',
+  'Ring Slot 0 · Opening 128ch Stride',
+  'Ring Slot 1 · Prior Context Stride',
+  'Ring Slot 2 · Local Filler Stride',
+  'Ring Slot 3 · Topic Shift Stride',
 ];
 
 export function PmmDiagram() {
@@ -18,8 +18,8 @@ export function PmmDiagram() {
   return (
     <TechnicalFigure
       figureNumber="FIG. 03.A"
-      kindLabel="Illustrative Simulation — Synthetic Toy Sequence"
-      caption="Conceptual step-through of how a predictive-gated recurrent state updates memory slots when encountering surprising vs. predictable tokens. Values shown are synthetic illustrative numbers, not trained model metrics."
+      kindLabel="Illustrative Simulation: Synthetic Toy Sequence (SSMMemoryModel Concept)"
+      caption="Illustrative toy-sequence step-through modeled after Remli-KM's SSMMemoryModel (read committed 128 x 64-d FP32 ring slots before writing completed 128-char document-absolute strides). Values are synthetic toy numbers, not trained model metrics."
     >
       {/* Sequence step controls */}
       <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DCDDD5] pb-4">
@@ -110,10 +110,10 @@ export function PmmDiagram() {
         <div className="lg:col-span-7 border border-[#DCDDD5] p-5">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#737775]">
-              Simulated Recurrent Memory Vector h_{current.step}
+              Simulated Ring Slot State (128x64-d Toy View, Step {current.step})
             </span>
             <span className="font-mono text-[10px] text-[#737775]">
-              [0.00 – 1.00]
+              [0.00 - 1.00]
             </span>
           </div>
 

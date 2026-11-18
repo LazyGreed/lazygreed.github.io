@@ -16,38 +16,38 @@ const STAGES: StageDef[] = [
   {
     id: 'preprocess',
     step: '01',
-    label: 'Preprocessing',
-    componentRole: 'Project Pipeline Stage: Page Normalization',
+    label: 'Preprocess / Orient',
+    componentRole: 'Conceptual Preview: Orientation & Page Normalization',
     explanation:
-      'Normalizes contrast, estimates subtle page skew, and preserves crisp stroke edges before detection so thin Khmer vowel marks do not merge with noise.',
-    boundaryNote: 'Conceptual preview: deskew angle alignment & luminance normalization.',
+      'Classifies document rotation (PP-LCNet_x1_0_doc_ori across 0/90/180/270 deg) and textline flips (PP-LCNet_x0_25_textline_ori across 0/180 deg) before line recognition.',
+    boundaryNote: 'Conceptual preview: orientation correction ahead of detection (--pdf reads embedded text layers).',
   },
   {
     id: 'detect',
     step: '02',
-    label: 'Text Detection',
-    componentRole: 'Project Pipeline Stage: Script-Aware Line Boxes',
+    label: 'Detect / Layout',
+    componentRole: 'Conceptual Preview: detector.onnx & PP-DocLayout',
     explanation:
-      'Locates text regions with asymmetric vertical padding tailored for stacked Khmer subscript consonants and upper diacritics alongside shorter Latin words.',
-    boundaryNote: 'Conceptual preview: vertical envelopes avoid clipping coeng subscripts.',
+      'Runs the packaged DB text-line detector (detector.onnx) alongside RT-DETR (PP-DocLayout_plus-L, L, V2, V3) or PicoDet (S, M) across 20-25 document categories.',
+    boundaryNote: 'Conceptual preview: DB line envelopes avoid clipping Khmer coeng subscripts and vowel signs.',
   },
   {
     id: 'recognize',
     step: '03',
-    label: 'Text Recognition',
-    componentRole: 'Project Pipeline Stage: Bilingual Sequence Decoder',
+    label: 'Recognize (v1-v6 CTC)',
+    componentRole: 'Conceptual Preview: inference_common.py Gateway',
     explanation:
-      'Decodes normalized line strips on CPU into Unicode sequences covering both Khmer orthographic clusters and interleaved English tokens.',
-    boundaryNote: 'Illustrative decoded text strings shown below (not a live OCR API call).',
+      'Routes .safetensors checkpoints to core.OCR and exported bundles to OnnxOCR across six CTC backbones (v1-v6, 320px width, /8 stride, greedy/beam/decoder decoding).',
+    boundaryNote: 'Conceptual preview: illustrative decoded stream shown below (not a live OCR call).',
   },
   {
     id: 'reconstruct',
     step: '04',
-    label: 'Document Reconstruction',
-    componentRole: 'Project Pipeline Stage: Reading Order & Blocks',
+    label: 'Structure & Export',
+    componentRole: 'Conceptual Preview: SLANet, XY-cut & AST',
     explanation:
-      'Groups decoded lines into logical paragraphs and multi-column reading paths so structured output preserves page hierarchy.',
-    boundaryNote: 'Conceptual preview: directed reading-order links [1] → [2] → [3].',
+      'Routes wired/wireless tables via PP-LCNet_x1_0_table_cls to SLANet/SLANeXt HTML heads, resolves pointer-head or XY-cut reading order, and emits Markdown, HTML, and typed JSON AST.',
+    boundaryNote: 'Conceptual preview: reading-order links [1] -> [2] -> [3] into Markdown/HTML/JSON AST.',
   },
 ];
 
@@ -58,8 +58,8 @@ export function FintechOcrDiagram() {
   return (
     <TechnicalFigure
       figureNumber="FIG. 01.A"
-      kindLabel="Interactive Pipeline Concept (Non-Live Illustration)"
-      caption="Conceptual walkthrough of FinTech OCR's four-stage document-understanding flow. Text boxes and overlays illustrate architectural boundaries rather than live inference output."
+      kindLabel="Interactive Pipeline Concept (Conceptual Preview)"
+      caption="Conceptual walkthrough of FinTech OCR's four-stage architecture (fintech_ocr/code/inference/inference_common.py and fintech_ocr/structure/). Overlays illustrate module boundaries rather than live inference output."
     >
       {/* Stage selector */}
       <div
@@ -124,7 +124,7 @@ export function FintechOcrDiagram() {
                   <line key={y} x1="34" y1={y} x2="446" y2={y} stroke="#485BFF" strokeDasharray="3 4" strokeWidth="0.8" />
                 ))}
                 <text x="36" y="34" fill="#485BFF" fontSize="9.5" fontFamily="IBM Plex Mono, monospace">
-                  DESKEW +0.4° · ADAPTIVE CONTRAST
+                  PP-LCNet_x1_0_doc_ori (0 deg) · textline_ori
                 </text>
               </g>
             )}
@@ -154,7 +154,7 @@ export function FintechOcrDiagram() {
               <>
                 <rect x="38" y="92" width="320" height="34" fill="#485BFF" fillOpacity="0.06" stroke="#485BFF" strokeWidth="1.25" />
                 <text x="364" y="112" fill="#485BFF" fontSize="9" fontFamily="IBM Plex Mono, monospace">
-                  +PAD_Y
+                  detector.onnx
                 </text>
               </>
             )}
@@ -164,14 +164,14 @@ export function FintechOcrDiagram() {
               ១. ការស្វែងរកប្លុកអក្សរ
             </text>
             <text x="44" y="186" fill="#737775" fontSize="11.5" fontFamily="IBM Plex Mono, monospace">
-              CPU-first inference path
+              core.OCR / OnnxOCR
             </text>
 
             <text x="256" y="164" fill="#17191B" fontSize="12.5" fontFamily="Instrument Sans, sans-serif">
               ២. លំដាប់ការអានអត្ថបទ
             </text>
             <text x="256" y="186" fill="#737775" fontSize="11.5" fontFamily="IBM Plex Mono, monospace">
-              Bilingual token stream
+              PP-DocLayout / SLANet
             </text>
 
             {activeStage === 'detect' && (
@@ -185,10 +185,10 @@ export function FintechOcrDiagram() {
               <g>
                 <rect x="38" y="212" width="400" height="38" fill="#17191B" />
                 <text x="48" y="229" fill="#F7F7F2" fontSize="9" fontFamily="IBM Plex Mono, monospace">
-                  ILLUSTRATIVE DECODED STREAM:
+                  ILLUSTRATIVE DECODED STREAM (v1-v6 CTC, 320px /8):
                 </text>
                 <text x="48" y="242" fill="#9EB0FF" fontSize="10" fontFamily="IBM Plex Mono, monospace">
-                  [KH] ការវិភាគរចនាសម្ព័ន្ធទំព័រ → [EN] CPU-first inference path
+                  [KH] ការវិភាគរចនាសម្ព័ន្ធទំព័រ -&gt; [EN] OnnxOCR / core.OCR
                 </text>
               </g>
             )}

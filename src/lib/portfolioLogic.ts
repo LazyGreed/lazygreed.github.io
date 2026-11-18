@@ -228,40 +228,40 @@ export interface PmmTokenInput {
 
 export const PMM_ILLUSTRATIVE_SEQUENCE: PmmTokenInput[] = [
   {
-    token: 't₀ [START]',
+    token: 'c0 [0..127]',
     novelty: 0.72,
     slotPattern: [0.85, 0.25, 0.15, 0.1],
-    note: 'Initial boundary cue triggers a strong write into Slot 0 (context anchor).',
+    note: 'Read runs first on empty ring (zero context); completed 128-char stride 0 writes Slot 0.',
   },
   {
-    token: 't₁ [KEY: A]',
+    token: 'c1 [128..255]',
     novelty: 0.88,
     slotPattern: [0.65, 0.92, 0.2, 0.15],
-    note: 'High prediction residual causes Slot 1 to encode the latent key feature.',
+    note: 'Positions read Slot 0 prior to writing mean-pooled key/value for stride 1 into Slot 1.',
   },
   {
-    token: 't₂ [noise]',
+    token: 'c2 [256..383]',
     novelty: 0.16,
     slotPattern: [0.1, 0.1, 0.9, 0.1],
-    note: 'Low surprise keeps the write gate closed; persistent slots remain largely intact.',
+    note: 'Illustrative low-novelty span; committed Slot 0 and Slot 1 remain queryable across chunk boundaries.',
   },
   {
-    token: 't₃ [noise]',
+    token: 'c3 [384..511]',
     novelty: 0.12,
     slotPattern: [0.05, 0.1, 0.85, 0.1],
-    note: 'Predictable filler yields low residual error; recurrent state preserves Slot 0 and Slot 1.',
+    note: 'End of 512-char state window: SSM state resets at boundary while ring slots persist across windows.',
   },
   {
-    token: 't₄ [SHIFT]',
+    token: 'c4 [512..639]',
     novelty: 0.81,
     slotPattern: [0.4, 0.65, 0.15, 0.95],
-    note: 'Regime transition spikes prediction error, activating Slot 3 while retaining Key A.',
+    note: 'Post-window stride reads earlier committed slots before writing stride 4 into Slot 3.',
   },
   {
-    token: 't₅ [QUERY: ?]',
+    token: 'c5 [640..767]',
     novelty: 0.54,
     slotPattern: [0.7, 0.9, 0.1, 0.75],
-    note: 'Query aligns with preserved Slot 1 & Slot 3 representations without re-reading raw history.',
+    note: 'Beyond-512 positions attend over committed 128 x 64-d FP32 ring slots via logit_fuse(ctx).',
   },
 ];
 

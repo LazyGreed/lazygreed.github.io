@@ -15,64 +15,70 @@ const ARCHITECTURE_NODES: Record<
   'ocr-foundry': [
     {
       id: 'synth',
-      label: '01 · Synthetic Cluster & Line Rendering',
-      role: 'Dataset Curation',
+      label: '01 · khocr_gen Rendering & Rust Core',
+      role: 'Synthesis & Layout',
       detail:
-        'Generates controlled Khmer, numeral, and bilingual text-line crops with canonical Unicode ordering.',
+        'Renders mixed Khmer/English spans and Pillow RAQM multilingual lines (--cluster-font-fallback), 28 augmentations with ISO 15924 script weights (Khmr 0.75, Latn 0.90), optional khocr-gen-core acceleration, and ocr-foundry layout warps.',
     },
     {
       id: 'validate',
-      label: '02 · Crop & Ground-Truth Verification',
+      label: '02 · Provenance & 12px Ink Guard',
       role: 'Data Integrity',
       detail:
-        'Audits bounding-box padding, font clipping, and label consistency before recognizer experiments run.',
+        'Enforces khmernormalizer plus NFC logical labels, measures glyph-ink height (12px guard), uses deterministic --seed N Python paths, and writes LMDB/PNG plus provenance.jsonl and metadata.jsonl (font_sha256, source_sha256).',
     },
     {
       id: 'inspect',
-      label: '03 · Stage-by-Stage Error Inspection',
-      role: 'Diagnostics',
+      label: '03 · Stdlib Offline Eval & real_doc_v1',
+      role: 'Benchmark Harness',
       detail:
-        'Compares predicted character sequences against ground-truth slices to isolate detector vs. recognizer faults.',
+        'evaluation.py and benchmark (freeze, verify, compare) score ID-matched external transcripts offline against the 103-line, 6-document real_doc_v1 suite and Tesseract 5.5.4 baseline.',
     },
   ],
   albert: [
     {
       id: 'intake',
-      label: '01 · Task Intake & Context Scope',
-      role: 'Orchestration Entry',
-      detail: 'Defines explicit inputs, repository boundaries, and expected artifacts before an agent runs.',
+      label: '01 · Albert Coordinator & Nora',
+      role: 'Scope & Investigation',
+      detail:
+        'Albert scopes observable acceptance, runs prerequisite checks, handles routine Git operations, and never edits code; Nora handles read-only investigation when concrete knowledge or contracts are missing.',
     },
     {
       id: 'dispatch',
-      label: '02 · Typed Tool Dispatch',
-      role: 'Execution Layer',
-      detail: 'Restricts tool calls to typed interfaces so intermediate steps stay inspectable and testable.',
+      label: '02 · Felix, Vera & Iris Subagents',
+      role: 'Native Harness Crew',
+      detail:
+        'Felix acts as the single writer per shared checkout and runs focused checks; Vera performs independent read-only diff review; Iris executes user-facing smoke and E2E checks without inventing passes.',
     },
     {
       id: 'verify',
-      label: '03 · Verification & Retry Gate',
-      role: 'Engineering Guardrail',
-      detail: 'Evaluates deterministic checks before accepting workflow transitions or emitting final output.',
+      label: '03 · ./install.sh & Recovery Cap',
+      role: 'Installer & Guardrails',
+      detail:
+        'Installs managed AGENTS.md/CLAUDE.md blocks and profiles into Pi 1.1.0+ and Claude Code (optional --with-web / --with-jev), enforces a two-round recovery/re-review cap, and marks absent checks NOT RUN.',
     },
   ],
   kanade: [
     {
       id: 'shell',
-      label: '01 · Desktop Surface',
-      role: 'User Interaction',
-      detail: 'Minimal keyboard-first interface designed to appear quickly without heavy runtime overhead.',
+      label: '01 · crates/runtime Wayland + Vulkan',
+      role: 'GPU Rendering Runtime',
+      detail:
+        'Custom Wayland layer-shell and Vulkan GPU runtime (crates/runtime/src/graphics/ shaders continuous.wgsl, passes.wgsl, quads.wgsl, shader.wgsl) paired with root crate shaders (src/blob.wgsl, src/pane.wgsl, src/shadow.wgsl), rendering strictly on content damage (1 frame/minute at Island Rest).',
     },
     {
       id: 'ipc',
-      label: '02 · System IPC Bridge',
-      role: 'OS Integration',
-      detail: 'Communicates with Linux desktop session services and window management conventions cleanly.',
+      label: '02 · Island, 20 Surfaces & Session Shell',
+      role: 'Desktop Interaction',
+      detail:
+        'Morphs across Rest, Compact, Split, Peek, Expanded, Satellites, and PipeWire Privacy cluster dots; hosts 20 Surfaces (Media, Launcher, Controls, Emoji, Clipboard, Capture, Wallpapers, Files, Auth), Banners, Desk, and Dock (crown/keystone/fold).',
     },
     {
       id: 'daemon',
-      label: '03 · Low-Footprint Runtime',
-      role: 'Process Lifecycle',
-      detail: 'Minimizes idle memory and CPU wakeups when running in the background.',
+      label: '03 · crates/lock & IPC CLI',
+      role: 'Lock & Compositor IPC',
+      detail:
+        'Dedicated-Wayland-connection PAM locker plus kanade sddm theme generator, targeting Arch Linux niri/Umbriel IPC sockets alongside kanade <verb|activity|ui|doctor> scripting.',
     },
   ],
   'khmer-asr': [
