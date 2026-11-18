@@ -55,13 +55,13 @@ export const aboutData: AboutData = {
       summary:
         'Building open-source systems and empirical studies across Khmer language tooling, recurrent memory, agent protocols, and Linux systems software. Work includes OCR Foundry / khocr-gen (multiprocess Khmer/English synthetic OCR pipeline with text-disjoint splits and Rust extensions), Khmer Decision Lab (Laya Multilingual intent classification with calibration, frozen-transfer tests, and paired group-bootstrap analysis), Kinetix (Rust LLM gateway with routing/fallback controls and resource-limited WebAssembly plugins), PMM, Murmur, Albert, Kanade, and Whisper/YOLOv8 Khmer audio and scene-text annotation pipelines.',
     },
-    {
-      period: 'May 2025 - Aug 2025',
-      title: 'Full-Stack Developer',
-      context: 'DirexPlay',
-      summary:
-        'Built RESTful APIs in Go alongside web interfaces with Bootstrap 5 and JavaScript, designed PostgreSQL schemas, SQL queries, and indexes, and implemented JWT authentication.',
-    },
+    // {
+    //   period: 'May 2025 - Aug 2025',
+    //   title: 'Full-Stack Developer',
+    //   context: 'DirexPlay',
+    //   summary:
+    //     'Built RESTful APIs in Go alongside web interfaces with Bootstrap 5 and JavaScript, designed PostgreSQL schemas, SQL queries, and indexes, and implemented JWT authentication.',
+    // },
     {
       period: '2023 - 2026',
       title: 'Bachelor of Computer Science',

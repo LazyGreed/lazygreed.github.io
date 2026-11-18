@@ -68,7 +68,7 @@ export function AboutPage() {
                 <p className="mt-3 text-sm leading-[1.6] text-[#737775]">
                   {aboutData.backgroundIntro}
                 </p>
-                <a
+                {/*<a
                   href="/Kosal_Seng_Resume.pdf"
                   target="_blank"
                   rel="noreferrer"
@@ -76,7 +76,7 @@ export function AboutPage() {
                 >
                   <span>Résumé (PDF)</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
+                </a>*/}
               </div>
 
               <div className="lg:col-span-8 divide-y divide-[#DCDDD5] border-t border-b border-[#DCDDD5]">
