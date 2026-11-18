@@ -39,30 +39,34 @@ export const aboutData: AboutData = {
     },
   ],
   backgroundIntro:
-    'This section is structured as an editable chronological record. Specific institutional affiliations, dates, and formal credentials can be updated in src/data/about.ts.',
+    'Chronological record of engineering roles, independent research, and academic training.',
   experience: [
     {
-      period: 'Current',
-      title: 'Independent AI Research & Systems Engineering',
-      context: 'Open-source & exploratory R&D',
+      period: 'Jan 2026 - Present',
+      title: 'Full-Stack Machine Learning Engineer',
+      context: 'Fintech Center of FSA',
       summary:
-        'Developing research prototypes across Khmer language technology (FinTech OCR, Khmer ASR, Khmer TTS), compact inter-agent debugging protocols (Murmur, Albert), predictive memory models (PMM), and Linux utilities (Kanade).',
+        'Developing full-stack AI portal and Khmer/English OCR workflows spanning synthetic data, PyTorch training, layout and table reconstruction, role-based access, and document review. Built across FinTech OCR (PyTorch, ONNX Runtime, optional Rust/PyO3), KhmerOCR API (FastAPI, ARQ, Redis/Valkey, PostgreSQL with separate general and GPU workers and page-based quotas), KhmerOCR Portal (Vue 3, TypeScript, Zod review and browser-generated exports), and AI Portal (Laravel, Inertia.js, Vue 3 admin panel integrated with FSA SSO).',
     },
     {
-      period: 'Editable Entry',
-      title: 'Education & Academic Background',
-      context: 'Configure in src/data/about.ts',
+      period: 'Ongoing',
+      title: 'Independent AI Research & Open-Source Engineering',
+      context: 'Open-Source & Exploratory R&D',
       summary:
-        'Add degree details, thesis topics, or relevant coursework here without modifying page layout components.',
-      isEditablePlaceholder: true,
+        'Building open-source systems and empirical studies across Khmer language tooling, recurrent memory, agent protocols, and Linux systems software. Work includes OCR Foundry / khocr-gen (multiprocess Khmer/English synthetic OCR pipeline with text-disjoint splits and Rust extensions), Khmer Decision Lab (Laya Multilingual intent classification with calibration, frozen-transfer tests, and paired group-bootstrap analysis), Kinetix (Rust LLM gateway with routing/fallback controls and resource-limited WebAssembly plugins), PMM, Murmur, Albert, Kanade, and Whisper/YOLOv8 Khmer audio and scene-text annotation pipelines.',
     },
     {
-      period: 'Editable Entry',
-      title: 'Prior Engineering Roles & Collaborations',
-      context: 'Configure in src/data/about.ts',
+      period: 'May 2025 - Aug 2025',
+      title: 'Full-Stack Developer',
+      context: 'DirexPlay',
       summary:
-        'Add past engineering teams, research labs, or notable shipped systems here when ready to publish.',
-      isEditablePlaceholder: true,
+        'Built RESTful APIs in Go alongside web interfaces with Bootstrap 5 and JavaScript, designed PostgreSQL schemas, SQL queries, and indexes, and implemented JWT authentication.',
+    },
+    {
+      period: '2023 - 2026',
+      title: 'Bachelor of Computer Science',
+      context: 'Cambodia Academy of Digital Technology',
+      summary: 'Specializing in Data Science.',
     },
   ],
   practiceGroups: [
