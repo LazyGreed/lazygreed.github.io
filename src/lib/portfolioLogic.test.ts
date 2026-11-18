@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createRequire } from 'node:module';
 import {
   computeLandscapeSelectionState,
   computePmmTrajectory,
@@ -167,5 +168,70 @@ test('RESEARCH_PROCESS_STAGES defines 5 ordered loop stages plus INSIGHT and com
   const top = computePolarPoint(230, 176, 104, -90);
   assert.equal(top.x, 230);
   assert.equal(top.y, 72);
+});
+
+test('vendored picomatch mitigates repeated extglob ReDoS bypasses while preserving standard globs', () => {
+  const require = createRequire(import.meta.url);
+  const picomatch = require('picomatch') as (glob: string) => (input: string) => boolean;
+
+  const inputs = [
+    'a'.repeat(36) + '/b',
+    'a'.repeat(36) + 'b',
+    '[a'.repeat(32) + '/',
+    '['.repeat(32) + '/',
+  ];
+  const adversarialPatterns = [
+    '+(*)',
+    '*(*)',
+    '+(*a)',
+    '*(*a)',
+    '+(a*)',
+    '+([a*)',
+    '*([a*)',
+    '+([[a]*)',
+    '+(a|[*a)',
+    '+(!(b))',
+    '+(+(a))',
+    '+(a+)',
+    '+(?(a))',
+    '+(a|?(b))',
+    '+(a?(b))',
+    '+()',
+    '+(a|)',
+  ];
+
+  for (const pattern of adversarialPatterns) {
+    const start = performance.now();
+    const isMatch = picomatch(pattern);
+    for (const input of inputs) {
+      assert.equal(isMatch(input), false);
+    }
+    const elapsedMs = performance.now() - start;
+    assert.ok(elapsedMs < 50, `Expected ${pattern} to finish in <50ms, took ${elapsedMs}ms`);
+  }
+
+  const tsxMatch = picomatch('src/**/*.tsx');
+  assert.equal(tsxMatch('src/pages/HomePage.tsx'), true);
+  assert.equal(tsxMatch('src/lib/portfolioLogic.ts'), false);
+
+  const extglobMatch = picomatch('+(foo|bar)');
+  assert.equal(extglobMatch('foobar'), true);
+  assert.equal(extglobMatch('baz'), false);
+
+  const starSeqMatch = picomatch('+(*(a)|*(b))');
+  assert.equal(starSeqMatch('abba'), true);
+  assert.equal(starSeqMatch('abc'), false);
+
+  const escapedStarMatch = picomatch('+(a\\*)');
+  assert.equal(escapedStarMatch('a*a*'), true);
+  assert.equal(escapedStarMatch('aa'), false);
+
+  const bracketStarMatch = picomatch('+(a[*])');
+  assert.equal(bracketStarMatch('a*a*'), true);
+  assert.equal(bracketStarMatch('aa'), false);
+
+  assert.equal(picomatch('+("[a*")')('[a*[a*'), true);
+  assert.equal(picomatch('+(a?.ts)')('aa.tsab.ts'), true);
+  assert.equal(picomatch('+(b|?.ts)')('ba.ts'), true);
 });
 
