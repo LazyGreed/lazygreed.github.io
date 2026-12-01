@@ -1,6 +1,8 @@
 import { FieldNote } from '../types/portfolio';
+import { recentNotes } from './recentNotes';
 
 export const fieldNotes: FieldNote[] = [
+  ...recentNotes,
   {
     slug: 'designing-efficient-khmer-ocr-architectures',
     index: 'N-01',

@@ -3,9 +3,9 @@ import { AboutData } from '../types/portfolio';
 export const aboutData: AboutData = {
   headline: 'Curiosity as an engineering discipline.',
   intro:
-    'I work as an independent software engineer and AI researcher, building small, inspectable systems to test hypotheses about language, memory, and machine agency. Most of my work begins with a concrete friction—a script that standard pipelines misread, an agent loop that wastes context, or a recurrent state whose behavior is easier to understand once implemented from scratch.',
+    'I am a machine learning engineer working across applied AI and empirical research, building inspectable systems to test hypotheses about language, memory, and machine agency. Most of my work begins with a concrete friction—a script that standard pipelines misread, an agent loop that wastes context, or a recurrent state whose behavior is easier to understand once implemented from scratch.',
   previewCopy:
-    'I am an independent software engineer and AI researcher focused on efficient machine learning, language technologies for underrepresented scripts, agent architectures, and open-source systems software. I build small working prototypes to investigate difficult questions directly.',
+    'I am a machine learning engineer focused on efficient machine learning, language technologies for underrepresented scripts, agent architectures, and open-source systems software. I build small working prototypes to investigate difficult questions directly.',
   explorationAreas: [
     {
       title: 'Machine Learning & Predictive Memory',
@@ -43,7 +43,7 @@ export const aboutData: AboutData = {
   experience: [
     {
       period: 'Jan 2026 - Present',
-      title: 'Full-Stack Machine Learning Engineer',
+      title: 'Machine Learning Engineer',
       context: 'Fintech Center of FSA',
       summary:
         'Developing full-stack AI portal and Khmer/English OCR workflows spanning synthetic data, PyTorch training, layout and table reconstruction, role-based access, and document review. Built across FinTech OCR (PyTorch, ONNX Runtime, optional Rust/PyO3), KhmerOCR API (FastAPI, ARQ, Redis/Valkey, PostgreSQL with separate general and GPU workers and page-based quotas), KhmerOCR Portal (Vue 3, TypeScript, Zod review and browser-generated exports), and AI Portal (Laravel, Inertia.js, Vue 3 admin panel integrated with FSA SSO).',
@@ -53,7 +53,7 @@ export const aboutData: AboutData = {
       title: 'Independent AI Research & Open-Source Engineering',
       context: 'Open-Source & Exploratory R&D',
       summary:
-        'Building open-source systems and empirical studies across Khmer language tooling, recurrent memory, agent protocols, and Linux systems software. Work includes OCR Foundry / khocr-gen (multiprocess Khmer/English synthetic OCR pipeline with text-disjoint splits and Rust extensions), Khmer Decision Lab (Laya Multilingual intent classification with calibration, frozen-transfer tests, and paired group-bootstrap analysis), Kinetix (Rust LLM gateway with routing/fallback controls and resource-limited WebAssembly plugins), PMM, Murmur, Albert, Kanade, and Whisper/YOLOv8 Khmer audio and scene-text annotation pipelines.',
+        'Building open-source systems and empirical studies across Khmer language tooling, recurrent memory, agent protocols, and Linux systems software. Work includes OCR Foundry / khocr-gen (multiprocess Khmer/English synthetic OCR pipeline with text-disjoint splits and Rust extensions), Khmer Decision Lab (Laya Multilingual intent classification with calibration, frozen-transfer tests, and paired group-bootstrap analysis), Kinetix (Rust LLM gateway with routing/fallback controls and resource-limited WebAssembly plugins), PMM, Murmur, Quintet (formerly Albert), Kanade, and Whisper/YOLOv8 Khmer audio and scene-text annotation pipelines.',
     },
     // {
     //   period: 'May 2025 - Aug 2025',
@@ -69,28 +69,9 @@ export const aboutData: AboutData = {
       summary: 'Specializing in Data Science.',
     },
   ],
-  practiceGroups: [
-    {
-      label: 'Languages & Runtimes',
-      items: ['Python', 'TypeScript', 'Rust / Systems C++', 'POSIX Shell'],
-    },
-    {
-      label: 'Machine Learning & Signals',
-      items: [
-        'PyTorch & ONNX Runtime',
-        'Sequence & Recurrent Modeling',
-        'Optical Character Recognition',
-        'Speech Acoustic & Prosody Pipelines',
-      ],
-    },
-    {
-      label: 'Systems & Tooling',
-      items: [
-        'Linux Desktop & IPC',
-        'Agent Workflow Orchestration',
-        'CPU-First Inference Optimization',
-        'Interactive Technical Visualization',
-      ],
-    },
+  researchPrinciples: [
+    { label: 'Evidence before claims', items: ['Define acceptance before training.', 'Use matched baselines and disjoint evaluation.', 'Report negative and inconclusive outcomes.'] },
+    { label: 'Efficiency by design', items: ['Treat parameters, latency and memory as budgets.', 'Prefer a deterministic rule when learning adds no value.', 'Validate inference on the intended hardware.'] },
+    { label: 'Systems that survive use', items: ['Build inspectable model and service boundaries.', 'Evaluate the complete user workflow.', 'Separate prototypes, validated results and deployment.'] },
   ],
 };

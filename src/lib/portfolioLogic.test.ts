@@ -25,28 +25,30 @@ import {
   researchEdges,
 } from '../data/researchGraph';
 
-test('filterProjects returns all 8 projects for "all" and filters accurately by domain', () => {
+test('filterProjects returns the full project archive for "all" and filters accurately by domain', () => {
   const all = filterProjects(projects, 'all');
-  assert.equal(all.length, 8);
+  assert.equal(all.length, projects.length);
+  assert.equal(all.length, 15);
 
   const ocrProjects = filterProjects(projects, 'ocr');
   assert.deepEqual(
     ocrProjects.map((p) => p.slug),
-    ['fintech-ocr', 'ocr-foundry'],
+    ['fintech-ocr', 'ocr-foundry', 'ftc-struct', 'khmerocr-portal'],
   );
 
   const agentProjects = filterProjects(projects, 'agent-systems');
   assert.deepEqual(
     agentProjects.map((p) => p.slug),
-    ['murmur', 'albert'],
+    ['murmur', 'albert', 'quintet'],
   );
 });
 
 test('filterNotes filters notes by category or returns all', () => {
   assert.equal(filterNotes(fieldNotes, 'all').length, fieldNotes.length);
   const agentNotes = filterNotes(fieldNotes, 'Agent Systems');
-  assert.equal(agentNotes.length, 1);
-  assert.equal(agentNotes[0].slug, 'investigating-bounded-communication-between-ai-agents');
+  assert.equal(agentNotes.length, 2);
+  assert.ok(agentNotes.some((note) => note.slug === 'investigating-bounded-communication-between-ai-agents'));
+  assert.ok(agentNotes.some((note) => note.slug === 'measuring-agent-coordination-overhead'));
 });
 
 test('research graph lookup resolves bidirectional connections accurately', () => {
@@ -87,7 +89,7 @@ test('discipline helpers and computeLandscapeSelectionState highlight connected 
   const memoryProjects = getProjectsForDiscipline('memory-learning', projects);
   assert.deepEqual(
     memoryProjects.map((p) => p.slug),
-    ['pmm'],
+    ['pmm', 'eidavyr', 'khmer-decision-lab'],
   );
 
   // Domain selection highlights connected projects and disciplines
@@ -124,7 +126,7 @@ test('discipline helpers and computeLandscapeSelectionState highlight connected 
 });
 
 test('extractTableOfContents and estimateReadingMinutes handle note blocks', () => {
-  const firstNote = fieldNotes[0];
+  const firstNote = fieldNotes.find((note) => note.slug === 'designing-efficient-khmer-ocr-architectures')!;
   const toc = extractTableOfContents(firstNote.blocks);
   assert.ok(toc.length >= 2);
   assert.equal(toc[0].id, 'geometry-of-stacked-clusters');
@@ -235,3 +237,16 @@ test('vendored picomatch mitigates repeated extglob ReDoS bypasses while preserv
   assert.equal(picomatch('+(b|?.ts)')('ba.ts'), true);
 });
 
+
+
+test('expanded archive has unique identities, complete graph coverage and valid note links', () => {
+  assert.equal(projects.length, new Set(projects.map((p) => p.slug)).size);
+  assert.equal(projects.length, new Set(projects.map((p) => p.index)).size);
+  assert.deepEqual(projects.flatMap((p) => p.featuredRank ? [p.featuredRank] : []).sort(), [1, 2, 3]);
+  assert.equal(fieldNotes.length, 9);
+  assert.equal(fieldNotes.length, new Set(fieldNotes.map((n) => n.slug)).size);
+  assert.equal(fieldNotes.length, new Set(fieldNotes.map((n) => n.index)).size);
+  for (const project of projects) for (const domain of project.domains) assert.ok(researchEdges.some((edge) => edge.toProjectSlug === project.slug && edge.from === domain));
+  for (const note of fieldNotes) for (const slug of note.relatedProjectSlugs) assert.ok(projects.some((p) => p.slug === slug), `${note.slug}: ${slug}`);
+  assert.equal(fieldNotes[0].slug, 'ftc-struct-geometry-first-document-ocr');
+});

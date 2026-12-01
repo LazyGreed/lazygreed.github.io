@@ -1,4 +1,5 @@
 import { Project } from '../types/portfolio';
+import { additionalProjects } from './additionalProjects';
 
 export const projects: Project[] = [
   {
@@ -9,9 +10,7 @@ export const projects: Project[] = [
     domains: ['ocr', 'systems-engineering'],
     disciplines: ['language-perception', 'systems-engineering'],
     featuredRank: 1,
-    repositoryUrl: 'https://github.com/LazyGreed/fintech-ocr',
-    repositoryNote: 'GitHub: LazyGreed/fintech-ocr (Apache-2.0)',
-    statusLabel: 'Open-Source Toolkit',
+    statusLabel: 'OCR Toolkit · restricted source',
     diagramType: 'fintech-ocr',
     summary:
       'End-to-end Python 3.12 (uv) OCR and document-structure toolkit for mixed Khmer and English documents across six CTC backbones, ONNX export, layout analysis, and optional Rust acceleration.',
@@ -107,7 +106,7 @@ def load_runtime(
     disciplines: ['language-perception', 'agents-tooling'],
     repositoryUrl: 'https://github.com/0x1d1e/ocr-foundry',
     repositoryNote: 'GitHub: 0x1d1e/ocr-foundry (MIT)',
-    statusLabel: 'PyPI Package (v0.2.1)',
+    statusLabel: 'Public Python Package',
     diagramType: 'ocr-foundry',
     summary:
       'Published MIT-licensed synthetic OCR dataset generator and offline benchmark harness (pip install ocr-foundry, v0.2.1) supporting Khmer/English per-span rendering, Pillow RAQM shaping, 28 augmentations, page composition, and stdlib-only evaluation.',
@@ -183,9 +182,6 @@ def _invalid_constant(value: str) -> None:
     category: 'AI Agents / Experimental Systems',
     domains: ['agent-systems', 'developer-tooling'],
     disciplines: ['agents-tooling'],
-    featuredRank: 2,
-    repositoryUrl: 'https://github.com/0x1d1e/murmur',
-    repositoryNote: 'GitHub: 0x1d1e/murmur (MIT)',
     statusLabel: 'Empirical Study & Pi Extension',
     diagramType: 'murmur',
     summary:
@@ -288,9 +284,6 @@ export function render(
     category: 'Machine Learning / Memory Research',
     domains: ['predictive-memory'],
     disciplines: ['memory-learning'],
-    featuredRank: 3,
-    repositoryUrl: 'https://github.com/0x1d1e/pmm',
-    repositoryNote: 'GitHub: 0x1d1e/pmm (MIT / Remli-KM)',
     statusLabel: 'Active Research (Remli-KM)',
     diagramType: 'pmm',
     summary:
@@ -353,13 +346,11 @@ export function render(
   {
     slug: 'albert',
     index: '05',
-    title: 'Albert',
+    title: 'Albert (legacy)',
     category: 'AI Agents / Workflow Engineering',
     domains: ['agent-systems', 'developer-tooling'],
     disciplines: ['agents-tooling'],
-    repositoryUrl: 'https://github.com/LazyGreed/albert',
-    repositoryNote: 'GitHub: LazyGreed/albert',
-    statusLabel: 'Open-Source Crew System',
+    statusLabel: 'Historical predecessor to Quintet',
     diagramType: 'albert',
     summary:
       'Multi-agent engineering crew ("One voice. Four workers. Your repository.") installed into Pi 1.1.0+ and Claude Code native subagents via ./install.sh without daemons, databases, or tmux.',
@@ -493,8 +484,6 @@ pub enum Surface {
     category: 'Speech Recognition / Language Technology',
     domains: ['speech-recognition', 'systems-engineering'],
     disciplines: ['language-perception', 'systems-engineering'],
-    repositoryUrl: 'https://github.com/0x1d1e/KhmerASR',
-    repositoryNote: 'GitHub · 0x1d1e/KhmerASR',
     statusLabel: 'Ongoing Research',
     diagramType: 'khmer-asr',
     summary:
@@ -545,8 +534,6 @@ pub enum Surface {
     category: 'Speech Synthesis / Language Technology',
     domains: ['speech-synthesis'],
     disciplines: ['language-perception'],
-    repositoryUrl: 'https://github.com/0x1d1e/KhmerTTS',
-    repositoryNote: 'GitHub · 0x1d1e/KhmerTTS',
     statusLabel: 'Ongoing Research',
     diagramType: 'khmer-tts',
     summary:
@@ -590,4 +577,5 @@ pub enum Surface {
       ],
     },
   },
+  ...additionalProjects,
 ];

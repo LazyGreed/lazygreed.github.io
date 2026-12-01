@@ -1,6 +1,6 @@
 {
-  "name": "Living Notebook — Independent Engineering & AI Research",
-  "description": "An experimental editorial portfolio and research notebook exploring intelligent systems, language technologies, and software engineering.",
+  "name": "Living Notebook — Machine Learning Engineering & AI Research",
+  "description": "Machine learning engineering portfolio and research notebook: efficient models, Khmer language technologies, document intelligence, and AI agents.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

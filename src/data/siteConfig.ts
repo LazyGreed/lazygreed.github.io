@@ -8,10 +8,10 @@ import { SiteConfig } from '../types/portfolio';
 export const siteConfig: SiteConfig = {
   name: 'Independent Research Notebook',
   wordmark: 'SK / 0x1d1e',
-  role: 'Independent Software Engineer & AI Researcher',
+  role: 'Machine Learning Engineer & AI Researcher',
   location: '', // Optional: e.g. 'Phnom Penh / Remote' — leave empty to omit
   shortBio:
-    'Exploring intelligent systems, language technologies, and experimental software through research and engineering.',
+    'Machine learning engineer building efficient models, Khmer language technologies, document intelligence, and evidence-led AI systems.',
   email: 'contact@kosal.dev',
   links: {
     githubPrimary: 'https://github.com/0x1d1e',
@@ -24,9 +24,9 @@ export const siteConfig: SiteConfig = {
   productionDomain: '', // Optional: e.g. 'https://yourdomain.org'
   seo: {
     titleTemplate: '%s — Living Notebook',
-    defaultTitle: 'Living Notebook — Independent Engineering & AI Research',
+    defaultTitle: 'Living Notebook — Machine Learning Engineering & AI Research',
     defaultDescription:
-      'Exploring intelligent systems, language technologies, and experimental software through research and engineering.',
+      'Machine learning engineer building efficient models, Khmer language technologies, document intelligence, and evidence-led AI systems.',
   },
   colophon:
     'Typeset in Instrument Sans, Instrument Serif, and IBM Plex Mono. Built with React, TypeScript, and original SVG/Canvas diagrams.',

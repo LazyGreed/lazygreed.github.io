@@ -89,7 +89,14 @@ export interface Project {
     | 'albert'
     | 'kanade'
     | 'khmer-asr'
-    | 'khmer-tts';
+    | 'khmer-tts'
+    | 'ftc-struct'
+    | 'quintet'
+    | 'khmerocr-portal'
+    | 'ai-portal'
+    | 'eidavyr'
+    | 'agyva'
+    | 'khmer-decision-lab';
   technicalFocus: string[];
   caseStudy: ProjectCaseStudy;
 }
@@ -155,7 +162,7 @@ export interface AboutData {
   }[];
   backgroundIntro: string;
   experience: ExperienceEntry[];
-  practiceGroups: {
+  researchPrinciples: {
     label: string;
     items: string[];
   }[];
