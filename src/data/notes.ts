@@ -6,10 +6,10 @@ const foundationalNotes: FieldNote[] = [
   {
     "slug": "designing-efficient-khmer-ocr-architectures",
     "index": "N-01",
-    "title": "Designing efficient Khmer OCR architectures",
+    "title": "Teaching a computer to read Khmer: inside an efficient OCR model",
     "category": "Language Technology / Vision",
     "statusNote": "Technical note · Dec 2026",
-    "summary": "How script geometry, the CTC time axis, and the inference budget determine the design of a Khmer–English line recognizer; a comparison of six FinTech OCR backbones.",
+    "summary": "Why reading Khmer is a different engineering problem from reading English, and how six recognition architectures balance image detail, sequence length and CPU inference cost.",
     "relatedProjectSlugs": [
       "fintech-ocr",
       "ocr-foundry",
@@ -18,37 +18,41 @@ const foundationalNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "An optical character recognizer does not see words or characters. It sees a raster array whose spatial arrangement must be converted into a sequence. That conversion is particularly consequential for Khmer. A visual cluster can contain a base consonant, one or more subscript consonants, dependent vowels, and upper or lower marks; the logical codepoint order is not simply a left-to-right walk through individual ink components. Khmer prose also generally does not mark every word boundary with a space. Mixing English with Khmer adds a different distribution of letter shapes, numeral forms, and baseline heights. The model must preserve fine vertical evidence without paying for unnecessarily large horizontal sequences."
+        "text": "Imagine photographing a page of Khmer text and asking a computer to turn it into editable words. For a person, the characters form a familiar line. For a model, that line is an array of colored pixels, with marks that sit above, below and around its consonants. Optical character recognition (OCR) must translate that two-dimensional arrangement into a correctly ordered text sequence. I built FinTech OCR to investigate this problem and to make accurate document processing practical on ordinary hardware. The design is useful beyond Khmer because it exposes a general question: where should a vision model spend its computation?"
       },
       {
         "type": "heading",
         "level": 2,
         "id": "geometry-of-stacked-clusters",
-        "text": "1. Preserve the evidence before recognizing it"
+        "text": "Why the shape of a Khmer line matters"
       },
       {
         "type": "paragraph",
-        "text": "Start with the crop. A recognizer cannot recover a subscript removed by an upstream bounding box. A crop margin chosen on Latin text can clip a Khmer upper vowel or the lower consonant stack. Conversely, expanding every crop indiscriminately can admit the next line and make the target ambiguous. The relevant unit is the complete visual line, not a fixed margin in source pixels. Detect geometry, preserve aspect ratio during normalization, and track whether an error persists when the identical recognizer receives a corrected crop."
+        "text": "Khmer consonants can carry dependent vowels and subscript consonants, forming visual clusters whose vertical extent is important. Unlike a simple row of isolated Latin letters, a Khmer line can have meaningful ink at several heights. The text's logical character order is not a direct left-to-right scan of those individual marks. English words embedded in Khmer text introduce yet another distribution of character shapes and heights."
+      },
+      {
+        "type": "paragraph",
+        "text": "Start by checking the cropped image rather than blaming the recognition network. A box that clips a subscript makes the intended text ambiguous. Enlarging every box is not a complete solution either, because a neighboring line may intrude. I separate reference crops from detector-produced crops to measure how much error begins before recognition. That comparison gives the next model change a specific purpose."
       },
       {
         "type": "diagram",
         "diagramKind": "ocr-pipeline",
         "figureNumber": "FIG. N1.1",
-        "caption": "Conceptual OCR pipeline: cropping, visual representation and sequence decoding. The crop must preserve the full glyph envelope."
-      },
-      {
-        "type": "paragraph",
-        "text": "This suggests an experimental decomposition: evaluate recognition on reference crops, recognition on predicted crops, and the gap between them. Annotate clipping separately from blur, low contrast, script confusion, and sequence truncation. Comparing these conditions prevents the recognition network from being blamed for missing input. For mixed-script text, report Khmer and Latin errors as well as the pooled metric; a favorable average can conceal systematic deletion of uncommon marks."
+        "caption": "Illustrative text-line envelopes: Khmer marks need vertical space around the base consonant."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "recognizer-design",
-        "text": "2. One recognizer interface, six architectures"
+        "text": "Six models, one recognition problem"
       },
       {
         "type": "paragraph",
-        "text": "FinTech OCR exposes six recognizers behind a shared training, evaluation, export and inference interface. The detector is a separate bundled ONNX component, not one of the numbered backbones. The alternatives change the visual mixer and decoder capacity while keeping comparable output contracts. The source reference reports the following approximate parameter counts with a small Khmer–English vocabulary; actual counts depend on configuration, vocabulary and whether training-only heads are included."
+        "text": "The toolkit has six interchangeable neural recognition backbones, the part of a model that converts a line image into useful features. Some reuse established PaddleOCR model families; the sixth is an original compact convolutional design. The line detector remains a separate component. Each recognizer uses the same overall training and inference interface, so changing the backbone need not change the whole application."
+      },
+      {
+        "type": "paragraph",
+        "text": "Version 6 uses a grayscale input window of 96 pixels, a convolutional stem, grouped attention across image rows, and depthwise convolution blocks with squeeze-and-excitation. Those blocks learn visual patterns while limiting the number of operations. A small vocabulary gives a roughly 1.25M-parameter inference model. This is a configuration-specific size, not proof that the compact version is the most accurate. The table and figure compare footprint, not recognition quality."
       },
       {
         "type": "table",
@@ -90,10 +94,6 @@ const foundationalNotes: FieldNote[] = [
             "1.25M including head"
           ]
         ]
-      },
-      {
-        "type": "paragraph",
-        "text": "Version 6 is a compact CPU-oriented recognizer with a convolutional stem, grouped row attention, depthwise squeeze-and-excitation blocks and a CTC output. Its documented input height is 96 pixels; the default width stride is eight. The architecture emphasizes local feature extraction and a small representation instead of a large general-purpose sequence model. This is a design trade-off, not proof that v6 wins against every other backbone on hard photographs or arbitrary scripts."
       },
       {
         "type": "chart",
@@ -148,16 +148,20 @@ const foundationalNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "sequence-budget",
-        "text": "3. The time-axis constraint"
+        "text": "Turn visual features into the right number of text steps"
+      },
+      {
+        "type": "paragraph",
+        "text": "A recognizer reduces the width of its image to a sequence of feature vectors. If it compresses that sequence too aggressively, it may leave fewer positions than are needed to emit the reference text. CTC uses an extra blank label and merges repeated adjacent predictions, so a target with consecutive identical characters needs additional blank-separated time steps."
+      },
+      {
+        "type": "paragraph",
+        "text": "This creates a design constraint: preserve enough horizontal steps to express the chosen text representation while retaining vertical detail for Khmer marks. A larger crop alone does not guarantee a useful time axis. Report impossible alignments and errors by text length, and compare tokenization with the same normalized references."
       },
       {
         "type": "math",
         "formula": "T ≈ floor(W / s);   T ≥ U + R",
         "caption": "For a CTC target of U tokens containing R adjacent repeated-token pairs, enough time steps must remain to express repetitions separated by blanks. Padding and exact layer geometry can change the realized T."
-      },
-      {
-        "type": "paragraph",
-        "text": "CTC marginalizes over alignments that collapse to the target sequence. Its output length is bounded by the time axis, so overly aggressive horizontal downsampling can make some labels impossible to align regardless of the training data. The target length must be evaluated in the chosen tokenization, not visual glyph count. Vertical resolution and horizontal sequence length are related through resizing, but need not be spent equally. With Khmer, preserving vertical distinctions is useful even when a modest horizontal stride suffices. Training should record impossible alignments and per-length error rather than hiding them in a corpus-wide CER."
       },
       {
         "type": "flow",
@@ -188,11 +192,15 @@ const foundationalNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "cpu-first-constraints",
-        "text": "4. Design for the target runtime"
+        "text": "What makes a small model fast in practice?"
       },
       {
         "type": "paragraph",
-        "text": "A CPU-oriented deployment needs more than a small checkpoint. Convolution shape, tensor layout, padding, thread count, runtime initialization, memory allocation, vocabulary projection and the detector all contribute to end-to-end latency. A larger output vocabulary can make the final projection dominate the parameters of a compact backbone. The useful experiment holds the image geometry, decoder, vocabulary and timing boundaries constant, then compares parameter count, resident memory, single-line latency and throughput across realistic line lengths."
+        "text": "A checkpoint with fewer learned weights can still run slowly. Tensor shapes, image resizing, padding, CPU thread count, the final vocabulary projection and the runtime itself affect latency and memory. A vocabulary with thousands of extra classes can make the output layer dominate the footprint of a small backbone. I therefore treat the complete inference path as the unit of measurement, not a single convolution."
+      },
+      {
+        "type": "paragraph",
+        "text": "To compare alternatives, hold the line image, output vocabulary and decoding method constant. Measure single-line processing time, batch throughput, memory and cold start separately. Export a selected model to ONNX, a portable neural-network representation, and check whether the exported program reproduces the original predictions before treating the two as interchangeable."
       },
       {
         "type": "list",
@@ -207,35 +215,69 @@ const foundationalNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "evaluation",
-        "text": "5. What remains a research question"
+        "text": "How to tell whether an OCR improvement is real"
       },
       {
         "type": "paragraph",
-        "text": "The most interesting improvements are not necessarily another backbone. Learned channel compression, better crop geometry and script-aware decoding each address different failure modes. A grayscale model cannot reconstruct chromatic distinctions erased by preprocessing; a language decoder cannot manufacture acoustic or visual evidence absent from the logits. Any improvement should be tested against the relevant simple control at matched compute. The companion FTC-Struct study applies the same principle at page level by separating proposals, classification, tables and reading order. No model-version table substitutes for a frozen multilingual accuracy benchmark."
+        "text": "A useful evaluation counts missing, inserted and substituted characters against the intended transcript. It should also show which scripts and capture conditions are difficult. A pooled score may improve even while the model systematically deletes rare Khmer signs. Measure Khmer, English and mixed-language lines; inspect examples of crop clipping, blur, long sequences and unfamiliar fonts separately."
+      },
+      {
+        "type": "math",
+        "formula": "CER = (S + D + I) / N",
+        "caption": "S = substitutions, D = deletions, I = insertions, N = characters in the reference. Lower is better; CER can exceed 100% when insertions are numerous."
+      },
+      {
+        "type": "paragraph",
+        "text": "The next experiment follows the measured cause of failure. Better cropping, more effective use of color, language-aware decoding and a different neural backbone solve different problems. FTC-Struct extends this idea from a line to the whole page: assess region proposals, semantic classification, tables and reading order independently. The six-model interface makes those controlled comparisons possible without implying that every architecture is ready for every script."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "FinTech OCR model-version reference: https://github.com/LazyGreed/fintech-ocr/blob/main/docs/MODEL_VERSIONS.md (restricted repository; counts are configuration-specific)."
+        "text": "FinTech OCR recognition architecture and inference documentation, reviewed 1 December 2026. The implementation is not public; the architecture and configuration-specific counts needed to interpret this article are described above."
       },
       {
         "id": "2",
-        "text": "OCR Foundry: https://github.com/0x1d1e/ocr-foundry. See the synthetic data note for evaluation separation."
+        "text": "OCR Foundry, public source and dataset-generation documentation.",
+        "url": "https://github.com/0x1d1e/ocr-foundry"
       },
       {
         "id": "3",
-        "text": "Graves et al., Connectionist Temporal Classification (2006): https://www.cs.toronto.edu/~graves/icml_2006.pdf."
+        "text": "Graves et al. (2006), Connectionist Temporal Classification: the original method for labeling unsegmented sequences.",
+        "url": "https://www.cs.toronto.edu/~graves/icml_2006.pdf"
+      }
+    ],
+    "keyTakeaways": [
+      "Preserve the complete visual evidence before asking a model to recognize it.",
+      "Compare six recognition designs through a shared interface; the compact v6 model has about 1.25 million parameters including a small-vocabulary head.",
+      "Measure text accuracy and runtime independently, on both clean and difficult documents."
+    ],
+    "terms": [
+      {
+        "term": "OCR",
+        "definition": "Optical character recognition: converting text in images into machine-readable characters."
+      },
+      {
+        "term": "CTC",
+        "definition": "Connectionist temporal classification: a training and decoding method that aligns an input sequence with text without requiring per-character positions."
+      },
+      {
+        "term": "Parameter",
+        "definition": "A learned number in a neural network; parameter count estimates model size, not necessarily speed or accuracy."
+      },
+      {
+        "term": "CER",
+        "definition": "Character error rate, the number of editing operations needed to transform a prediction into its reference, divided by reference length."
       }
     ]
   },
   {
     "slug": "investigating-bounded-communication-between-ai-agents",
     "index": "N-02",
-    "title": "Investigating bounded communication between AI agents",
+    "title": "Do two AI coding agents fix bugs better than one?",
     "category": "Agent Systems",
     "statusNote": "Research report · Dec 2026",
-    "summary": "Murmur's byte-budgeted debugger-to-fixer experiments, why structured handoffs did not establish a repair-quality benefit, and what the null result tells us.",
+    "summary": "Murmur separates diagnosis from repair and tests whether a small structured message improves software fixes, rather than assuming that multi-agent collaboration is beneficial.",
     "relatedProjectSlugs": [
       "murmur",
       "quintet"
@@ -243,17 +285,21 @@ const foundationalNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "Multi-agent repair looks attractive when debugging and patching are different cognitive jobs. A debugger can investigate a large diagnostic trace while a fixer concentrates on a bounded modification. However, adding an agent also adds a call, a communication channel, and a new source of error. The useful question is not whether two agents can solve a task; a single agent may already solve it. The question is whether the additional information transferred from diagnosis increases the probability of a correct repair enough to justify its cost."
+        "text": "Imagine an AI coding assistant receiving a failed test. Should it repair the code directly, or should another AI first diagnose the problem and pass along a short report? The second option sounds more organized, but every extra model call costs time and computation. I designed Murmur to test whether the information exchanged by two agents actually improves the final patch. The experiment is deliberately small enough to control: a debugger sees more evidence, a fixer receives a restricted view, and hidden software tests determine the result."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "isolation-as-clarity",
-        "text": "1. Turn coordination into an experiment"
+        "text": "Design the experiment so the answer is testable"
       },
       {
         "type": "paragraph",
-        "text": "Murmur operationalizes the question through a controlled debugger-to-fixer boundary. The diagnoser receives a buggy module and the failing diagnostic output. The isolated fixer receives the source and, depending on the arm, a bounded handoff. It cannot independently consult the debugger's tools, raw trace or conversation. Candidate JavaScript repairs are evaluated against hidden tests in an isolated sandbox. This keeps the evaluation focused on repair quality rather than whether the debugger's narrative sounds convincing."
+        "text": "Murmur gives the debugger the buggy JavaScript source and the diagnostic output. The fixer receives only the source and whichever message its assigned condition allows. It cannot search the debugger's history, inspect the raw trace or independently retrieve the withheld test cases. Candidate patches run in an isolated environment. A patch succeeds because it passes hidden tests, not because its explanation sounds credible."
+      },
+      {
+        "type": "paragraph",
+        "text": "This separation matters because an agent with unrestricted tools could rediscover the missing information, making it impossible to tell whether the handoff helped. The experiment controls access to information as well as message format."
       },
       {
         "type": "diagram",
@@ -265,11 +311,15 @@ const foundationalNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "channel",
-        "text": "2. What exactly crosses the boundary?"
+        "text": "What can fit in a two-kilobyte diagnosis?"
       },
       {
         "type": "paragraph",
-        "text": "The channel budget is 2,048 UTF-8 bytes rather than a fixed number of words or provider tokens. Prose and structured messages can have different tokenization costs even at equal bytes. The structured arm uses five keys, while the English arm asks the child to write prose directly. The format provides a contract for parsing; it does not establish that the content is accurate or sufficiently informative."
+        "text": "The communication limit is 2,048 UTF-8 bytes, not 2,048 tokens. The structured message has five fields: the failure category, the likely location, supporting evidence, uncertainty and constraints on the fix. A prose version can communicate the same idea without field names. A blank structured version keeps the shape but removes useful content, testing whether the format itself changes behavior."
+      },
+      {
+        "type": "paragraph",
+        "text": "The runner checks format and byte size before the message is delivered. It rejects oversized or empty content rather than cutting off a decisive clue silently. Provider-native JSON validation can ensure that required fields exist, but a correctly structured message may still exceed the independent byte cap."
       },
       {
         "type": "code",
@@ -278,14 +328,18 @@ const foundationalNotes: FieldNote[] = [
         "code": "type Handoff = {\n  failure_class: string;\n  locus: string;\n  evidence: string;\n  uncertainty: string;\n  constraints: string;\n};\n// Serialize, count UTF-8 bytes, validate, then deliver."
       },
       {
-        "type": "paragraph",
-        "text": "A blank structured arm provides the same shape without meaningful content. Comparing it with a substantive diagnosis helps distinguish the informational effect from the framing effect of receiving a message. Strict provider-native JSON schema can remove missing or malformed keys, but it does not enforce an independent byte budget. A robust runner must reject invalid payloads rather than silently truncating evidence and pretending the arms remain comparable."
-      },
-      {
         "type": "heading",
         "level": 2,
         "id": "findings",
-        "text": "3. The repair-quality result was null"
+        "text": "The extra diagnosis did not establish a repair advantage"
+      },
+      {
+        "type": "paragraph",
+        "text": "The retry-controlled evaluation repeats the same task blocks across the comparison conditions. Source-only repair resolved 10 of 12 blocks, structured repair resolved nine, and the blank structured message resolved ten. These outcomes matter because they do not reward an impressive-looking report that fails to improve the actual code."
+      },
+      {
+        "type": "paragraph",
+        "text": "A harder subset was selected because the source-only screen had previously failed. In that separate test, source-only first attempts resolved eight of 12 blocks, while structured and blank messages each resolved seven. Allowing source-only up to three attempts resolved ten blocks. Neither comparison establishes a ranking that generalizes to all software tasks; both constrain the tested communication hypothesis."
       },
       {
         "type": "table",
@@ -316,10 +370,6 @@ const foundationalNotes: FieldNote[] = [
             "—"
           ]
         ]
-      },
-      {
-        "type": "paragraph",
-        "text": "The repair-quality track closed on 17 November 2026 without an established ordering. In the conditional hard stratum, selected because the source-only screen had failed, the structured handoff still did not meet the preregistered improvement rule. The blank arm was not measurably worse than receiving a meaningful diagnosis under the tested settings. This is a counterexample to assuming a narrow information channel is automatically helpful. It does not demonstrate that diagnosis never helps, or that English and JSON are universally equivalent."
       },
       {
         "type": "chart",
@@ -375,15 +425,15 @@ const foundationalNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "overhead",
-        "text": "4. The distinction between valid messages and useful messages"
+        "text": "A well-formed message is not necessarily a valuable message"
       },
       {
         "type": "paragraph",
-        "text": "The 18 November prompt-accounting ladder separated authored debugger-prompt overhead from repair quality. Across 12 task-repetition blocks the strict first-attempt outcomes were 9/12 for minimal, 7/12 for schema, 7/12 for extended and 4/12 for constrained. The provider-constrained arm removed invalid-schema failures but still produced an over-budget message of 2,668 bytes. None of these observations establishes a repair-quality ordering. They reveal that interface enforcement, channel compliance, inference cost and task success are different endpoints."
+        "text": "A separate prompt-format experiment on 18 November compared four authored prompts. Strict first attempts resolved 9/12 for the minimal prompt, 7/12 for the schema prompt, 7/12 for an extended prompt and 4/12 when provider-enforced structure was used. The latter eliminated malformed-schema rejections, but one response still exceeded the byte cap at 2,668 bytes. The format improved one property of the system, not its repair outcome."
       },
       {
         "type": "paragraph",
-        "text": "A useful reporting design therefore accounts for the extra diagnoser call even if the handoff is rejected, records retries and provider failures separately, and retains paired per-task outcomes. A handoff that fixes the one failure a source-only fixer consistently misses can be more valuable than one that repeats a source-only success, but this needs a paired comparison and a predefined success rule. Small selected strata are particularly sensitive to sampling variation."
+        "text": "A credible accounting includes the debugger call even if its message is rejected. Count retries, model errors and successful fixes separately. One additional agent cannot be described as more efficient just because it sends a short message; it must reduce the complete cost of a correct repair or improve its success probability."
       },
       {
         "type": "chart",
@@ -422,35 +472,59 @@ const foundationalNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "next",
-        "text": "5. Where the hypothesis could still be useful"
+        "text": "When would collaboration actually be worth it?"
       },
       {
         "type": "paragraph",
-        "text": "Clean, single-module fixtures may not make the missing diagnostic information binding. Long noisy traces, cross-file failures, and costly tool access could produce a different information bottleneck. A future experiment could hold the fixer and call budget constant while comparing a raw evidence excerpt, a structured diagnosis, source alone and an equal-budget direct alternative. Score against hidden tests and include time-to-correct-patch, retry policy and per-case harm. Such a design asks where communication is necessary, not how to rescue an unsuccessful format."
+        "text": "The tested fixtures involve small, relatively clean single-module bugs. A large application failure with several files, a long continuous-integration log or expensive investigation could create a different information bottleneck. That is a reason to test a fresh condition, not to declare the current study a success."
       },
       {
         "type": "paragraph",
-        "text": "For Quintet, the engineering implication is modest but important: transfer only decision-relevant evidence, avoid assuming delegation improves quality, and require an independent check of the resulting code. The orchestration system and the handoff experiment answer related but separate questions."
+        "text": "A successor experiment would hold the repair model and call budget fixed while comparing source alone, a bounded raw evidence excerpt and a generated diagnosis. Use paired tasks and hidden tests, and measure time-to-correct-patch, additional inference cost and cases where the handoff causes harm. Quintet applies the same lesson to practical orchestration: coordination should earn its cost and the final change should receive independent verification."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "Murmur README and study records: https://github.com/0x1d1e/murmur/blob/main/docs/studies.md (restricted source; reported outcomes, not a new replay)."
+        "text": "Murmur controlled repair and prompt-format study records, 17–18 November 2026. These are reported internal experimental outcomes; source code and hidden fixtures are not publicly available."
       },
       {
         "id": "2",
-        "text": "Quintet workflow design: https://github.com/LazyGreed/quintet."
+        "text": "Quintet, public agent-coordination workflow documentation.",
+        "url": "https://github.com/LazyGreed/quintet"
+      }
+    ],
+    "keyTakeaways": [
+      "The debugger-to-fixer message is limited to 2,048 UTF-8 bytes.",
+      "In the retry-controlled study, source-only repair resolved 10/12 task blocks versus 9/12 with structured diagnosis; the blank message also resolved 10/12.",
+      "Message-format compliance and repair quality are separate measurements; the tested conditions did not demonstrate a collaboration advantage."
+    ],
+    "terms": [
+      {
+        "term": "Agent",
+        "definition": "A model-based software assistant that receives a task and produces actions or text."
+      },
+      {
+        "term": "Handoff",
+        "definition": "Information passed from a diagnosing agent to a separate repairing agent."
+      },
+      {
+        "term": "Control",
+        "definition": "A comparison condition designed to isolate the effect being studied."
+      },
+      {
+        "term": "Null result",
+        "definition": "An experiment that does not establish the expected advantage under its measured conditions."
       }
     ]
   },
   {
     "slug": "experiments-in-predictive-memory",
     "index": "N-03",
-    "title": "Experiments in predictive memory",
+    "title": "How much memory does a small language model really need?",
     "category": "Machine Learning / Memory",
     "statusNote": "Research report · Dec 2026",
-    "summary": "Equal-byte recurrence controls, what PMM's Khmer language-model experiments measured, why explicit memory did not clear the gates, and the pivot to bounded coding edits.",
+    "summary": "PMM compares recurrent and explicit-memory language models on Khmer text under matched resource budgets, then applies the lessons to independently verified code repair.",
     "relatedProjectSlugs": [
       "pmm",
       "eidavyr"
@@ -458,17 +532,21 @@ const foundationalNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "An explicit memory is only efficient if it earns the state bytes and compute it consumes. A recurrent language model already stores information in its hidden state, so comparing an augmented model against a smaller unaugmented model confounds the mechanism with capacity. PMM asks a more difficult question: given a fixed persistent-state budget, should the model spend bytes on ordinary recurrence or on a separate memory interface? The earlier track evaluates Khmer UTF-8 byte prediction under controlled recurrence distances. The current track applies small-model research to bounded, independently checked code edits."
+        "text": "A language model that reads a long document needs some way to retain earlier information. One approach keeps previous text available for attention; another updates a compact state as each new input arrives. A separate memory store could help, but it also consumes storage and computation. PMM asks whether a small model can use those resources more effectively than an ordinary recurrent model. I began with Khmer next-byte prediction, where training exposure and memory size can be measured, and have since shifted the active research direction toward local models that carry out bounded software edits."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "surprise-driven-updates",
-        "text": "1. Prediction error is a candidate signal, not a guarantee"
+        "text": "What should a model choose to remember?"
       },
       {
         "type": "paragraph",
-        "text": "Prediction-residual gating is a plausible way to decide when memory should change. Familiar input might require little persistent storage, while a surprising observation could introduce a useful new association. Yet noise can also be surprising, and redundant facts can still be important for later queries. A learned policy must therefore be compared with recency, random selection, and equal-byte recurrent state. It is not enough to show that the gate changes when the input changes."
+        "text": "A model may encounter a surprising new fact or many repeated tokens that add little information. Prediction error offers one possible signal for deciding when to update a memory. But surprising noise can waste storage, and a familiar fact can still matter later. A useful update policy must earn its space against simple recency and equal-size recurrent controls."
+      },
+      {
+        "type": "paragraph",
+        "text": "The schematic and equation illustrate a possible residual-gated mechanism: compute the difference between the input and its prediction, then use that signal together with prior state to determine how much to write. This is an explanatory design example, not a claim that every PMM experiment implements that exact equation."
       },
       {
         "type": "math",
@@ -485,11 +563,15 @@ const foundationalNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "method",
-        "text": "2. What bits per byte measures"
+        "text": "Measure prediction instead of mistaking it for reasoning"
       },
       {
         "type": "paragraph",
-        "text": "Teacher-forced byte prediction evaluates the probability assigned to the observed next byte while the model consumes the correct prior stream. Bits per byte is the negative base-two log probability averaged over target bytes. It allows comparison across token representations if probabilities, target normalization and the denominator are defined consistently. It does not directly measure free-running generation, factual retrieval on a novel query, or whether a code edit passes a test."
+        "text": "The earlier research predicts each next UTF-8 byte of Khmer text. During teacher-forced evaluation the model receives the real previous bytes, not its own generated output. A probability model that assigns high probability to the correct next byte receives a lower bits-per-byte score. This makes resource-matched comparisons possible, but it does not test whether a model can sustain a useful conversation or execute a task."
+      },
+      {
+        "type": "paragraph",
+        "text": "The evaluation also separates positions with relevant repeated patterns appearing far earlier in the stream. A score beyond 512 is a specific recurrence-distance slice, not a claim that the model understands all context longer than 512. The whole-test distribution matters because a memory mechanism can help a narrow slice and harm other positions."
       },
       {
         "type": "math",
@@ -497,14 +579,18 @@ const foundationalNotes: FieldNote[] = [
         "caption": "N is the number of scored reference bytes under the fixed normalization and evaluation policy."
       },
       {
-        "type": "paragraph",
-        "text": "PMM stratifies byte prediction by recurrence distance, so beyond-512 measurements have a narrower meaning than the complete test score. This matters when a memory module improves positions selected for a repeated pattern but changes the model's behavior elsewhere. The comparison should include both the selected stratum and the full distribution. Budget means training exposure as well as parameters, inference state and computational cost."
-      },
-      {
         "type": "heading",
         "level": 2,
         "id": "results",
-        "text": "3. The measured Khmer backbone comparison"
+        "text": "The stronger baseline changes the conclusion"
+      },
+      {
+        "type": "paragraph",
+        "text": "Three small backbone families were trained at roughly eight passes over comparable quantities of Khmer text. The selective state-space model leads the reported test comparison at 0.7584 overall and 0.7264 beyond 512, ahead of the GRU and Transformer in this specific regime. This is useful evidence about a controlled model and training budget, not a universal ranking of architectures."
+      },
+      {
+        "type": "paragraph",
+        "text": "The explicit-memory result is more revealing. At one pass, the augmented GRU improves the long-distance slice from 1.0506 to 0.9611 bits per byte relative to a windowed GRU, but a wider ordinary GRU reaches 0.8865. A separate pooled memory read fails against an equal-byte state-space control. A gated copy experiment shows a real improvement on recurrence-selected positions covering 4.90% of test bytes, yet misses its locked margin by 0.00520 bits per byte. The whole-test effect and false-copy rate remain unresolved."
       },
       {
         "type": "table",
@@ -537,10 +623,6 @@ const foundationalNotes: FieldNote[] = [
         ]
       },
       {
-        "type": "paragraph",
-        "text": "The selective SSM leads these particular backbone runs at matched exposure. That result establishes an ordering in this regime, not general SSM superiority. For the explicit-memory hypothesis the control is stricter: one-pass memory GRU scored 0.9611 beyond 512 against 1.0506 for the windowed GRU, but it trailed the wide GRU's 0.8865. The apparent benefit disappears when the comparator gets a larger recurrent state."
-      },
-      {
         "type": "table",
         "caption": "Separate memory-gate outcomes from the project record.",
         "headers": [
@@ -565,10 +647,6 @@ const foundationalNotes: FieldNote[] = [
             "0.00520 bpb short of locked margin; selected positions only"
           ]
         ]
-      },
-      {
-        "type": "paragraph",
-        "text": "The copy-channel observation is restricted to recurrence-selected positions, which cover 4.90% of the test bytes. Whole-test scoring and false-copy rate remain pending in the source summary. An improvement on such a slice is useful diagnostic evidence, but it cannot be turned into a general recall or capability claim."
       },
       {
         "type": "chart",
@@ -653,15 +731,15 @@ const foundationalNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "pivot",
-        "text": "4. From language prediction to bounded code repair"
+        "text": "Apply the same standard to a model that edits code"
       },
       {
         "type": "paragraph",
-        "text": "The active PMM track now targets a locally runnable English coding model that selects and performs bounded edits and is checked independently. Code repair is appealing because there is an executable success criterion rather than a purely subjective generation score. It also exposes a strong control: a deterministic enumerator may solve mechanical edits without a learned model. The goal is to improve on what the enumerator already achieves, not to celebrate a neural system reproducing its behavior at greater cost."
+        "text": "The active direction changes the endpoint from byte prediction to an independently verified edit. A small coding model must select and perform a bounded modification, and executable tests determine whether the result works. This gives a more direct capability measure than a favorable next-token probability."
       },
       {
         "type": "paragraph",
-        "text": "The next meaningful experiment needs an objective that cannot be satisfied by the exact baseline or short-context shortcut. A controlled-gap retrieval instrument can separate information acquisition, storage, retrieval and the final action; a downstream code-edit task can then test whether the representation actually helps. Freeze the evaluation before changing the model, count all acquisition and inference work, and carry forward failures as constraints on the next design."
+        "text": "A deterministic enumerator is a strong comparator for mechanical repairs: it can search valid edits without learning a language model. I want a controlled task where neither enumeration nor a short-context shortcut already solves the problem. Separate acquisition, memory, retrieval and the final action, and charge their complete resource cost. The earlier Khmer results are retained as evidence, but no general-purpose coding or long-context reasoning capability is claimed."
       },
       {
         "type": "flow",
@@ -692,21 +770,40 @@ const foundationalNotes: FieldNote[] = [
     "footnotes": [
       {
         "id": "1",
-        "text": "PMM repository README and results ledger: https://github.com/0x1d1e/pmm/blob/main/docs/RESULTS.md (restricted)."
+        "text": "PMM reported results and coding-track decision, reviewed 1 December 2026. The Khmer measurements are three-seed teacher-forced comparisons; the active coding research is not a released model."
+      }
+    ],
+    "keyTakeaways": [
+      "Compare memory mechanisms against an equally resourced recurrent network, not just a weaker short-window model.",
+      "A selective state-space model reached 0.7584 overall bits per byte in the recorded eight-pass Khmer comparison.",
+      "Explicit-memory experiments did not establish the desired equal-byte improvement; coding is now the active direction."
+    ],
+    "terms": [
+      {
+        "term": "Recurrent state",
+        "definition": "A fixed-size representation updated as a sequence is processed."
       },
       {
-        "id": "2",
-        "text": "Coding-track decision: https://github.com/0x1d1e/pmm/blob/main/docs/CODE_PIVOT.md (restricted)."
+        "term": "GRU",
+        "definition": "Gated recurrent unit, a recurrent neural architecture with learned update gates."
+      },
+      {
+        "term": "SSM",
+        "definition": "State-space model, a model that carries information through a state transition; selective variants adapt that transition to input."
+      },
+      {
+        "term": "Bits per byte (bpb)",
+        "definition": "Average negative base-two log probability of the correct next byte; lower is better."
       }
     ]
   },
   {
     "slug": "language-technologies-for-underrepresented-scripts",
     "index": "N-04",
-    "title": "Building language technologies for underrepresented languages",
+    "title": "Building language technology for Khmer: text, speech and voice",
     "category": "Language Technology",
     "statusNote": "Technical note · Dec 2026",
-    "summary": "A shared evaluation and representation problem across Khmer OCR, speech recognition and speech synthesis, including the current experimental limitations of ASR and TTS.",
+    "summary": "How Khmer script and limited labeled data influence OCR, speech-to-text and text-to-speech, with an honest look at what the current speech prototypes can and cannot do.",
     "relatedProjectSlugs": [
       "fintech-ocr",
       "khmer-asr",
@@ -715,23 +812,27 @@ const foundationalNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "Building Khmer OCR, automatic speech recognition and text-to-speech together makes their shared failure modes visible. All three map between a signal and a linguistic representation, but they require different kinds of invariance. OCR needs visual consistency across fonts and captures; ASR needs acoustic consistency across speakers and environments; TTS needs pronunciation, duration and prosody. In a low-resource language, the data and representation contracts become disproportionately important because a model cannot easily learn every annotation inconsistency away through scale."
+        "text": "Language technologies are often designed around English, where enormous datasets and mature tools are available. Khmer presents a different combination of writing conventions, sounds and data availability. A document recognizer must read stacked marks; a speech recognizer must turn sounds into consistent Khmer text; a voice synthesizer must turn that text back into understandable speech. I work on all three because they reveal a shared question: which linguistic information must a system preserve before a compact neural model can succeed?"
       },
       {
         "type": "heading",
         "level": 2,
         "id": "shared-structural-bottlenecks",
-        "text": "1. A shared text interface"
+        "text": "A shared text representation, three different tasks"
+      },
+      {
+        "type": "paragraph",
+        "text": "A Khmer text string contains Unicode codepoints, which are the encoded characters, but those codepoints may form clusters that appear together visually. Words are not consistently separated by spaces, and English names and numbers often occur inside Khmer prose. A text-normalization policy defines the form used for training and evaluation; changing that policy can change an error rate without changing the prediction."
+      },
+      {
+        "type": "paragraph",
+        "text": "Each modality uses the representation differently. OCR preserves the intended label while rendering its shape, speech recognition must compare consistent character and cluster references, and synthesis needs pronunciation, word boundaries and pauses. Sharing the text policy does not mean sharing an entire model."
       },
       {
         "type": "diagram",
         "diagramKind": "script-complexity",
         "figureNumber": "FIG. N4.1",
         "caption": "Conceptual shared text interface across visual recognition, speech recognition and speech synthesis."
-      },
-      {
-        "type": "paragraph",
-        "text": "The text layer should distinguish raw source text, normalization used for training targets, orthographic clusters and optional word segmentation. Khmer combines marks around base consonants; spaces are not a reliable universal word delimiter. Latin names and numerals often occur inside Khmer documents or utterances. A normalizer must preserve meaningful distinctions, and a benchmark should pin its normalization version. Changing the reference transformation changes the metric even if the model's output is identical."
       },
       {
         "type": "list",
@@ -745,15 +846,20 @@ const foundationalNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "asr",
-        "text": "2. Recognition: choose a model from evidence, not fashion"
+        "text": "Speech recognition: first establish a usable baseline"
       },
       {
         "type": "paragraph",
-        "text": "The current Khmer ASR repository implements a Phase 0 walking skeleton under its V2 specification. The pipeline can train CTC or joint CTC plus RNN-T heads, export ONNX graphs, and measure CPU inference behavior with random-init candidates. It supports codepoint, cluster, codepoint-BPE and cluster-BPE tokenization. A synthetic latency result can validate implementation feasibility but cannot establish real-speech recognition quality. The project explicitly describes Zipformer as a lead hypothesis rather than a final selection."
+        "text": "The current Khmer ASR implementation follows a V2 research specification. It can train and decode candidate acoustic models with CTC or a recurrent neural transducer, export them through ONNX, and time integer-quantized CPU versions. Four text-unit strategies compare characters, clusters and subword groupings. Zipformer is a proposed encoder to compare, not an experimentally established winner."
       },
       {
         "type": "paragraph",
-        "text": "A separate reported Whisper medium LoRA experiment on Khmer FLEURS obtained strict codepoint CER of 0.592045. That result is not considered usable and is not a passed Gate 1. The Whisper large-v3 zero-shot run produced a collapsed decode, so treating it as a reliable accuracy baseline would be misleading. Before a compact custom model is compared, fix audio segmentation, reference normalization and speaker or source splits. Then compare the encoder and tokenization arms on the same evaluation set."
+        "text": "The initial pipeline operates end-to-end on synthetic inputs and random-initialized models. This tests implementation and runtime feasibility. In a separate reported Khmer FLEURS dataset experiment, adapting Whisper medium with low-rank parameter updates gave a strict character error rate of 0.592045, about 59.2%, which is not usable. A large-v3 zero-shot attempt collapsed during decoding; it is not a valid recognition score. Fix reference normalization and independent speaker or source splits before comparing custom encoders."
+      },
+      {
+        "type": "math",
+        "formula": "RTF = processing time / audio duration",
+        "caption": "Real-time factor (RTF) measures processing speed relative to the recording. A value below 1 is faster than real time, but does not measure transcription accuracy."
       },
       {
         "type": "flow",
@@ -784,11 +890,15 @@ const foundationalNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "tts",
-        "text": "3. Synthesis: isolate the acoustic bottleneck"
+        "text": "Speech synthesis: isolate the part that fails"
       },
       {
         "type": "paragraph",
-        "text": "The Khmer TTS skeleton is not a speaking model. Its experimental speech path predicts acoustic representations and uses a neural vocoder. The documented word-step design reads pronunciation and orthography by cluster, contextualizes those rows, then pools them by word boundaries. CTC-derived alignment spans provide duration supervision. This separates linguistic granularity from acoustic time allocation, but the current results show that the separation alone does not solve the task."
+        "text": "A voice model first interprets written text and predicts acoustic features; a separate neural vocoder converts those features into sound. The experimental Khmer TTS design represents pronunciation and orthography at the cluster level, then pools representations by word and predicts duration. This makes word-level timing testable, but the current acoustic model has not demonstrated intelligible speech."
+      },
+      {
+        "type": "paragraph",
+        "text": "Both the cluster-step and word-step models trained for 40,000 updates on 69 clips. In a one-rater check, both scored 1/5 on all eight held-out items, with 100% character error rate across 15 unassisted syntheses. Real-mel vocoder copies received 3/5 and 1.1% human-verified assisted character error. The assistance and input conditions differ, so the figure is diagnostic rather than a fair ranking. Supplying real acoustic features gives a reason to investigate predicted features and timing supervision before replacing the vocoder."
       },
       {
         "type": "table",
@@ -811,10 +921,6 @@ const foundationalNotes: FieldNote[] = [
             "3/5; 1.1% assisted CER"
           ]
         ]
-      },
-      {
-        "type": "paragraph",
-        "text": "The real-mel copies provide a useful diagnostic: when the vocoder receives real acoustic features, the outputs are considerably more intelligible in this check. That suggests investigating text-to-mel prediction and CTC supervision, but does not distinguish which one causes the failure. The project remains not release-ready. Additional speaker-match and naturalness tests require a separately designed listening protocol, not a claim based on a few appealing examples."
       },
       {
         "type": "chart",
@@ -867,29 +973,57 @@ const foundationalNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "evaluation",
-        "text": "4. Make failure categories reusable"
+        "text": "What should count as progress?"
       },
       {
         "type": "paragraph",
-        "text": "A shared linguistic layer is useful only if its decisions can be audited across tasks. The next cross-modal benchmark should define normalization, script switching and evaluation strata before training. In OCR, separate clipping, visual ambiguity and decoding; in ASR, distinguish alignment failures and acoustic confusion; in TTS, separate pronunciation, duration and vocoder failures. A model that improves aggregate accuracy by silently deleting difficult marks has not necessarily improved linguistic fidelity. Keep raw errors and human-reviewed examples beside the scalar metrics."
+        "text": "Use the same text-normalization version and freeze evaluation before training. Report Khmer and mixed-language behavior separately. For OCR, classify missing visual evidence and decoding errors; for ASR, distinguish acoustic and alignment errors; for TTS, distinguish pronunciation, duration and waveform failures. Human-reviewed examples reveal problems that a single average can hide."
       },
       {
         "type": "paragraph",
-        "text": "The objective is an efficient and usable language technology stack, not merely a compact parameter count. Khmer–English mixing, deployment on commodity CPUs, and resource constraints provide the design pressure. Real evaluation should establish which architectural changes address these constraints and which merely add complexity."
+        "text": "The practical objective is usable technology for Khmer speakers on realistic hardware. A small exported model is not a successful speech recognizer, and a plausible waveform is not intelligible speech. These prototypes create a foundation for the next controlled experiments. Establish accuracy first, then test latency, naturalness and deployment under explicit acceptance criteria."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "Khmer ASR V2 specification: https://github.com/0x1d1e/KhmerASR/blob/main/docs/ASR_V2.md (restricted)."
+        "text": "Khmer ASR V2 specification and reported FLEURS adaptation evaluation, reviewed 1 December 2026. Runtime preflight does not establish real-speech accuracy."
       },
       {
         "id": "2",
-        "text": "Khmer TTS README: https://github.com/0x1d1e/KhmerTTS (restricted)."
+        "text": "Khmer TTS experimental acoustic and listening-test records, reviewed 1 December 2026. Listening evidence is limited to the stated sample and one rater."
       },
       {
         "id": "3",
-        "text": "FinTech OCR and OCR Foundry model/data documentation."
+        "text": "OCR Foundry, public multilingual rendering tools.",
+        "url": "https://github.com/0x1d1e/ocr-foundry"
+      }
+    ],
+    "keyTakeaways": [
+      "Use a consistent text representation across training and evaluation, while respecting the distinct needs of images, audio and speech.",
+      "The speech-recognition project has an implemented V2 runtime prototype, but real-speech quality has not cleared its acceptance gate.",
+      "The voice-synthesis experiments identify an intelligibility failure in the predicted-acoustic-feature path; the project is not release-ready."
+    ],
+    "terms": [
+      {
+        "term": "ASR",
+        "definition": "Automatic speech recognition: audio to text."
+      },
+      {
+        "term": "TTS",
+        "definition": "Text-to-speech: text to audio."
+      },
+      {
+        "term": "Orthographic cluster",
+        "definition": "A group of written characters forming a meaningful visual unit, such as a consonant and its combining marks."
+      },
+      {
+        "term": "Mel spectrogram",
+        "definition": "A representation of sound over time and perceptually spaced frequency bands."
+      },
+      {
+        "term": "Vocoder",
+        "definition": "A model that turns acoustic features into a waveform."
       }
     ]
   }

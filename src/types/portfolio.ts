@@ -177,9 +177,12 @@ export interface FieldNote {
   dateLabel?: string;
   statusNote: string;
   summary: string;
+  /** Visitor-first overview and definitions, optional for archival data. */
+  keyTakeaways?: string[];
+  terms?: { term: string; definition: string }[];
   relatedProjectSlugs: string[];
   blocks: NoteBlock[];
-  footnotes: { id: string; text: string }[];
+  footnotes: { id: string; text: string; url?: string }[];
 }
 
 export interface ExperienceEntry {

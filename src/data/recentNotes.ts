@@ -4,10 +4,10 @@ export const recentNotes: FieldNote[] = [
   {
     "slug": "ftc-struct-geometry-first-document-ocr",
     "index": "N-05",
-    "title": "FTC-Struct: what should a document model actually learn?",
+    "title": "FTC-Struct: understanding a document with a much smaller model",
     "category": "Language Technology / Vision",
     "statusNote": "Research draft · Dec 2026",
-    "summary": "A geometry-first document structure program: a 0.61M-parameter layout result on held-out pages, failed table and reading-order hypotheses, controlled timing, and the evidence needed before deployment.",
+    "summary": "A 610,000-parameter page-layout model improves on an upstream reference on 500 untouched DocLayNet pages. Separate experiments explain why the table and reading-order components still need work.",
     "relatedProjectSlugs": [
       "ftc-struct",
       "fintech-ocr",
@@ -16,13 +16,21 @@ export const recentNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "A document parser performs several jobs that are often bundled together: finding visual regions, assigning semantic labels, recovering table structure, and determining the order in which content should be read. These jobs have different invariances and failure modes. A bounding box, for example, is governed partly by page geometry, while the semantic difference between a paragraph and a caption may require learned visual context. Table column association is combinatorial; reading order often follows deterministic spatial conventions. FTC-Struct tests where learning is necessary, under tight parameter and CPU inference budgets, rather than replacing every incumbent component with a smaller neural network and hoping for the best."
+        "text": "A photograph of a report contains text, headings, figures, tables and a reading sequence. Recognizing the characters is only half the job: a computer must also understand which parts belong together and how the page should be read. Large document-layout networks can make that process expensive. FTC-Struct is my investigation into a different strategy: exploit the geometry already visible on the page, use learned visual features where they add value, and measure each task independently. The strongest result is a compact layout model; the table and reading-order results show why making every component neural is not automatically beneficial."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "hypotheses",
-        "text": "1. Define a separate question for each workstream"
+        "text": "Three document tasks, three independent questions"
+      },
+      {
+        "type": "paragraph",
+        "text": "Page understanding involves different kinds of reasoning. Identifying a paragraph requires locating and classifying a region; reconstructing a table requires relating cells to rows and columns; reading order requires deciding which block comes next. I set a separate parameter budget and quality target for each, because an improvement in layout detection cannot compensate for a broken table."
+      },
+      {
+        "type": "paragraph",
+        "text": "The targets compare the small models against established alternatives. Layout has at most 1.2 million parameters and must stay within two mAP points of its reference. Tables have at most 0.8 million parameters and must stay within one TEDS-Struct point. The reading-order model has at most 0.25 million parameters and must beat a parameter-free geometric partitioning rule. These are experimental questions, not a release checklist. The accompanying diagram separates the three tasks."
       },
       {
         "type": "table",
@@ -61,10 +69,6 @@ export const recentNotes: FieldNote[] = [
         ]
       },
       {
-        "type": "paragraph",
-        "text": "The purpose of the budgets is to test an efficiency claim, not to reward unused parameters. A system that fits inside its budget and scores poorly has not passed. Conversely, an exact rule that performs better than a learned model is valuable: it avoids training and inference cost and exposes which information is actually necessary. The research keeps layout, table and order verdicts separate, so a successful layout arm cannot conceal a table failure."
-      },
-      {
         "type": "flow",
         "title": "Three independently graded document tasks",
         "caption": "Conceptual workstream decomposition. Layout, tables and order have distinct baselines, parameter budgets and verdicts.",
@@ -93,21 +97,21 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "architecture",
-        "text": "2. Proposals, localization and semantic classification"
+        "text": "Find candidate regions before trying to recognize them"
       },
       {
         "type": "paragraph",
-        "text": "The layout branch uses a page-graph representation in which geometric candidates and their relationships are inputs to the compact learned model. The fixed visual arm augments the geometry with visual features. This decomposes the detector into three measurable problems: generating candidate regions, localizing them accurately, and assigning their labels. A strong classifier cannot fix an absent proposal. Measuring only final mAP would make it difficult to determine which component deserves additional capacity."
+        "text": "The layout model represents possible page regions and their geometric relationships as a graph. The learned component can use positions and neighboring regions together with visual features to assign semantic labels. This decomposition gives us three inspectable stages: generate a candidate box, determine its location, and classify what it contains. An excellent classifier cannot recover content for which no candidate exists."
+      },
+      {
+        "type": "paragraph",
+        "text": "A simple parameter-free spatial rule scored 0.074 mAP; a learned geometry-only model reached 0.5027. That comparison suggests that geometric information is useful but the hand-written rule alone does not solve semantic region detection. The compact model uses 610,000 learned parameters. An initial run trained on six of 29 data shards, only about 21% of the available pages. Increasing coverage to all 29 shards and 69,375 pages improved the tested configuration by about 29 points. The initial conclusion that the architecture lacked capacity was withdrawn: the training coverage had been the bottleneck."
       },
       {
         "type": "diagram",
         "diagramKind": "ocr-pipeline",
         "figureNumber": "FIG. N5.1",
-        "caption": "Conceptual document OCR pipeline; layout proposals and semantic labels are upstream of region recognition and structured output."
-      },
-      {
-        "type": "paragraph",
-        "text": "The parameter-free XY-cut and rules baseline scored 0.074 mAP, while the reported geometry-only learned arm scored 0.5027. These are diagnostic comparisons: geometric information is rich, but a simple partition rule is not sufficient for the entire semantic region-labeling task. The full-coverage vision_fixed r1 layout model uses 0.61M parameters, within the 1.2M target. The initial six-shard study covered only about 21% of training pages. Expanding to all 29 shards and 69,375 pages improved the arm by about 29 points. The early interpretation that capacity was binding was withdrawn."
+        "caption": "Illustrative comparison of text-line geometry. Khmer stacked marks require complete crops before recognition."
       },
       {
         "type": "flow",
@@ -138,11 +142,24 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "held-out-layout",
-        "text": "3. Separate model selection from generalization"
+        "text": "A strong result on pages the model did not select itself on"
       },
       {
         "type": "paragraph",
-        "text": "The development evaluation contained 500 pages used for selection. On that set, FTC-Layout scored 0.5504 mAP against 0.3276 for the upstream PP-DocLayout_plus-L export. A development score can be a useful search objective, but it is not a fresh test of the selected configuration. The study subsequently froze a 500-page sample from 4,999 untouched DocLayNet test pages by page hash, checked disjointness against training and development, then evaluated the arms once."
+        "text": "The first full-coverage layout comparison used 500 development pages, which also informed model selection. It reached 0.5504 mAP versus 0.3276 for the reference. To test the selected model on fresh data, the study froze 500 pages from 4,999 untouched DocLayNet test pages using page hashes, verified they did not overlap training or development, and then scored the models."
+      },
+      {
+        "type": "paragraph",
+        "text": "The selected model reached 0.5316 mAP; the upstream PP-DocLayout_plus-L model reached 0.2899. Their reported 95% bootstrap confidence intervals are disjoint. Bootstrapping estimates the variability of the score by resampling the evaluation pages. The measured difference is 24.17 percentage points. Because both models are evaluated on the same pages, the comparison is meaningful for that dataset family."
+      },
+      {
+        "type": "math",
+        "formula": "Layout gain = (0.5316 − 0.2899) × 100 = 24.17 pp",
+        "caption": "Percentage points measure the absolute difference between fractional scores, not a relative percentage increase."
+      },
+      {
+        "type": "paragraph",
+        "text": "This result does not establish that the model generalizes to Cambodian forms, photographed pages or other unseen document domains. The comparator is the upstream 20-class model, not the service's fine-tuned 11-class model. The latter would need a fair, independent cohort with compatible labels."
       },
       {
         "type": "table",
@@ -164,10 +181,6 @@ export const recentNotes: FieldNote[] = [
             "[0.2729, 0.3218]"
           ]
         ]
-      },
-      {
-        "type": "paragraph",
-        "text": "The absolute held-out improvement is 24.17 percentage points, with disjoint intervals. The development-to-test decrease is smaller for the compact arm (about 1.9 points versus 3.8 for the incumbent). This is evidence on an untouched sample from the same dataset family. It does not establish domain generalization to Khmer forms, photographed pages, invoices or other document populations. The incumbent is the upstream 20-class export, not the deployed 11-class fine-tune; the latter has seen training pages and is not a valid comparator on this split."
       },
       {
         "type": "chart",
@@ -206,7 +219,20 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "decomposition",
-        "text": "4. Read the error decomposition before redesigning"
+        "text": "The model's main weakness is finding every region"
+      },
+      {
+        "type": "paragraph",
+        "text": "Final mAP tells us how well the detector performs overall, but it cannot tell us which stage failed. The development diagnostic separates proposal recall, localization and label accuracy. Proposal recall asks what share of reference regions have a usable candidate among the first 100 proposals. Localization measures how closely candidate boxes match the reference. Label accuracy measures the semantic categories."
+      },
+      {
+        "type": "math",
+        "formula": "IoU(A, B) = area(A ∩ B) / area(A ∪ B)",
+        "caption": "A is a predicted region and B is its reference region. An IoU of 1 means identical areas; 0 means no overlap."
+      },
+      {
+        "type": "paragraph",
+        "text": "The compact arm has lower proposal recall, 0.782 versus 0.936, but stronger median best IoU, 0.950 versus 0.789, and stronger reported label accuracy, 0.928 versus 0.806. An earlier explanation that blamed labels was therefore corrected. The most useful next improvement is to recover missed regions, not simply enlarge a classifier that performs well on available candidates. Missing proposals remain a weakness on the held-out sample."
       },
       {
         "type": "table",
@@ -235,10 +261,6 @@ export const recentNotes: FieldNote[] = [
         ]
       },
       {
-        "type": "paragraph",
-        "text": "A prior explanation assigned the gap to semantic labels. The decomposition changed that conclusion. The compact arm misses many more regions at the proposal stage, while its best-matching boxes are tighter and its label accuracy is higher in the reported diagnostic. On the held-out sample the report again identifies missing regions as a bottleneck. This provides a concrete direction for improvement: examine proposal recall by class, size and geometry before widening the classifier. A model with strong conditional accuracy on surviving proposals can still miss crucial page content."
-      },
-      {
         "type": "chart",
         "title": "Layout failure decomposition",
         "caption": "Reported development diagnostics. The three endpoints are distinct; stronger localization and labels do not compensate for missing proposals.",
@@ -250,12 +272,12 @@ export const recentNotes: FieldNote[] = [
             "precision": 3,
             "rows": [
               {
-                "label": "Compact arm",
+                "label": "Compact model",
                 "value": 0.782,
                 "highlight": true
               },
               {
-                "label": "Incumbent",
+                "label": "Reference model",
                 "value": 0.936
               }
             ]
@@ -267,12 +289,12 @@ export const recentNotes: FieldNote[] = [
             "precision": 3,
             "rows": [
               {
-                "label": "Compact arm",
+                "label": "Compact model",
                 "value": 0.95,
                 "highlight": true
               },
               {
-                "label": "Incumbent",
+                "label": "Reference model",
                 "value": 0.789
               }
             ]
@@ -284,12 +306,12 @@ export const recentNotes: FieldNote[] = [
             "precision": 3,
             "rows": [
               {
-                "label": "Compact arm",
+                "label": "Compact model",
                 "value": 0.928,
                 "highlight": true
               },
               {
-                "label": "Incumbent",
+                "label": "Reference model",
                 "value": 0.806
               }
             ]
@@ -301,7 +323,20 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "latency",
-        "text": "5. Measure the entire runtime, not an attractive kernel"
+        "text": "Measure the actual processing time under equal conditions"
+      },
+      {
+        "type": "paragraph",
+        "text": "A small model matters if the system runs faster on the hardware people have. The revised latency experiment times both models while the CPU is idle outside the benchmark, using the same thread count and matched end-to-end layout boundaries. The previous timing taken during training was not fair and was withdrawn. At three threads the measured values are 16.5 and 422.4 milliseconds per page."
+      },
+      {
+        "type": "math",
+        "formula": "Speed ratio = 422.4 / 16.5 ≈ 25.6×",
+        "caption": "Ratio derived from rounded published timing values; the report quotes approximately 25.5× using its recorded measurements."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is a layout-stage comparison on the benchmark host, not the speed of converting an entire PDF into editable text. Recognition, table reconstruction, input decoding and application overhead have their own costs. Report them separately rather than transferring a single-stage speed ratio to the complete product."
       },
       {
         "type": "table",
@@ -322,10 +357,6 @@ export const recentNotes: FieldNote[] = [
         ]
       },
       {
-        "type": "paragraph",
-        "text": "The revised report compares idle runs with the same thread count, batch and timing boundaries. The reported speed ratio is approximately 25.5× at three threads; rounded timing values yield about 25.6×. An earlier incumbent measurement was taken while training ran and was withdrawn as an unfair comparison. The one-thread result is separately reported. These measurements describe the layout workstream on the benchmark host, not end-to-end document OCR including recognition, PDF processing, and tables."
-      },
-      {
         "type": "chart",
         "title": "Matched idle CPU layout latency",
         "caption": "Three threads, matched end-to-end layout timing boundaries. Lower is better; not complete OCR service latency.",
@@ -342,7 +373,7 @@ export const recentNotes: FieldNote[] = [
                 "highlight": true
               },
               {
-                "label": "Upstream incumbent",
+                "label": "Upstream reference",
                 "value": 422.4
               }
             ]
@@ -354,15 +385,19 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "table",
-        "text": "6. A negative table result is an architectural clue"
+        "text": "A table's structure needs more than a small network"
       },
       {
         "type": "paragraph",
-        "text": "FTC-Table reached 0.6736 TEDS-Struct against 0.8194 for the incumbent on the corrected locked document split. The difference is 14.58 points, far outside the one-point tolerance. The original evaluation had two defects: image-hash rather than document-level partitioning let 165 documents straddle the split, and the scoring path could ignore its tuned reconstruction thresholds. The revised experiment groups by document identity, verifies leakage, and resolves the reconstruction configuration through the same path for evaluation, ablations, benchmarking, OOD scoring and the training development signal."
+        "text": "Table reconstruction must place every cell into its row and column, including spanning cells and irregular layouts. The tested table model achieved 0.6736 TEDS-Struct versus 0.8194 for its reference on a corrected, locked document-level test split. The gap of 14.58 points is much larger than the one-point tolerance. This is a negative result."
       },
       {
         "type": "paragraph",
-        "text": "The submitted table model uses only 45.7K of the available 800K parameters. A 202.4K probe improves the submitted result by only 0.8 points. This suggests that simply enlarging the existing formulation is unlikely to close the gap; the column-axis representation is the identified limit in the study. The next experiment needs a stronger column-structure model and matched reconstruction controls, not an unfounded promise that a wider network will fix the error."
+        "text": "Two evaluation errors were corrected before interpreting the gap. The original image-based split allowed 165 documents to straddle training and testing, and different evaluation paths could use different reconstruction settings. The revised protocol groups samples by source document and uses the same reconstruction configuration during scoring, ablation and timing."
+      },
+      {
+        "type": "paragraph",
+        "text": "The submitted model uses only 45,700 of its permitted 800,000 parameters. Increasing a diagnostic version to 202,400 parameters improves the submitted score by only 0.8 points. The study identifies the column representation as a bottleneck; simply adding more weights is not justified by this evidence."
       },
       {
         "type": "chart",
@@ -381,7 +416,7 @@ export const recentNotes: FieldNote[] = [
                 "highlight": true
               },
               {
-                "label": "Incumbent",
+                "label": "Reference model",
                 "value": 0.8194
               }
             ]
@@ -414,11 +449,15 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "reading-order",
-        "text": "7. Reading order: the oracle baseline matters"
+        "text": "A simple rule can beat a learned ordering model"
       },
       {
         "type": "paragraph",
-        "text": "The learned order scorer reproduces the original XY-cut rule at 0.9403. The best learned arm scores 0.9544, but XY-cut supplied with the page-direction convention reaches 1.0000 on the measured setup. That direction is an oracle input, not an automatically inferred production feature. An RTL-only twin reaches 1.0000 and a ridge readout on frozen features 0.9996, while the page-direction readout remains at chance because the cue is absent from the input. This supports a feature-support diagnosis in the read-only audit, not a weight-repair claim. An inexpensive direction estimate plus a deterministic ordering rule is a candidate to test, with explicit failure cases for mixed-direction pages."
+        "text": "When a page has multiple columns, the order in which text is extracted changes its meaning. XY-cut is a geometric method that recursively splits page regions along whitespace. A learned ordering model reproduced the original rule's 0.9403 score and improved to 0.9544 in its best configuration. But when the geometric rule received the correct page direction, it reached 1.0000 on the tested setup."
+      },
+      {
+        "type": "paragraph",
+        "text": "The direction is supplied by the evaluation, not inferred by the rule. A right-to-left-only diagnostic reached 1.0000, and a linear readout on fixed features scored 0.9996, while predicting page direction itself was at chance because that cue was absent from the inputs. This points to missing input information rather than a demonstrated need for greater model capacity. A practical system must infer direction from available data and handle mixed-direction pages."
       },
       {
         "type": "chart",
@@ -453,17 +492,29 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "export",
-        "text": "8. The boundary between a result and a deployed system"
+        "text": "A working exported model is not yet a deployed service"
       },
       {
         "type": "paragraph",
-        "text": "The layout checkpoint was exported to ONNX with dynamic graph dimensions. On 500 pages, the recorded parity check shows maximum absolute logit difference 4.05e−05, no detection mismatches, and mAP difference 2.4e−08. The bundle loader verifies the ONNX and sidecar digests. A package-gateway smoke check ran eight cached pages on CPU at three threads. These are useful engineering checks, but a loadable artifact is not a production replacement. No checkpoint is promoted or wired into the service in the draft research PR."
+        "text": "The compact layout model was exported to ONNX, a portable neural-network format. On 500 pages, the recorded export comparison showed maximum absolute logit difference 4.05×10⁻⁵, zero detection mismatches and an mAP difference of 2.4×10⁻⁸. These checks test whether the exported program reproduces the original numerical behavior."
+      },
+      {
+        "type": "paragraph",
+        "text": "The loader also checks the identity of its model and metadata files before loading. An eight-page CPU smoke test demonstrated package inference. None of these steps installs the new model into the document service, and no checkpoint has been promoted. That distinction prevents a research result from being mistaken for a deployed capability."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "next-steps",
-        "text": "9. The next research gate"
+        "text": "The next question is whether the layout result survives real documents"
+      },
+      {
+        "type": "paragraph",
+        "text": "The study now has an evidence-led roadmap: improve proposal recall, compare against the deployed taxonomy on a fair independent cohort, test real Khmer–English scanned and photographed documents, redesign the table's column representation, and evaluate reading direction without supplied answers."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is why separating the tasks matters. We have a useful compact layout result under measured conditions, a failed table hypothesis and an ordering experiment in which a simple rule wins once the relevant information is supplied. Those findings show where to spend the next compute budget and which mechanisms do not yet deserve integration."
       },
       {
         "type": "list",
@@ -474,34 +525,62 @@ export const recentNotes: FieldNote[] = [
           "Redesign the column axis of table reconstruction and test against the corrected document-level split.",
           "Infer reading direction from admissible inputs and compare deterministic and learned ordering on the same mixed-direction pages."
         ]
-      },
-      {
-        "type": "paragraph",
-        "text": "FTC-Struct illustrates why a small-model program should preserve negative results. The strongest measured component is a compact layout detector under a specific dataset and timing regime. The table formulation is not ready, and the learned ordering hypothesis did not beat the direction-aware rule. The next milestone is not a global release claim; it is an independently checked deployment comparison that establishes which components deserve integration."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "FinTech OCR draft PR #88, head 14cced00b3546186a0213de2145017078b4681f3: https://github.com/LazyGreed/fintech-ocr/pull/88 (restricted; as reported on 1 December 2026)."
+        "text": "FTC-Struct research experiment and export-parity report, reviewed 1 December 2026. The underlying branch and checkpoints are not publicly released. Numerical results, test design and limitations are reported in this article."
       },
       {
         "id": "2",
-        "text": "Research protocol: https://github.com/LazyGreed/fintech-ocr/blob/14cced00b3546186a0213de2145017078b4681f3/docs/research/ftc-struct/README.md (restricted)."
+        "text": "DocLayNet, the public document-layout dataset used for the reported same-family evaluation.",
+        "url": "https://github.com/DS4SD/DocLayNet"
       },
       {
         "id": "3",
-        "text": "DocLayNet: https://github.com/DS4SD/DocLayNet. No new experiments were run for this article; external publication requires clearance."
+        "text": "PP-DocLayout_plus-L is the upstream reference named in the study; no comparison against the deployed 11-class fine-tune is claimed."
+      }
+    ],
+    "keyTakeaways": [
+      "A 0.61M-parameter layout model achieved 0.5316 mAP versus 0.2899 for an upstream reference on 500 untouched test pages: +24.17 percentage points.",
+      "Matched layout processing on three CPU threads took 16.5 ms/page versus 422.4 ms/page. This is layout latency, not complete OCR latency.",
+      "The table model missed its quality target; the learned order model lost to a geometric rule given page direction. No new checkpoint is deployed."
+    ],
+    "terms": [
+      {
+        "term": "Layout detection",
+        "definition": "Finding regions such as headings, paragraphs, pictures and tables and assigning their categories."
+      },
+      {
+        "term": "mAP",
+        "definition": "Mean average precision: a summary of detection precision and recall across the evaluated classes and localization thresholds; higher is better."
+      },
+      {
+        "term": "IoU",
+        "definition": "Intersection over union, the area of overlap between two regions divided by their union area."
+      },
+      {
+        "term": "TEDS-Struct",
+        "definition": "Tree-edit-distance-based similarity of table structure, excluding cell text; higher is better."
+      },
+      {
+        "term": "Held-out test",
+        "definition": "Examples not used to fit or select the model."
+      },
+      {
+        "term": "Oracle direction",
+        "definition": "Correct page-reading direction supplied to an algorithm rather than inferred from its inputs."
       }
     ]
   },
   {
     "slug": "measuring-agent-coordination-overhead",
     "index": "N-06",
-    "title": "Measuring the cost of agent coordination",
+    "title": "How much does it cost to coordinate a team of AI coding agents?",
     "category": "Agent Systems",
     "statusNote": "Engineering research · Dec 2026",
-    "summary": "Quintet's adaptive V2 and heterogeneous V3 workflow experiments, with paired replay outcomes, acceptance boundaries and the difference between tool-call reductions and real provider cost.",
+    "summary": "Quintet measures the coordination overhead of three workflow variants using scripted tasks, showing why fewer handoffs do not automatically mean lower latency or cost.",
     "relatedProjectSlugs": [
       "quintet",
       "murmur"
@@ -509,21 +588,21 @@ export const recentNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "Delegation is an engineering resource, not a free multiplier. Every parallel workstream requires a defined contract, access boundaries, an ownership decision, handoff, verification and integration. For a large task, these costs can buy isolation and concurrency. For a one-file change, they can become the dominant workload. Quintet investigates how to retain independent review and revision-bound evidence without asking the coordinator to perform bookkeeping that a deterministic runtime could execute."
+        "text": "AI coding agents can work in parallel, but somebody must decide what each agent owns, check their work and combine the results. Those steps are easy to overlook when the headline is simply that several agents completed a task. Quintet is a practical coordination system, and its experiments ask how to retain meaningful verification without wasting the coordinator's time on bookkeeping. The useful comparison is not the number of agents or tools available: it is the total cost of delivering a verified result."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "architecture",
-        "text": "1. Match the workflow to the shape of the task"
+        "text": "Organize the work, not just the agents"
       },
       {
         "type": "paragraph",
-        "text": "The public default workflow uses native subagents across Pi, Claude Code, Antigravity CLI and Codex. The coordinator assigns Nora to research, Felix to implementation, Vera to independent review and Iris to acceptance checks. V1 sequences named handoffs. V2 additionally models dependencies and binds verification to the landed revisions. Both retain exclusive write ownership and a separate combined check for parallel work. The coordinator does not gain permission to merge, push or deploy merely because a worker reports success."
+        "text": "The public Quintet workflow uses four specialized worker roles: research, implementation, independent review and acceptance checking. The coordinator delegates through existing coding platforms and requires exclusive file ownership for parallel writers. A separate integration check tests the combined result. The released V1 workflow sequences handoffs; V2 also tracks dependencies and evidence validity."
       },
       {
         "type": "paragraph",
-        "text": "The proposed adaptive V2 changes in PR #4 make the routine path smaller, batch checks for independent work, and reserve the full graph process for dependent streams. Recovery state is created on failure rather than as universal ceremony. The proposed V3 runtime in PR #5 schedules tasks from verified prerequisites, transports revision-bound handoffs, receives runtime session notifications, and reconciles interruption or stale evidence. These branches are distinct from released default behavior."
+        "text": "Proposed improvements use a lightweight path for one isolated writer, batch checks for independent streams, and reserve a full dependency graph for work that genuinely depends on earlier changes. The proposed V3 runtime performs more scheduling and recovery itself. Both proposals are under review; they should not be described as the released default behavior."
       },
       {
         "type": "flow",
@@ -554,15 +633,24 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "instrument",
-        "text": "2. Count what the coordinator actually has to do"
+        "text": "Compare the same tasks under the same acceptance rules"
       },
       {
         "type": "paragraph",
-        "text": "A matched offline replay isolates workflow mechanics from model variability. The latest comparison uses real local Git and verification scripts with scripted inputs; the V3 fake adapter runs under Bubblewrap. Each of six scenarios is repeated three times for each of three arms, giving 54 trials. Scenarios include one stream, two independent streams, an invalidated upstream dependency, an ownership failure and retry, an interruption and resumption, and an integration failure followed by retry. The acceptance probes must pass before a reduction in protocol activity is meaningful."
+        "text": "The offline comparison uses real local Git and verification scripts with scripted worker inputs. Six scenarios include a routine change, two independent changes, stale evidence, an ownership conflict, an interrupted session and an integration failure. Three repetitions per variant produce 18 cases for each workflow, 54 in total. The same acceptance checks must pass before resource reductions are interpreted."
+      },
+      {
+        "type": "paragraph",
+        "text": "All three variants passed every case. The improved V2 reduced installed rule bytes from 23,848 to 17,671; proposed V3 reduced average coordinator turns from 3.17 to 1.67 and calls from 28.50 to 11.00. Yet its average replay time increased from 1.14 to 5.06 seconds, and estimated cost rose from $0.04710 to $0.05880. The estimate uses fixture payloads and synthetic usage, not actual provider billing."
+      },
+      {
+        "type": "math",
+        "formula": "Reduction in coordinator calls = (28.50 − 11.00) / 28.50 ≈ 61.4%",
+        "caption": "Relative reduction in the replayed coordinator-facing calls, not total tokens, end-to-end latency or billed cost."
       },
       {
         "type": "table",
-        "caption": "Offline replay means across 18 trials per arm; these are not live-provider results.",
+        "caption": "Offline replay means across 18 trials per model or condition; these are not live-provider results.",
         "headers": [
           "Metric",
           "Original V2",
@@ -609,13 +697,9 @@ export const recentNotes: FieldNote[] = [
         ]
       },
       {
-        "type": "paragraph",
-        "text": "V2's improvement lowers installed rule size by 25.9% and reduces coordinator tool calls, while V3 moves more coordination into its runtime. Yet V3 has higher wall time and estimated cost in this replay. The apparent disagreement is the useful observation: fewer coordinator turns are not a sufficient proxy for total inference tokens, latency or dollars. Input tokens in V3's replay are 8,313 on average versus 3,013 for original V2, while output and cache quantities change independently. The cost values are estimates from fixture payloads and synthetic usage events."
-      },
-      {
         "type": "chart",
         "title": "Three-arm replay: coordination and execution costs",
-        "caption": "18 accepted scripted trials per arm. Panels have distinct units; replay time and estimated dollars are not live provider measurements.",
+        "caption": "18 accepted scripted trials per model or condition. Panels have distinct units; replay time and estimated dollars are not live provider measurements.",
         "panels": [
           {
             "title": "Coordinator turns",
@@ -687,7 +771,15 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "routine",
-        "text": "3. The ceremony tax is largest on small tasks"
+        "text": "A small change should not require a large process"
+      },
+      {
+        "type": "paragraph",
+        "text": "A one-file task with no dependencies can often follow a direct implementation and verification path. In the routine single-stream replay, original V2 used nine coordinator-facing calls, improved V2 six and V3 five. With two independent streams, the counts were 25, 24 and nine. The proposed runtime reduces repeated coordinator interactions in these scenarios."
+      },
+      {
+        "type": "paragraph",
+        "text": "Dependencies remain important when one change alters another's inputs. A successful test from an older revision may become invalid; a conflicting file write needs to be caught before integration. All replayed variants detect the scripted violations and stale evidence. That is evidence about these scenarios, not a proof that the system can handle every possible live-agent behavior."
       },
       {
         "type": "table",
@@ -724,10 +816,6 @@ export const recentNotes: FieldNote[] = [
             "9"
           ]
         ]
-      },
-      {
-        "type": "paragraph",
-        "text": "The direct path in V3 removes relays that are not necessary when there is little dependency uncertainty. For dependent work, however, a prior verification result can become stale after an upstream revision changes. A workflow must not trade away that invariant for a lower call count. All three arms detect the scripted stale evidence and ownership violations, report no redundant dispatches or unsupported completions in these scenarios, and satisfy the scripted acceptance probes. This establishes a bounded behavioral equivalence of the replay, not a guarantee on arbitrary live tasks."
       },
       {
         "type": "chart",
@@ -783,7 +871,15 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "next",
-        "text": "4. Design the live test before making a cost claim"
+        "text": "What a live evaluation needs to measure"
+      },
+      {
+        "type": "paragraph",
+        "text": "A fair provider-backed comparison would pair tasks by starting repository, model, access and acceptance criteria. It would record actual input, output and cached tokens, billing, retries and time to a verified result. The final code should be independently checked regardless of the orchestration variant."
+      },
+      {
+        "type": "paragraph",
+        "text": "Measure routine and dependent work separately, because their overhead is different. A coordinator with fewer turns can still consume more provider tokens or require more worker time. The current experiment establishes a useful coordination trade-off and motivates a live study; it does not claim a cost advantage for the proposed runtime."
       },
       {
         "type": "list",
@@ -793,34 +889,56 @@ export const recentNotes: FieldNote[] = [
           "Evaluate task quality independently rather than declaring success when a workflow reaches its terminal state.",
           "Separate orchestration latency from worker execution time and setup cost; test interruption recovery with an explicit expected revision."
         ]
-      },
-      {
-        "type": "paragraph",
-        "text": "The live matched three-arm comparison is still pending. A practical portfolio claim today is that the replay shows lower coordinator-facing ceremony in the new workflows under scripted scenarios, with mixed cost proxies. The decision to use a graph runtime must depend on the real task distribution. Murmur's null handoff result reinforces the same principle: the existence of an additional agent or a more formal message does not, on its own, establish useful information transfer."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "Quintet public README: https://github.com/LazyGreed/quintet."
+        "text": "Quintet public project and current installation/workflow documentation.",
+        "url": "https://github.com/LazyGreed/quintet"
       },
       {
         "id": "2",
-        "text": "Adaptive V2 review: https://github.com/LazyGreed/quintet/pull/4."
+        "text": "Adaptive V2 proposal, under review on 1 December 2026.",
+        "url": "https://github.com/LazyGreed/quintet/pull/4"
       },
       {
         "id": "3",
-        "text": "V3 runtime and three-arm replay: https://github.com/LazyGreed/quintet/pull/5. Unmerged as inspected on 1 December 2026; no live provider benchmark claimed."
+        "text": "Proposed V3 runtime and offline three-arm replay, under review on 1 December 2026.",
+        "url": "https://github.com/LazyGreed/quintet/pull/5"
+      }
+    ],
+    "keyTakeaways": [
+      "All three workflow variants passed 18/18 scripted acceptance cases in the reported comparison.",
+      "The proposed runtime lowered mean coordinator-facing calls from 28.50 to 11.00 but had higher replay wall time and estimated cost.",
+      "The replay uses scripted adapters and local Git; live-provider cost and model behavior remain unmeasured."
+    ],
+    "terms": [
+      {
+        "term": "Coordinator",
+        "definition": "The agent or runtime responsible for assigning work, dependencies and final checks."
+      },
+      {
+        "term": "Workstream",
+        "definition": "A bounded unit of work with explicit ownership and acceptance criteria."
+      },
+      {
+        "term": "Revision-bound evidence",
+        "definition": "A verification result tied to the exact code revision that was tested."
+      },
+      {
+        "term": "Offline replay",
+        "definition": "A scripted reproduction of workflow actions, not a live model-provider experiment."
       }
     ]
   },
   {
     "slug": "controls-before-model-capacity",
     "index": "N-07",
-    "title": "Controls before model capacity",
+    "title": "Can a model learn small programs that change its own behavior?",
     "category": "Machine Learning / Memory",
     "statusNote": "Research note · Dec 2026",
-    "summary": "Eidavyr's operator, late-binding and English byte-decoder instruments illustrate why exact baselines, acquisition rights and held-out evidence must precede scaling.",
+    "summary": "Eidavyr investigates composable parameter changes, but perfect synthetic fits and a working byte decoder are not enough when simpler controls match or beat them.",
     "relatedProjectSlugs": [
       "eidavyr",
       "pmm",
@@ -829,17 +947,21 @@ export const recentNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "When a small learned model successfully reproduces a synthetic behavior, it is tempting to interpret the fit as evidence for a new mechanism. But there are at least three explanations: the mechanism has learned a useful generalization, the evaluation is saturated by an existing simple algorithm, or the task can be solved by memorizing the training distribution. A research program should separate these possibilities before spending a larger compute budget. Eidavyr provides a concrete example through its composable weight-program experiments."
+        "text": "A neural network stores behavior in its learned parameters. Rather than repeat a long instruction history, could a model learn small transformations that change its behavior, compose several changes in order and later reverse them? Eidavyr explores that idea. The challenge is not to demonstrate that matrices can be multiplied or that a tiny model can fit a toy example. It is to show that learning the transformation gives an advantage over an inexpensive exact method. The early experiments explain why a strong baseline is essential before increasing model capacity."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "operator",
-        "text": "1. First establish the algebra"
+        "text": "First make the mathematical operation correct"
       },
       {
         "type": "paragraph",
-        "text": "A weight program is a parameterized transformation intended to change the behavior of a model or an internal representation. For affine maps, the bias must be composed with the matrix rather than treated as an independent additive afterthought. A useful operator instrument therefore checks order, numerical agreement, artifact reload and rollback before fitting a learned writer. Mathematical correctness of an operator does not imply that a language model can learn to select it or generalize it."
+        "text": "Two transformations that each contain a matrix and offset cannot be composed by simply adding their offsets. The second matrix also acts on the first offset. Their order can change the outcome. An operator prototype must check the full composition, numerical consistency, serialization and rollback before a trained writer is evaluated."
+      },
+      {
+        "type": "paragraph",
+        "text": "Eidavyr's initial NumPy experiments verify those properties for homogeneous and affine representations, including bounded repair and artifact reload. These checks establish that an implementation can express the transformation. They do not establish that a language model can learn when to use it. The equation below explains the algebra rather than claiming a new learning algorithm."
       },
       {
         "type": "math",
@@ -847,14 +969,18 @@ export const recentNotes: FieldNote[] = [
         "caption": "Composition of two affine maps; ordering and transformed bias are part of the contract."
       },
       {
-        "type": "paragraph",
-        "text": "Eidavyr's E0 record covers homogeneous and affine NumPy operator checks, ordered composition, bias-aware compilation, bounded repair and artifact reload or rollback. These checks are mechanism-level engineering evidence. They do not establish general text intelligence. The next step is a learned writer trained under an objective that tests whether the program interface offers something not captured by a strong exact control."
-      },
-      {
         "type": "heading",
         "level": 2,
         "id": "late-binding",
-        "text": "2. A ceiling can make a positive result uninformative"
+        "text": "A perfect result can still fail to distinguish a mechanism"
+      },
+      {
+        "type": "paragraph",
+        "text": "The development-only synthetic grammar tests whether a fitted affine writer can respond to a sequence of instructions, including reversal pairs and starts that occur later in the sequence. It reached 4,416/4,416 development rows, 288/288 reversal pairs and 1,024/1,024 late starts. Those numbers look impressive until the exact ledger is included: it reaches the same ceiling using two logical prefix bytes instead of 48."
+      },
+      {
+        "type": "paragraph",
+        "text": "The ledger is a simple explicit record of what the synthetic grammar requires. The measured byte count covers logical prefix state, not a whole model or storage system. Because the exact solution matches all outcomes, the experiment does not provide evidence that the learned interface offers an advantage. A successor needs a condition where direct lookup or the exact ledger cannot already saturate the task."
       },
       {
         "type": "table",
@@ -888,10 +1014,6 @@ export const recentNotes: FieldNote[] = [
         ]
       },
       {
-        "type": "paragraph",
-        "text": "All three endpoints reach the same ceiling for the learned affine fits and the exact ledger. The two-byte logical prefix comparator is much smaller than the 48-byte writer representation for this particular instrument. The result does not falsify every possible weight-program architecture, but it removes the rationale for advancing full E1 on this task. An improved experiment needs unseen combinations, a distribution where the exact ledger is genuinely constrained, or a well-defined additional behavior that the proposed interface can express."
-      },
-      {
         "type": "chart",
         "title": "Cost of an equally successful synthetic representation",
         "caption": "Reported logical prefix bytes on the fixed development-only grammar. Both representations reached the same endpoint ceilings; this is not full model storage.",
@@ -920,7 +1042,15 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "language",
-        "text": "3. A language model needs a language baseline"
+        "text": "Before claiming language intelligence, compare with a language predictor"
+      },
+      {
+        "type": "paragraph",
+        "text": "The separate language instrument trains a 246,432-parameter English byte decoder and evaluates it on text by authors excluded from training. Its teacher-forced development score is 3.308 bits per byte. A matched byte n-gram achieves 2.949, which is better because the correct text receives more probability. The model can be trained and reloaded, but the prediction objective has not surpassed the conventional baseline."
+      },
+      {
+        "type": "paragraph",
+        "text": "This result is useful because it rules out an inflated conclusion. A compact operator interface plus a fitted language decoder is not evidence of instruction following, coding, reasoning or parity with a commercial model. The basic text objective must first demonstrate meaningful improvement under fair comparisons."
       },
       {
         "type": "table",
@@ -939,10 +1069,6 @@ export const recentNotes: FieldNote[] = [
             "2.949"
           ]
         ]
-      },
-      {
-        "type": "paragraph",
-        "text": "The bounded decoder demonstrates training, reload and a fixed affine inference port. Its development score trails the matched n-gram. This is a stronger limitation than simply noting that the model is small: an inexpensive conventional predictor is better on the measured endpoint. It follows that broad language competence, instruction following, coding and comparisons to large commercial models remain future targets rather than achieved capabilities."
       },
       {
         "type": "chart",
@@ -973,11 +1099,15 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "protocol",
-        "text": "4. Design a discriminating instrument"
+        "text": "Design a test with genuine room for improvement"
       },
       {
         "type": "paragraph",
-        "text": "A useful mechanism experiment controls not only parameter count but also acquisition rights and information access. An exact baseline must receive the same examples as the learned system. A compiled model should be charged for its operator bases, program state, initialization, and any external decoder or shared covariates. Compare the complete acquisition-to-inference pathway, because a compact final artifact may depend on an expensive or uncounted construction procedure."
+        "text": "Give learned and conventional methods the same observations. Count the bytes needed for their parameter bases, program state and serialized metadata, as well as the compute needed to construct and apply them. Hold development and final test worlds apart. A proposed efficiency claim must include setup costs, not just the final payload size."
+      },
+      {
+        "type": "paragraph",
+        "text": "A discriminating objective should require generalization to unfamiliar instruction combinations or a resource constraint that affects the competing exact method. Set the success margin before the run and check that it can actually be reached. If the strong baseline is already perfect, change the scientific question instead of declaring a tie a success."
       },
       {
         "type": "list",
@@ -1018,35 +1148,58 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "interpretation",
-        "text": "5. Negative evidence is an allocation decision"
+        "text": "What the negative evidence buys us"
       },
       {
         "type": "paragraph",
-        "text": "PMM's matched memory experiments and Khmer Decision Lab's specialist comparisons provide analogous lessons. A learned module can be useful relative to a deliberately weak control and still lose to the strong one. For a compute-constrained program, this is not a failure of ambition; it is the evidence needed to decide which mechanism merits further work. The scientific question remains whether a jointly learned operator basis, causal writer and composition objective can improve retention and generalization in a test where simpler methods cannot already achieve the same result."
+        "text": "The broad research question remains whether jointly learning a shared operator basis, a causal program writer and a composition objective can improve retention and generalization. The current evidence does not establish that advantage. Correct mathematical operators, successful serialization and small-scale fitting are foundations; the exact-control and language-prediction results define the next obstacles."
+      },
+      {
+        "type": "paragraph",
+        "text": "For a compact-model research program, this discipline saves computation. PMM's matched memory controls and Khmer Decision Lab's specialist comparisons follow the same principle. Train a larger model only after a smaller controlled test distinguishes the proposed mechanism from simpler alternatives."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "Eidavyr README and validation: https://github.com/0x1d1e/eidavyr/blob/main/docs/VALIDATION.md (restricted)."
+        "text": "Eidavyr mathematical validation, development-only mechanism pilot and English language-instrument report, reviewed 1 December 2026. The implementation is not publicly released; no general-language capability or commercial-model comparison is claimed."
       },
       {
         "id": "2",
-        "text": "Language instrument: https://github.com/0x1d1e/eidavyr/blob/main/docs/LANGUAGE_INSTRUMENT.md (restricted)."
+        "text": "Related research articles in this notebook: PMM's predictive-memory experiments and PHOENIX's behavior-transfer experiments."
+      }
+    ],
+    "keyTakeaways": [
+      "The affine transformation prototype verifies composition and rollback; this is mathematical correctness, not general intelligence.",
+      "On a fixed synthetic task, both learned and exact methods reached all measured endpoints; the exact method used two logical prefix bytes versus 48.",
+      "The 246,432-parameter English byte decoder trails a matched statistical predictor. The wider learning hypothesis remains unproven."
+    ],
+    "terms": [
+      {
+        "term": "Affine transformation",
+        "definition": "A map x ↦ Ax + b, combining a matrix A and offset b."
       },
       {
-        "id": "3",
-        "text": "Research archive, Eidavyr historical evidence: https://github.com/0x1d1e/research/blob/main/docs/reports/eidavyr/index.md (restricted)."
+        "term": "Weight program",
+        "definition": "In this research, a compact parameter transformation intended to alter model behavior."
+      },
+      {
+        "term": "Exact control",
+        "definition": "A non-learned algorithm that solves the specified task directly from the available information."
+      },
+      {
+        "term": "N-gram",
+        "definition": "A statistical predictor using a short sequence of preceding text units."
       }
     ]
   },
   {
     "slug": "synthetic-ocr-data-and-provenance",
     "index": "N-08",
-    "title": "Synthetic OCR data should be traceable",
+    "title": "How to generate realistic OCR training data without fooling your benchmark",
     "category": "Language Technology / Vision",
     "statusNote": "Engineering note · Dec 2026",
-    "summary": "OCR Foundry's multilingual rendering and reproducible dataset-generation contract, the role of geometric degradation, and how to build a benchmark that cannot be won by memorizing the generator.",
+    "summary": "OCR Foundry turns licensed text into controlled training images, records their provenance and separates generated training examples from independent evaluation.",
     "relatedProjectSlugs": [
       "ocr-foundry",
       "fintech-ocr",
@@ -1055,21 +1208,21 @@ export const recentNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "Synthetic data gives an OCR researcher control over text, font, layout and degradation. The same control creates a dangerous shortcut: a recognizer can learn the rendering pipeline's signatures rather than real text. The objective is not the maximum number of generated images. It is a data distribution whose assumptions are explicit, whose labels survive transformations, and whose evaluation can reveal gaps between simulated and authentic documents. OCR Foundry separates generation, inspection and evaluation so those assumptions can be tested."
+        "text": "A text recognition model learns from examples of images paired with correct text. When labeled documents are scarce, one practical option is to create new examples by rendering existing text in different fonts and simulating realistic capture conditions. But a model trained and tested on the same generator can become excellent at recognizing that generator rather than real documents. OCR Foundry is the public toolkit I built to make synthetic data useful as an experimental instrument instead of an uncontrolled collection of pictures."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "renderer",
-        "text": "1. Render the orthography, not isolated characters"
+        "text": "Rendering text means preserving how its characters belong together"
       },
       {
         "type": "paragraph",
-        "text": "A mixed Khmer–English line may need multiple fonts. Rendering individual codepoints independently can break the shaping relationships inside a Khmer cluster. OCR Foundry supports per-span font selection, variable and bucketed line heights, and an opt-in whole-line multilingual rendering path through Pillow RAQM with cluster-aware fallback. The text label follows the chosen normalization contract, while the rendering engine determines the actual glyph placement. Keep those two layers separate so a visually correct line cannot silently change its reference string."
+        "text": "A Khmer consonant and its combining marks must be shaped together. Drawing each Unicode character separately can destroy the actual written form, even if the label string remains correct. OCR Foundry supports mixed Khmer–English font selection and an optional whole-line multilingual rendering path that respects clusters. It can vary line height while guarding against clipped ink."
       },
       {
         "type": "paragraph",
-        "text": "The documented multilingual-realistic configuration uses a 12-pixel glyph-ink height guard, a 25% clean fraction, Khmer and Latin script-intensity factors, mild rotation and morphological weights. These values are a starting recipe rather than universal optimal settings. The guard checks glyph evidence rather than a nominal font size: a line rendered at a given point size can have very different visible ink extents depending on font and marks."
+        "text": "The documented realistic-rendering recipe uses a minimum 12-pixel glyph-ink height, 25% clean examples, separate intensity factors for Khmer and Latin scripts, and mild rotation and morphological transformation weights. Those settings are a reproducible starting point, not universal optimal values. Inspect visible ink rather than trusting a nominal font size."
       },
       {
         "type": "flow",
@@ -1100,7 +1253,15 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "degradation",
-        "text": "2. Augmentation is a hypothesis about the capture process"
+        "text": "Capture variation should represent a testable assumption"
+      },
+      {
+        "type": "paragraph",
+        "text": "Real documents may be scanned, photographed, compressed, blurred, rotated or unevenly lit. A synthetic generator can imitate some of those effects. Each transformation is an assumption about a real condition; use an independent evaluation to discover whether it actually improves recognition of that condition."
+      },
+      {
+        "type": "paragraph",
+        "text": "The public package includes 28 transformations, page composition, a 3D Capture Lab, Spectrify Physics Lab and optional browser-based document synthesis with 66 templates. These tools make controlled variation possible. The number of transformations or templates is not a measured indication of realism or a guaranteed accuracy gain."
       },
       {
         "type": "table",
@@ -1137,18 +1298,18 @@ export const recentNotes: FieldNote[] = [
         ]
       },
       {
-        "type": "paragraph",
-        "text": "The source tree documents 28 augmentation methods, page composition, a 3D Capture Lab, Spectrify Physics Lab and optional Node/Chromium document synthesis with 66 templates. These tools expand the range of renderable conditions. They do not prove coverage of real scanning, camera optics or institutional document layouts. To evaluate an augmentation, compare the model trained with it against a matched model without it on an independently defined condition, including a clean regression check."
-      },
-      {
         "type": "heading",
         "level": 2,
         "id": "provenance",
-        "text": "3. Reproducibility requires more than a seed"
+        "text": "A seed is not enough to reproduce an image"
       },
       {
         "type": "paragraph",
-        "text": "A deterministic seed controls choices within a known implementation; it does not identify font bytes, library versions, normalization or corpus revisions. OCR Foundry documents reproducibility across worker counts for fixed inputs, fonts, configuration and runtime, with seeded generation using Python augmentation fallbacks rather than native Rust methods. That is a precise boundary. Replacing a font, renderer version or implementation path can change image bytes even when the random seed is identical."
+        "text": "Random seeds control choices made by a known implementation. They do not identify the input font, text, renderer, normalization policy or installed software. The documented seeded generation can reproduce outputs across worker counts when those dependencies and inputs remain fixed; its seeded path uses Python augmentation fallbacks rather than native Rust transformations."
+      },
+      {
+        "type": "paragraph",
+        "text": "Record each sample's reference label, source identity, font digest, configuration, software revision and transformations. A digest identifies particular bytes, so investigators can check whether two artifacts really match. This makes it possible to audit clipping, rendering errors or duplicated labels without assuming that matching filenames mean matching content. Distribute only data and fonts with appropriate rights."
       },
       {
         "type": "code",
@@ -1157,18 +1318,18 @@ export const recentNotes: FieldNote[] = [
         "code": "ocr-foundry generate --config configs/multilingual-realistic.yml \\\n  --corpus corpus.txt --fonts fonts --output data"
       },
       {
-        "type": "paragraph",
-        "text": "A useful dataset manifest should identify a normalized label, source document or source line, font digest, renderer/configuration, transformation history and image identity. This enables deduplication and failure investigation without relying on filenames. Raw and LMDB outputs should be validated against the same label manifest. Where artifacts cannot be redistributed, retain digests and permitted aggregate summaries rather than leaking copyrighted text or sensitive images."
-      },
-      {
         "type": "heading",
         "level": 2,
         "id": "evaluation",
-        "text": "4. Keep the test out of the generator's reach"
+        "text": "Keep the evaluation independent of the training generator"
       },
       {
         "type": "paragraph",
-        "text": "Randomly splitting final rendered images is insufficient when the same text or source document appears under multiple fonts and degradations. Split the source units first; retain linked variants in a single partition. Distinguish rendering generalization (new degradation or font), linguistic generalization (new text) and capture generalization (real images). Every benchmark should declare which dimension is held out. Real documents require an independent, rights-cleared cohort that is not reused to tune the generator."
+        "text": "If the same source sentence is rendered in ten fonts and split randomly afterwards, closely related content may appear in both partitions. Split source documents and lines before producing variants, keeping related images in the same partition. Test different kinds of generalization separately: unfamiliar wording, new typography, new capture conditions and genuine real documents."
+      },
+      {
+        "type": "paragraph",
+        "text": "A useful report includes per-script and per-length errors, clean and degraded conditions, empty predictions and examples of failure. Pin normalization and baseline versions. A rights-cleared real-document cohort should stay independent of generator tuning. This prevents an impressive synthetic score from being presented as real-world performance."
       },
       {
         "type": "list",
@@ -1209,31 +1370,60 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "status",
-        "text": "5. Keep public tooling and experimental claims separate"
+        "text": "A public tool that enables better experiments"
       },
       {
         "type": "paragraph",
-        "text": "The current repository README identifies OCR Foundry 0.2.2 as the version in the tree, with the public package installed via pip. The project is both a training-data generator and an offline evaluation toolkit; its implementation provides a mechanism for controlled experiments. Any claim that a particular generator recipe improves real-world OCR must still be established on an independently admitted benchmark. FTC-Struct and FinTech OCR use the same distinction between generated evidence and held-out real documents."
+        "text": "OCR Foundry provides generation, dataset inspection, page composition and offline comparison tools. The source tree reports version 0.2.2, while the package listing identifies published versions. The package can be used independently of FinTech OCR."
+      },
+      {
+        "type": "paragraph",
+        "text": "Its purpose is to let researchers control the conditions that might improve recognition, then measure those changes against real evidence. A generator has succeeded at its engineering role when the data is traceable and the test can expose its weaknesses. The accuracy benefit of any particular recipe still requires a separate model experiment."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "OCR Foundry README and generation recipe: https://github.com/0x1d1e/ocr-foundry."
+        "text": "OCR Foundry public source, README and multilingual rendering configuration.",
+        "url": "https://github.com/0x1d1e/ocr-foundry"
       },
       {
         "id": "2",
-        "text": "Package: https://pypi.org/project/ocr-foundry/. The source-tree version is not asserted to be the latest published PyPI release."
+        "text": "OCR Foundry Python package and published release information.",
+        "url": "https://pypi.org/project/ocr-foundry/"
+      }
+    ],
+    "keyTakeaways": [
+      "Render complete Khmer and multilingual lines while preserving the intended reference text.",
+      "Use controlled capture transformations, deterministic generation and a traceable record of source and font identities.",
+      "Separate source units before rendering variations, and keep real-document evaluation outside generator tuning."
+    ],
+    "terms": [
+      {
+        "term": "Synthetic data",
+        "definition": "Training examples produced by a program rather than directly collected from the world."
+      },
+      {
+        "term": "Augmentation",
+        "definition": "A controlled change to an image, such as blur, contrast or geometric distortion."
+      },
+      {
+        "term": "Provenance",
+        "definition": "The record of where a sample came from and how it was produced."
+      },
+      {
+        "term": "Data leakage",
+        "definition": "Information shared between training and evaluation in a way that can make the measured result misleading."
       }
     ]
   },
   {
     "slug": "ocr-from-model-to-review",
     "index": "N-09",
-    "title": "From model accuracy to a usable OCR workflow",
+    "title": "What it takes to turn an OCR model into a useful document application",
     "category": "Applied ML / Document Workflows",
     "statusNote": "Engineering note · Dec 2026",
-    "summary": "How recognition, structured page inference, asynchronous service state and human corrections become an inspectable document workflow, with independent evaluation boundaries.",
+    "summary": "Recognition accuracy is only one part of the problem. KhmerOCR Portal shows how model outputs, asynchronous processing, human corrections and exports fit together in an application people can use.",
     "relatedProjectSlugs": [
       "khmerocr-portal",
       "fintech-ocr",
@@ -1242,37 +1432,41 @@ export const recentNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "A model score is not a user outcome. A recognizer may transcribe an isolated line accurately while a document workflow fails because the detector clips a region, a reading-order model moves a heading, an API job never completes, or a correction disappears during export. Applied machine learning has to preserve the connection from the original input through model output and human review. The KhmerOCR platform offers a concrete system boundary: FinTech OCR performs recognition and structure work, while the portal handles the browser-facing document workflow."
+        "text": "Suppose you upload a scanned form, wait for processing and receive text that contains a few mistakes. You need to know whether the job completed, find the wrong words, correct them and download an output that preserves your work. None of those needs is fully captured by a model's recognition score. I built document-AI tooling around this complete journey: FinTech OCR performs machine-learning recognition and structure analysis, while KhmerOCR Portal provides the browser-facing workflow. The connection between them turns a research model into an inspectable engineering system."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "pipeline",
-        "text": "1. Separate document stages"
+        "text": "A document is more than a collection of recognized lines"
+      },
+      {
+        "type": "paragraph",
+        "text": "The recognition network predicts text for a crop. At document level, the system must first correct orientation, find regions, read lines, identify relationships and reconstruct structures such as tables. A perfectly recognized cell can still appear in the wrong column. A heading in the wrong position changes the reading sequence. A meaningful document therefore carries both text and structural information."
+      },
+      {
+        "type": "paragraph",
+        "text": "Separate the stages so a failure can be traced to its source. Comparing reference crops and predicted crops diagnoses recognition versus detection, while table and order measures assess relationships. This is the same design principle behind the independent FTC-Struct research tasks."
       },
       {
         "type": "diagram",
         "diagramKind": "ocr-pipeline",
         "figureNumber": "FIG. N9.1",
-        "caption": "Conceptual stages of an OCR pipeline. A line-recognition result is only one part of the document output."
-      },
-      {
-        "type": "paragraph",
-        "text": "Page-level inference combines orientation, layout and region detection, line recognition, reading order and table reconstruction. Different failure modes propagate differently. A misclassified image region can be excluded before line recognition. Correctly recognized table-cell text can be associated with the wrong column. A correct text block can become unusable when reading order is wrong. Structured output therefore needs to preserve geometry and relations as well as text."
+        "caption": "Illustrative comparison of text-line geometry. Khmer stacked marks require complete crops before recognition."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "contracts",
-        "text": "2. Make the service and browser contract explicit"
+        "text": "Connect model execution to an understandable user workflow"
       },
       {
         "type": "paragraph",
-        "text": "The documented KhmerOCR Portal uses Vue and TypeScript and connects to an OCR backend that owns execution, jobs, storage, authentication, quotas and persistence. The portal is not itself an inference runtime. Runtime payload validation is important at this boundary because TypeScript types do not validate an incoming JSON response. The existing repository captures contract fixtures from a running service and separates client-side validation, route access and service integration. This makes the application testable without assuming every API response is valid."
+        "text": "The browser application submits documents and observes processing through a backend service. The service owns execution, storage, authentication, quotas and persistent job state. The portal owns the user-facing upload, progress, review and export interface. This separation keeps a model change from requiring a complete redesign of the browser."
       },
       {
         "type": "paragraph",
-        "text": "Asynchronous processing should have an inspectable state transition: acceptance of the upload, queued work, progress, successful output or a classified failure. A transient network failure is not proof that the server-side job stopped; a job identifier and recoverable status contract are necessary to avoid creating duplicates. Document corrections likewise should have a clear relationship to the raw prediction. Users need to know whether they are viewing the machine output, their edits or an exported revision."
+        "text": "An interrupted network connection is not proof that processing stopped. Use a stable job identity and recoverable status rather than automatically resubmitting files. Validate data coming from the service at runtime, not just through compile-time types. Keep raw model predictions and the user's corrections distinguishable so an export can preserve the intended revision."
       },
       {
         "type": "flow",
@@ -1303,7 +1497,15 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "metrics",
-        "text": "3. Evaluate the system at several boundaries"
+        "text": "Measure success at every boundary"
+      },
+      {
+        "type": "paragraph",
+        "text": "Character error rate measures the edits needed to turn a recognition prediction into the reference. Layout accuracy measures region detection; table and order metrics measure structural relationships. Neither tells you whether a user can complete the document. A service can return a successful response while the text is wrong, or recognize text accurately while the interface loses corrections."
+      },
+      {
+        "type": "paragraph",
+        "text": "Evaluate model quality and application behavior separately, then connect the outcomes through stable document identities. A representative end-to-end test should upload a difficult document, observe processing, make a correction, export the result and verify that the intended correction survives. Accessibility checks should include keyboard navigation, readable text and recoverable errors."
       },
       {
         "type": "table",
@@ -1347,10 +1549,6 @@ export const recentNotes: FieldNote[] = [
         ]
       },
       {
-        "type": "paragraph",
-        "text": "Character error rate is computed from normalized reference and predicted strings. It cannot measure whether a result is easy to correct. Conversely, a successful job response does not prove the recognized content is correct. Measure the model and application separately, and join results only through a stable document identity. An end-to-end test should include at least one difficult document and assert that the user's correction survives an export, rather than merely asserting that the download button exists."
-      },
-      {
         "type": "flow",
         "title": "A model score is only one evaluation boundary",
         "caption": "Conceptual evaluation stack; no production measurements implied.",
@@ -1379,35 +1577,62 @@ export const recentNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "reliability",
-        "text": "4. Treat failures and access control as part of model deployment"
+        "text": "Treat access and failure recovery as core engineering"
       },
       {
         "type": "paragraph",
-        "text": "A document service processes untrusted files and may receive sensitive content. The review interface should avoid exposing another user's jobs or artifacts. Validate file metadata and paths, restrict privileges, and test recovery behavior under interrupted jobs and expired sessions. For account and quota features, distinguish an administrative restriction from a user action; do not let a frontend control silently override the backend's policy. These are engineering requirements around the model, not substitutes for recognition accuracy."
+        "text": "Document inputs may contain sensitive information or malformed files. Users must not see another user's jobs or artifacts, and backend access rules should not be bypassed by the browser interface. Verify file handling, authorization, job recovery and expired-session behavior independently of model quality."
+      },
+      {
+        "type": "paragraph",
+        "text": "The portal uses runtime response validation, browser and proxy tests and separately maintained user and administration workflows. These engineering checks improve confidence in the boundary, but they do not establish real-world service uptime or recognition quality. Report those endpoints only when actually measured."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "release",
-        "text": "5. Keep integration status honest"
+        "text": "A better model is useful when it reduces the work people must do"
       },
       {
         "type": "paragraph",
-        "text": "The current portal README describes document upload, job progress, result review, corrections, exports, account preferences and operational diagnostics. It documents a same-origin deployment and a backend contract, with browser, component and proxy tests. Proposed deeper integration with the OCR toolkit and developer-facing interfaces needs separate verification; an implemented research export does not prove a deployed service uses it. The same applies to institutional AI Portal features: describe the available user workflow and the source-backed implementation status, not adoption or throughput figures that have not been measured."
+        "text": "The documented application supports document uploads, job progress, review, edits, exports, account preferences and diagnostics. The underlying inference remains a backend responsibility. New model exports and integration proposals are not deployed features until verified through the service."
       },
       {
         "type": "paragraph",
-        "text": "A useful next evaluation compares the complete workflow on a frozen set of representative documents, from submitted input to corrected output. Keep the raw and reviewed representations, classify errors at their originating stage, and measure which changes actually reduce review effort. That is how a better model becomes a better document system."
+        "text": "The next useful evaluation follows representative documents from submitted input to reviewed output, categorizes mistakes by their source and measures correction effort. A model change should reduce that effort without breaking the surrounding workflow. That is how research into better recognition becomes a better document application."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "KhmerOCR Portal README and API contract documentation: https://github.com/LazyGreed/khmerocr-portal (restricted)."
+        "text": "KhmerOCR Portal documented application features and API contract, reviewed 1 December 2026. The source is restricted; the user workflow and engineering boundaries are described here."
       },
       {
         "id": "2",
-        "text": "FinTech OCR: https://github.com/LazyGreed/fintech-ocr (restricted)."
+        "text": "FinTech OCR case study and FTC-Struct research article in this notebook provide the model and structure background."
+      }
+    ],
+    "keyTakeaways": [
+      "Keep recognition, document structure, service reliability and user experience separate enough to measure each.",
+      "Give users an inspectable processing state and preserve the difference between model predictions and human edits.",
+      "Evaluate a complete upload-to-export task, not merely a successful model response."
+    ],
+    "terms": [
+      {
+        "term": "OCR",
+        "definition": "Optical character recognition, which turns images of text into machine-readable text."
+      },
+      {
+        "term": "Asynchronous job",
+        "definition": "A processing task that can continue while the browser waits or reconnects."
+      },
+      {
+        "term": "API contract",
+        "definition": "The agreed format and behavior of communication between a service and its client."
+      },
+      {
+        "term": "Human-in-the-loop",
+        "definition": "A workflow that lets people inspect and correct automated output."
       }
     ]
   }
