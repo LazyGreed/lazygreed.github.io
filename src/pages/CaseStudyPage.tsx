@@ -31,7 +31,10 @@ export function CaseStudyPage() {
     'khmer-tts': 'language-technologies-for-underrepresented-scripts',
   };
   const evidenceNote = relatedNotes.find((note) => note.slug === evidenceSlug[project.slug]);
-  const evidenceFigures = evidenceNote?.blocks.filter((block) => block.type === 'chart').slice(0, 2) ?? [];
+  const evidenceCharts = evidenceNote?.blocks.filter((block) => block.type === 'chart') ?? [];
+  const evidenceFigures = project.slug === 'ftc-struct'
+    ? evidenceCharts.filter((chart) => /layout mAP|latency/i.test(chart.title)).slice(0, 2)
+    : evidenceCharts.slice(0, 2);
 
   const sections = [
     { id: 'introduction', num: '01', title: 'What it is', body: caseStudy.editorialIntro },
@@ -158,19 +161,19 @@ export function CaseStudyPage() {
                   id={sec.id}
                   className="scroll-mt-24 border-t border-[#DCDDD5] pt-6"
                 >
-                  <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-                    <div className="md:col-span-4">
+                  <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+                    <div className="xl:col-span-4">
                       <span className="font-mono text-xs text-[#485BFF]">{sec.num}</span>
                       <h2 className="mt-1 font-sans text-xl font-semibold tracking-[-0.02em] text-[#17191B]">
                         {sec.title}
                       </h2>
                     </div>
-                    <div className="min-w-0 md:col-span-8">
+                    <div className="min-w-0 xl:col-span-8">
                       <p className="article-prose text-base sm:text-[17px] leading-[1.75] text-[#17191B] max-w-[66ch]">
                         {sec.body}
                       </p>
 
-                      {sec.id === 'observations' && evidenceFigures.map((figure) => figure.type === 'chart' ? <ResearchChartFigure key={figure.figureNumber} block={figure} /> : null)}
+                      {sec.id === 'observations' && evidenceFigures.map((figure, i) => figure.type === 'chart' ? <ResearchChartFigure key={figure.figureNumber} block={{ ...figure, figureNumber: `FIG. RESULT ${i + 1}` }} /> : null)}
 
                       {sec.id === 'implementation' && caseStudy.codeExcerpt && (
                         <figure className="mt-6 border border-[#DCDDD5] bg-[#EFEFE8]/55">
@@ -193,14 +196,14 @@ export function CaseStudyPage() {
 
               {/* 10. References & Repository */}
               <section id="references" className="scroll-mt-24 border-t border-[#DCDDD5] pt-6">
-                <div className="grid grid-cols-1 gap-4 md:grid-cols-12">
-                  <div className="md:col-span-4">
+                <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
+                  <div className="xl:col-span-4">
                     <span className="font-mono text-xs text-[#485BFF]">10</span>
                     <h2 className="mt-1 font-sans text-xl font-semibold tracking-[-0.02em] text-[#17191B]">
                       Explore further
                     </h2>
                   </div>
-                  <div className="md:col-span-8">
+                  <div className="xl:col-span-8">
                     <ul className="divide-y divide-[#DCDDD5] border-y border-[#DCDDD5]">
                       {caseStudy.references.map((ref) => {
                         const isInternal = ref.url?.startsWith('/');

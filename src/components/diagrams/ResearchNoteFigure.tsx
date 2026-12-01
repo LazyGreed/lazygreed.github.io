@@ -25,7 +25,7 @@ function FigureFrame({ block, kind, children }: {
         <h3 id={titleId} className="mb-5 font-sans text-lg font-semibold leading-snug text-[#17191B]">{block.title}</h3>
         {children}
       </div>
-      <figcaption id={captionId} className="border-t border-[#DCDDD5] px-4 py-3 text-xs leading-relaxed text-[#656A67]">
+      <figcaption id={captionId} className="border-t border-[#DCDDD5] article-prose px-4 py-4 text-sm leading-relaxed text-[#656A67]">
         {block.caption}
       </figcaption>
     </figure>
@@ -46,7 +46,7 @@ function ChartPanel({ panel }: { panel: ResearchChartPanel }) {
   return (
     <section aria-labelledby={label} className="min-w-0 border-t border-[#DCDDD5] pt-4 first:border-t-0 first:pt-0">
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
-        <h4 id={label} className="font-sans text-sm font-semibold text-[#17191B]">{panel.title}</h4>
+        <h4 id={label} className="font-sans text-base font-semibold text-[#17191B]">{panel.title}</h4>
         <span className="font-mono text-xs text-[#656A67]">{panel.unit}</span>
       </div>
       {panel.reference && (
@@ -62,7 +62,7 @@ function ChartPanel({ panel }: { panel: ResearchChartPanel }) {
               <span className="min-w-0 text-sm leading-snug text-[#17191B] [overflow-wrap:anywhere]">{row.label}</span>
               <span className="font-mono text-sm font-medium tabular-nums text-[#17191B]">{format(row.value)}</span>
             </div>
-            <div aria-hidden="true" className="relative h-5 border border-[#DCDDD5] bg-[#EFEFE8]">
+            <div aria-hidden="true" className="relative h-6 border border-[#DCDDD5] bg-[#EFEFE8]">
               {[25, 50, 75].map((tick) => (
                 <span key={tick} className="absolute inset-y-0 border-l border-[#DCDDD5]" style={{ left: `${tick}%` }} />
               ))}

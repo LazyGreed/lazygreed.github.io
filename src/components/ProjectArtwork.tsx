@@ -40,7 +40,7 @@ export function ProjectArtwork({
             អក្សរខ្មែរ · Document Line 01
           </text>
           <text x="288" y="56" fill={cobalt} fontSize="9.5" fontFamily="IBM Plex Mono, monospace">
-            detector.onnx
+            text region
           </text>
 
           {/* Stacked Khmer glyph envelope illustration */}
@@ -179,7 +179,7 @@ export function ProjectArtwork({
       return (
         <svg viewBox="0 0 420 220" className={`w-full h-auto ${className}`} fill="none" aria-hidden="true">
           <text x="36" y="20" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">
-            REMLI-KM · SSM d=320 (194,560 B) + 128x64-d RING (260,232 B)
+            TOKEN SEQUENCE · FIXED-SIZE MEMORY STATE
           </text>
           {/* Stride steps */}
           {[0, 1, 2, 3].map((step) => {
@@ -201,7 +201,7 @@ export function ProjectArtwork({
                   S_{step}
                 </text>
                 <text x={x + 9} y="118" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">
-                  128ch
+                  State
                 </text>
 
                 {/* Input stride arrow */}
@@ -217,7 +217,7 @@ export function ProjectArtwork({
                   strokeWidth="1.2"
                 />
                 <text x={x + 8} y="39" fill={highlight ? cobalt : '#656A67'} fontSize="8" fontFamily="IBM Plex Mono, monospace">
-                  {step === 0 ? 'read0' : 'rd->wr'}
+                  {step === 0 ? 'retain' : 'update'}
                 </text>
 
                 {/* Horizontal SSM recurrence */}
@@ -311,7 +311,7 @@ export function ProjectArtwork({
       const nodes = projectFlows[type];
       return (
         <svg viewBox="0 0 360 180" className={`w-full h-auto ${className}`} fill="none" aria-hidden="true">
-          <text x="20" y="26" fill="#656A67" fontSize="10" fontFamily="IBM Plex Mono, monospace">CONCEPTUAL SYSTEM / 03 MODULES</text>
+          <text x="20" y="26" fill="#656A67" fontSize="10" fontFamily="IBM Plex Mono, monospace">SYSTEM OVERVIEW / 3 COMPONENTS</text>
           <path d="M 20 42 H 340 M 20 144 H 340" stroke="#DCDDD5" strokeDasharray="3 4" />
           {nodes.map((node, i) => {
             const x = 20 + 113 * i;
@@ -320,7 +320,7 @@ export function ProjectArtwork({
                 {i > 0 && <path d={`M ${x - 19} 91 H ${x - 3}`} stroke={cobalt} strokeWidth="1.5" />}
                 <rect x={x} y="61" width="94" height="61" fill="#F7F7F2" stroke={i === 1 || isActive ? cobalt : accent} />
                 <text x={x + 8} y="81" fill="#656A67" fontSize="10" fontFamily="IBM Plex Mono, monospace">0{i + 1}</text>
-                <text x={x + 8} y="100" fill="#17191B" fontSize="13" fontWeight="600" fontFamily="Instrument Sans, sans-serif">{node.label.split(' · ')[1]}</text>
+                <text x={x + 8} y="96" fill="#17191B" fontSize="11" fontWeight="600" fontFamily="Instrument Sans, sans-serif">{(node.label.split(' · ')[1] ?? node.label).split(' ').map((word, j) => <tspan key={`${word}-${j}`} x={x + 8} dy={j === 0 ? 0 : 12}>{word}</tspan>)}</text>
                 <circle cx={x + 94} cy="91" r="2.5" fill={cobalt} />
               </g>
             );
