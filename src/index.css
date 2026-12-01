@@ -95,14 +95,14 @@
   width: max-content;
   min-width: min(100%, 12rem);
   margin-inline: auto;
-  font-family: math, "Cambria Math", "STIX Two Math", serif;
+  font-family: "Cambria Math", "STIX Two Math", "DejaVu Math TeX Gyre", "Latin Modern Math", "STIX Math", math, serif;
   font-size: clamp(1.125rem, 2.5vw, 1.5rem);
   font-weight: normal;
 }
 
 /* Formula labels inside figures stay native HTML MathML, not SVG text. */
 .math-inline {
-  font-family: math, "Cambria Math", "STIX Two Math", serif;
+  font-family: "Cambria Math", "STIX Two Math", "DejaVu Math TeX Gyre", "Latin Modern Math", "STIX Math", math, serif;
   font-weight: normal;
   color: currentColor;
 }
