@@ -86,10 +86,18 @@ export interface Project {
     | 'ocr-foundry'
     | 'murmur'
     | 'pmm'
-    | 'albert'
     | 'kanade'
     | 'khmer-asr'
-    | 'khmer-tts';
+    | 'khmer-tts'
+    | 'ftc-struct'
+    | 'quintet'
+    | 'khmerocr-portal'
+    | 'ai-portal'
+    | 'eidavyr'
+    | 'agyva'
+    | 'khmer-decision-lab';
+  tagline: string;
+  highlights: { value: string; label: string; detail: string }[];
   technicalFocus: string[];
   caseStudy: ProjectCaseStudy;
 }
@@ -108,12 +116,57 @@ export interface ResearchEdge {
   relation: string;
 }
 
+export interface ResearchChartRow {
+  label: string;
+  value: number;
+  highlight?: boolean;
+  /** Optional reported interval, in the same units as value. */
+  interval?: [number, number];
+}
+
+export interface ResearchChartPanel {
+  title: string;
+  unit: string;
+  /** Zero-based axis maximum; all plotted values must fit. */
+  max: number;
+  precision: number;
+  rows: ResearchChartRow[];
+  reference?: { value: number; label: string };
+}
+
+export interface ResearchChartBlock {
+  type: 'chart';
+  figureNumber: string;
+  title: string;
+  caption: string;
+  panels: ResearchChartPanel[];
+}
+
+export interface ResearchFlowBlock {
+  type: 'flow';
+  figureNumber: string;
+  title: string;
+  caption: string;
+  layout: 'sequence' | 'branch';
+  steps: { label: string; detail: string }[];
+}
+
+/** A small, declarative MathML tree. Text leaves are escaped by React. */
+export type MathTag =
+  | 'mi' | 'mn' | 'mo' | 'mtext' | 'mrow' | 'mfrac'
+  | 'msub' | 'msup' | 'munder' | 'munderover' | 'mover'
+  | 'mspace' | 'mtable' | 'mtr' | 'mtd';
+
+export type MathExpression = [MathTag, ...(MathExpression | string)[]];
+
 export type NoteBlock =
+  | ResearchChartBlock
+  | ResearchFlowBlock
   | { type: 'paragraph'; text: string }
   | { type: 'heading'; level: 2 | 3; id: string; text: string }
   | { type: 'list'; ordered?: boolean; items: string[] }
   | { type: 'code'; language: string; caption?: string; code: string }
-  | { type: 'math'; formula: string; caption?: string }
+  | { type: 'math'; formula: string; expression: MathExpression; caption?: string }
   | { type: 'pullquote'; quote: string; attribution?: string }
   | { type: 'table'; caption?: string; headers: string[]; rows: string[][] }
   | {
@@ -132,9 +185,12 @@ export interface FieldNote {
   dateLabel?: string;
   statusNote: string;
   summary: string;
+  /** Visitor-first overview and definitions, optional for archival data. */
+  keyTakeaways?: string[];
+  terms?: { term: string; definition: string }[];
   relatedProjectSlugs: string[];
   blocks: NoteBlock[];
-  footnotes: { id: string; text: string }[];
+  footnotes: { id: string; text: string; url?: string }[];
 }
 
 export interface ExperienceEntry {
@@ -155,7 +211,7 @@ export interface AboutData {
   }[];
   backgroundIntro: string;
   experience: ExperienceEntry[];
-  practiceGroups: {
+  researchPrinciples: {
     label: string;
     items: string[];
   }[];

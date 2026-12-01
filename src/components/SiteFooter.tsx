@@ -26,8 +26,8 @@ export function SiteFooter() {
       <EditorialContainer className="py-16 md:py-24">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#737775]">
-              Contact & Correspondence
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#656A67]">
+              Contact & collaboration
             </p>
             <h2 className="editorial-headline mt-5 font-sans text-4xl font-bold tracking-[-0.035em] text-[#17191B] sm:text-5xl lg:text-6xl leading-[0.98]">
               Let&apos;s make something{' '}
@@ -40,7 +40,7 @@ export function SiteFooter() {
           <div className="lg:col-span-5 flex flex-col justify-between gap-8 lg:pl-8">
             <div className="space-y-4">
               <div className="border-b border-[#DCDDD5] pb-4">
-                <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#737775]">
+                <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67]">
                   Direct Email
                 </span>
                 <div className="mt-2 flex flex-wrap items-center gap-3">
@@ -54,7 +54,7 @@ export function SiteFooter() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex items-center gap-1.5 border border-[#DCDDD5] px-2.5 py-1 font-mono text-[11px] text-[#737775] transition-colors hover:border-[#17191B] hover:text-[#17191B] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 border border-[#DCDDD5] px-2.5 py-1 font-mono text-xs text-[#656A67] transition-colors hover:border-[#17191B] hover:text-[#17191B] cursor-pointer"
                   >
                     {copied ? (
                       <>
@@ -73,7 +73,7 @@ export function SiteFooter() {
 
               {(siteConfig.links.telegram || siteConfig.links.x) && (
                 <div className="border-b border-[#DCDDD5] pb-4">
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#737775]">
+                  <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67]">
                     Direct Channels
                   </span>
                   <div className="mt-2 flex flex-wrap gap-x-6 gap-y-2">
@@ -85,7 +85,7 @@ export function SiteFooter() {
                         className="group inline-flex items-center gap-1 text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
                       >
                         <span>Telegram: {siteConfig.links.telegram.handle}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#737775] group-hover:text-[#485BFF]" aria-hidden="true" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#656A67] group-hover:text-[#485BFF]" aria-hidden="true" />
                       </a>
                     )}
                     {siteConfig.links.x && (
@@ -96,7 +96,7 @@ export function SiteFooter() {
                         className="group inline-flex items-center gap-1 text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
                       >
                         <span>X: {siteConfig.links.x.handle}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#737775] group-hover:text-[#485BFF]" aria-hidden="true" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#656A67] group-hover:text-[#485BFF]" aria-hidden="true" />
                       </a>
                     )}
                   </div>
@@ -105,8 +105,8 @@ export function SiteFooter() {
 
               <div className="grid grid-cols-2 gap-4 pt-1">
                 <div>
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#737775]">
-                    Repositories
+                  <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67]">
+                    Public projects
                   </span>
                   <div className="mt-2 flex flex-col gap-1.5">
                     <a
@@ -116,7 +116,7 @@ export function SiteFooter() {
                       className="group inline-flex items-center gap-1 text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
                     >
                       <span>GitHub (0x1d1e)</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[#737775] group-hover:text-[#485BFF]" aria-hidden="true" />
+                      <ArrowUpRight className="h-3.5 w-3.5 text-[#656A67] group-hover:text-[#485BFF]" aria-hidden="true" />
                     </a>
                     {siteConfig.links.githubSecondary && (
                       <a
@@ -126,14 +126,14 @@ export function SiteFooter() {
                         className="group inline-flex items-center gap-1 text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
                       >
                         <span>GitHub (LazyGreed)</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#737775] group-hover:text-[#485BFF]" aria-hidden="true" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#656A67] group-hover:text-[#485BFF]" aria-hidden="true" />
                       </a>
                     )}
                   </div>
                 </div>
 
                 <div>
-                  <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#737775]">
+                  <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67]">
                     Profile & CV
                   </span>
                   <div className="mt-2 flex flex-col gap-1.5">
@@ -145,7 +145,7 @@ export function SiteFooter() {
                         className="group inline-flex items-center gap-1 text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
                       >
                         <span>LinkedIn</span>
-                        <ArrowUpRight className="h-3.5 w-3.5 text-[#737775] group-hover:text-[#485BFF]" aria-hidden="true" />
+                        <ArrowUpRight className="h-3.5 w-3.5 text-[#656A67] group-hover:text-[#485BFF]" aria-hidden="true" />
                       </a>
                     ) : (
                       <Link
@@ -172,7 +172,7 @@ export function SiteFooter() {
                           className="group inline-flex items-center gap-1 text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
                         >
                           <span>Résumé</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 text-[#737775] group-hover:text-[#485BFF]" aria-hidden="true" />
+                          <ArrowUpRight className="h-3.5 w-3.5 text-[#656A67] group-hover:text-[#485BFF]" aria-hidden="true" />
                         </a>
                       ))}
                   </div>
@@ -183,10 +183,10 @@ export function SiteFooter() {
         </div>
 
         <div className="mt-16 flex flex-col gap-4 border-t border-[#DCDDD5] pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-mono text-xs text-[#737775]">
+          <p className="font-mono text-xs text-[#656A67]">
             {siteConfig.colophon}
           </p>
-          <div className="flex items-center gap-5 font-mono text-xs text-[#737775]">
+          <div className="flex items-center gap-5 font-mono text-xs text-[#656A67]">
             <Link to="/" className="hover:text-[#17191B]">Index</Link>
             <Link to="/work" className="hover:text-[#17191B]">Work</Link>
             <Link to="/notes" className="hover:text-[#17191B]">Notes</Link>

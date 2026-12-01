@@ -19,49 +19,34 @@ import {
 import { DisciplineId, ResearchDomainId } from '../types/portfolio';
 
 const SVG_WIDTH = 800;
-const SVG_HEIGHT = 550;
+const PROJECT_ROW_STEP = 58;
+const SVG_HEIGHT = Math.max(550, 84 + PROJECT_ROW_STEP * (projects.length - 1) + 60);
 
+const scaleY = (y: number) => Math.round(84 + (y - 84) * (SVG_HEIGHT - 144) / (550 - 144));
 const DOMAIN_POSITIONS: Record<ResearchDomainId, { x: number; y: number }> = {
-  ocr: { x: 24, y: 92 },
-  'speech-recognition': { x: 24, y: 158 },
-  'speech-synthesis': { x: 24, y: 224 },
-  'predictive-memory': { x: 24, y: 290 },
-  'agent-systems': { x: 24, y: 356 },
-  'developer-tooling': { x: 24, y: 422 },
-  'systems-engineering': { x: 24, y: 488 },
+  ocr: { x: 24, y: scaleY(92) },
+  'speech-recognition': { x: 24, y: scaleY(158) },
+  'speech-synthesis': { x: 24, y: scaleY(224) },
+  'predictive-memory': { x: 24, y: scaleY(290) },
+  'agent-systems': { x: 24, y: scaleY(356) },
+  'developer-tooling': { x: 24, y: scaleY(422) },
+  'systems-engineering': { x: 24, y: scaleY(488) },
 };
 const DOMAIN_BOX_W = 180;
 const DOMAIN_BOX_H = 36;
 
-const PROJECT_ORDER = [
-  'fintech-ocr',
-  'ocr-foundry',
-  'khmer-asr',
-  'khmer-tts',
-  'pmm',
-  'murmur',
-  'albert',
-  'kanade',
-] as const;
-
-const PROJECT_POSITIONS: Record<string, { x: number; y: number }> = {
-  'fintech-ocr': { x: 322, y: 84 },
-  'ocr-foundry': { x: 322, y: 142 },
-  'khmer-asr': { x: 322, y: 200 },
-  'khmer-tts': { x: 322, y: 258 },
-  pmm: { x: 322, y: 316 },
-  murmur: { x: 322, y: 374 },
-  albert: { x: 322, y: 432 },
-  kanade: { x: 322, y: 490 },
-};
-const PROJECT_BOX_W = 156;
+const PROJECT_ORDER = projects.map((project) => project.slug);
+const PROJECT_POSITIONS: Record<string, { x: number; y: number }> = Object.fromEntries(
+  PROJECT_ORDER.map((slug, index) => [slug, { x: 300, y: 84 + PROJECT_ROW_STEP * index }]),
+);
+const PROJECT_BOX_W = 200;
 const PROJECT_BOX_H = 36;
 
 const DISCIPLINE_POSITIONS: Record<DisciplineId, { x: number; y: number }> = {
-  'language-perception': { x: 590, y: 142 },
-  'memory-learning': { x: 590, y: 290 },
-  'agents-tooling': { x: 590, y: 386 },
-  'systems-engineering': { x: 590, y: 482 },
+  'language-perception': { x: 590, y: scaleY(142) },
+  'memory-learning': { x: 590, y: scaleY(290) },
+  'agents-tooling': { x: 590, y: scaleY(386) },
+  'systems-engineering': { x: 590, y: scaleY(482) },
 };
 const DISCIPLINE_BOX_W = 186;
 const DISCIPLINE_BOX_H = 44;
@@ -184,7 +169,7 @@ export function ResearchGraph() {
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           {/* Primary Disciplines Row */}
           <div className="min-w-0">
-            <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[#737775] mb-2">
+            <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67] mb-2">
               Primary Categories
             </span>
             <div
@@ -205,12 +190,12 @@ export function ResearchGraph() {
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => setSelection({ kind: 'discipline', id: disc.id })}
-                    className={`px-3 py-1.5 font-mono text-xs border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
+                    className={`min-h-[44px] px-3 py-2 font-mono text-xs border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
                       isSelected
                         ? 'border-[#485BFF] bg-[#485BFF] text-[#F7F7F2]'
                         : isRelated
                           ? 'border-[#17191B] bg-[#EFEFE8] text-[#17191B]'
-                          : 'border-[#DCDDD5] bg-[#F7F7F2] text-[#737775] hover:border-[#17191B] hover:text-[#17191B]'
+                          : 'border-[#DCDDD5] bg-[#F7F7F2] text-[#656A67] hover:border-[#17191B] hover:text-[#17191B]'
                     }`}
                   >
                     {disc.label}
@@ -230,10 +215,10 @@ export function ResearchGraph() {
               type="button"
               aria-pressed={viewMode === 'diagram'}
               onClick={() => setViewMode('diagram')}
-              className={`px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
+              className={`px-2.5 py-1 font-mono text-xs uppercase tracking-[0.06em] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
                 viewMode === 'diagram'
                   ? 'bg-[#17191B] text-[#F7F7F2]'
-                  : 'text-[#737775] hover:text-[#17191B]'
+                  : 'text-[#656A67] hover:text-[#17191B]'
               }`}
             >
               Diagram
@@ -242,10 +227,10 @@ export function ResearchGraph() {
               type="button"
               aria-pressed={viewMode === 'list'}
               onClick={() => setViewMode('list')}
-              className={`px-2.5 py-1 font-mono text-[11px] uppercase tracking-[0.06em] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
+              className={`px-2.5 py-1 font-mono text-xs uppercase tracking-[0.06em] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
                 viewMode === 'list'
                   ? 'bg-[#17191B] text-[#F7F7F2]'
-                  : 'text-[#737775] hover:text-[#17191B]'
+                  : 'text-[#656A67] hover:text-[#17191B]'
               }`}
             >
               Index List
@@ -255,7 +240,7 @@ export function ResearchGraph() {
 
         {/* Specific Domains Horizontally Scrollable Compact Selector */}
         <div>
-          <span className="block font-mono text-[10px] uppercase tracking-[0.1em] text-[#737775] mb-2">
+          <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67] mb-2">
             Specific Research Domains
           </span>
           <div
@@ -274,12 +259,12 @@ export function ResearchGraph() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setSelection({ kind: 'domain', id: domain.id })}
-                  className={`px-3 py-1.5 font-mono text-xs border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
+                  className={`min-h-[44px] px-3 py-2 font-mono text-xs border transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
                     isSelected
                       ? 'border-[#485BFF] bg-[#485BFF] text-[#F7F7F2]'
                       : isHighlighted
                         ? 'border-[#485BFF]/60 bg-[#EFEFE8]/70 text-[#17191B]'
-                        : 'border-[#DCDDD5] bg-[#F7F7F2] text-[#737775] hover:border-[#17191B] hover:text-[#17191B]'
+                        : 'border-[#DCDDD5] bg-[#F7F7F2] text-[#656A67] hover:border-[#17191B] hover:text-[#17191B]'
                   }`}
                 >
                   {domain.shortLabel}
@@ -292,10 +277,10 @@ export function ResearchGraph() {
 
       {/* Main Content Area: Synchronized Diagram or Index List + Content-Driven Detail Panel */}
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
-        <div className="lg:col-span-8">
+        <div className="min-w-0 lg:col-span-8">
           {viewMode === 'list' ? (
             <div className="border border-[#DCDDD5] bg-[#F7F7F2]">
-              <div className="flex items-center justify-between border-b border-[#DCDDD5] bg-[#EFEFE8]/70 px-4 py-3 font-mono text-[11px] uppercase tracking-[0.08em] text-[#737775]">
+              <div className="flex items-center justify-between border-b border-[#DCDDD5] bg-[#EFEFE8]/70 px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] text-[#656A67]">
                 <span>Synchronized Landscape Index</span>
                 <span>4 Disciplines · {researchDomains.length} Domains · {projects.length} Systems</span>
               </div>
@@ -324,7 +309,7 @@ export function ResearchGraph() {
                         >
                           {disc.label}
                         </button>
-                        <span className="font-mono text-[11px] text-[#737775]">
+                        <span className="font-mono text-xs text-[#656A67]">
                           {domainsInDisc.length} {domainsInDisc.length === 1 ? 'domain' : 'domains'}
                         </span>
                       </div>
@@ -359,7 +344,7 @@ export function ResearchGraph() {
                                 >
                                   {domain.label}
                                 </button>
-                                <p className="mt-1 text-xs leading-relaxed text-[#737775]">
+                                <p className="mt-1 text-xs leading-relaxed text-[#656A67]">
                                   {domain.description}
                                 </p>
                               </div>
@@ -397,7 +382,7 @@ export function ResearchGraph() {
                                         >
                                           {project.index} · {project.title}
                                         </button>
-                                        <span className="block text-[11px] text-[#737775]">
+                                        <span className="block text-xs text-[#656A67]">
                                           {relation}
                                         </span>
                                       </div>
@@ -408,14 +393,14 @@ export function ResearchGraph() {
                                             href={project.repositoryUrl}
                                             target="_blank"
                                             rel="noreferrer"
-                                            className="font-mono text-[11px] text-[#737775] hover:text-[#17191B]"
+                                            className="font-mono text-xs text-[#656A67] hover:text-[#17191B]"
                                           >
                                             GitHub
                                           </a>
                                         )}
                                         <Link
                                           to={`/work/${project.slug}`}
-                                          className="inline-flex items-center gap-1 font-mono text-[11px] text-[#485BFF] hover:underline"
+                                          className="inline-flex items-center gap-1 font-mono text-xs text-[#485BFF] hover:underline"
                                         >
                                           <span>Case study</span>
                                           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -437,37 +422,37 @@ export function ResearchGraph() {
           ) : (
             <>
               {/* Desktop & Tablet 3-Column SVG Diagram */}
-              <div className="hidden md:block border border-[#DCDDD5] bg-[#F7F7F2] diagram-grid-bg p-4 sm:p-5">
+              <div className="hidden md:block overflow-x-auto border border-[#DCDDD5] bg-[#F7F7F2] diagram-grid-bg p-4 sm:p-5" tabIndex={0} role="region" aria-label="Scrollable research diagram; use Index List for a text alternative">
                 <svg
                   viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
-                  className="w-full h-auto select-none"
+                  className="w-full min-w-[800px] h-auto select-none"
                   role="img"
                   aria-label={statusSummary}
                 >
                   {/* Subtle vertical architectural guide lines */}
                   <g pointerEvents="none">
-                    <line x1="204" y1="48" x2="204" y2="528" stroke="#DCDDD5" strokeWidth="0.75" />
-                    <line x1="322" y1="48" x2="322" y2="528" stroke="#DCDDD5" strokeWidth="0.75" />
-                    <line x1="478" y1="48" x2="478" y2="528" stroke="#DCDDD5" strokeWidth="0.75" />
-                    <line x1="590" y1="48" x2="590" y2="528" stroke="#DCDDD5" strokeWidth="0.75" />
+                    <line x1="204" y1="48" x2="204" y2={SVG_HEIGHT - 22} stroke="#DCDDD5" strokeWidth="0.75" />
+                    <line x1="300" y1="48" x2="300" y2={SVG_HEIGHT - 22} stroke="#DCDDD5" strokeWidth="0.75" />
+                    <line x1="500" y1="48" x2="500" y2={SVG_HEIGHT - 22} stroke="#DCDDD5" strokeWidth="0.75" />
+                    <line x1="590" y1="48" x2="590" y2={SVG_HEIGHT - 22} stroke="#DCDDD5" strokeWidth="0.75" />
                     <line x1="24" y1="44" x2="776" y2="44" stroke="#DCDDD5" strokeWidth="1" />
 
                     {/* Column headers */}
                     <text
                       x="24"
                       y="30"
-                      fill="#737775"
-                      fontSize="10"
+                      fill="#656A67"
+                      fontSize="12"
                       fontFamily="IBM Plex Mono, monospace"
                       letterSpacing="0.08em"
                     >
                       01 / RESEARCH DOMAINS
                     </text>
                     <text
-                      x="322"
+                      x="300"
                       y="30"
-                      fill="#737775"
-                      fontSize="10"
+                      fill="#656A67"
+                      fontSize="12"
                       fontFamily="IBM Plex Mono, monospace"
                       letterSpacing="0.08em"
                     >
@@ -476,8 +461,8 @@ export function ResearchGraph() {
                     <text
                       x="590"
                       y="30"
-                      fill="#737775"
-                      fontSize="10"
+                      fill="#656A67"
+                      fontSize="12"
                       fontFamily="IBM Plex Mono, monospace"
                       letterSpacing="0.08em"
                     >
@@ -625,7 +610,7 @@ export function ResearchGraph() {
                           x="12"
                           y="22"
                           fill={isPrimary ? '#F7F7F2' : '#17191B'}
-                          fontSize="11"
+                          fontSize="13"
                           fontFamily="IBM Plex Mono, monospace"
                           fontWeight={isPrimary ? '500' : '400'}
                           pointerEvents="none"
@@ -713,8 +698,8 @@ export function ResearchGraph() {
                         <text
                           x="12"
                           y="22"
-                          fill={isActive ? '#F7F7F2' : '#737775'}
-                          fontSize="9.5"
+                          fill={isActive ? '#F7F7F2' : '#656A67'}
+                          fontSize="12"
                           fontFamily="IBM Plex Mono, monospace"
                           pointerEvents="none"
                         >
@@ -804,7 +789,7 @@ export function ResearchGraph() {
                           x="14"
                           y="20"
                           fill={isPrimary ? '#F7F7F2' : '#17191B'}
-                          fontSize="11.5"
+                          fontSize="13"
                           fontFamily="Instrument Sans, sans-serif"
                           fontWeight="600"
                           pointerEvents="none"
@@ -814,9 +799,9 @@ export function ResearchGraph() {
                         <text
                           x="14"
                           y="34"
-                          fill={isPrimary ? '#F7F7F2' : '#737775'}
+                          fill={isPrimary ? '#F7F7F2' : '#656A67'}
                           fillOpacity={isPrimary ? 0.85 : 1}
-                          fontSize="9"
+                          fontSize="12"
                           fontFamily="IBM Plex Mono, monospace"
                           pointerEvents="none"
                         >
@@ -831,7 +816,7 @@ export function ResearchGraph() {
               {/* Mobile Accessible Interactive Node Map (Zero horizontal overlap or label clipping) */}
               <div className="md:hidden border border-[#DCDDD5] bg-[#F7F7F2] p-4 space-y-5">
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#737775] mb-2">
+                  <span className="block font-mono text-xs uppercase tracking-[0.08em] text-[#656A67] mb-2">
                     01 / Research Domains
                   </span>
                   <div className="grid grid-cols-2 gap-1.5">
@@ -844,12 +829,12 @@ export function ResearchGraph() {
                           key={domain.id}
                           type="button"
                           onClick={() => setSelection({ kind: 'domain', id: domain.id })}
-                          className={`border px-2.5 py-2 text-left font-mono text-[11px] leading-snug transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
+                          className={`border px-2.5 py-2 text-left font-mono text-xs leading-snug transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
                             isPrimary
                               ? 'border-[#485BFF] bg-[#485BFF] text-[#F7F7F2]'
                               : isActive
                                 ? 'border-[#485BFF] bg-[#EFEFE8]/60 text-[#17191B]'
-                                : 'border-[#DCDDD5] bg-[#F7F7F2] text-[#737775] opacity-45'
+                                : 'border-[#DCDDD5] bg-[#F7F7F2] text-[#656A67] opacity-45'
                           }`}
                         >
                           {domain.shortLabel}
@@ -860,7 +845,7 @@ export function ResearchGraph() {
                 </div>
 
                 <div>
-                  <span className="block font-mono text-[10px] uppercase tracking-[0.08em] text-[#737775] mb-2">
+                  <span className="block font-mono text-xs uppercase tracking-[0.08em] text-[#656A67] mb-2">
                     02 / Project Implementations
                   </span>
                   <div className="grid grid-cols-2 gap-2">
@@ -880,10 +865,10 @@ export function ResearchGraph() {
                               ? 'border-[#485BFF] bg-[#485BFF] text-[#F7F7F2]'
                               : isActive
                                 ? 'border-[#17191B] bg-[#17191B] text-[#F7F7F2]'
-                                : 'border-[#DCDDD5] bg-[#F7F7F2] text-[#737775] opacity-45'
+                                : 'border-[#DCDDD5] bg-[#F7F7F2] text-[#656A67] opacity-45'
                           }`}
                         >
-                          <span className="block font-mono text-[10px] opacity-80">
+                          <span className="block font-mono text-xs opacity-80">
                             {project.index}
                           </span>
                           <span className="block font-sans text-xs font-semibold truncate">
@@ -907,10 +892,10 @@ export function ResearchGraph() {
           {selectedDomainObj && (
             <div>
               <div className="flex items-center justify-between gap-2 border-b border-[#DCDDD5] pb-3">
-                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#485BFF]">
+                <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#485BFF]">
                   Selected Domain
                 </span>
-                <span className="font-mono text-[11px] text-[#737775] tabular-nums">
+                <span className="font-mono text-xs text-[#656A67] tabular-nums">
                   {domainConnectedProjects.length}{' '}
                   {domainConnectedProjects.length === 1 ? 'system' : 'systems'}
                 </span>
@@ -920,12 +905,12 @@ export function ResearchGraph() {
                 {selectedDomainObj.label}
               </h3>
 
-              <p className="mt-2.5 text-sm leading-[1.6] text-[#737775]">
+              <p className="mt-2.5 text-sm leading-[1.6] text-[#656A67]">
                 {selectedDomainObj.description}
               </p>
 
               <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-[#DCDDD5] pt-3">
-                <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#737775]">
+                <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#656A67]">
                   Discipline:
                 </span>
                 <button
@@ -947,7 +932,7 @@ export function ResearchGraph() {
               </div>
 
               <div className="mt-5 border-t border-[#DCDDD5] pt-4">
-                <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#737775]">
+                <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67]">
                   Connected Implementations
                 </span>
                 <ul className="mt-3 divide-y divide-[#DCDDD5]">
@@ -964,7 +949,7 @@ export function ResearchGraph() {
                           <span className="font-sans text-base font-semibold text-[#17191B] group-hover:text-[#485BFF] transition-colors">
                             {project.index} · {project.title}
                           </span>
-                          <span className="mt-1 block text-xs leading-relaxed text-[#737775]">
+                          <span className="mt-1 block text-xs leading-relaxed text-[#656A67]">
                             {relation}
                           </span>
                         </button>
@@ -973,7 +958,7 @@ export function ResearchGraph() {
                       <div className="mt-2 flex flex-wrap items-center gap-4">
                         <Link
                           to={`/work/${project.slug}`}
-                          className="inline-flex items-center gap-1 font-mono text-[11px] text-[#485BFF] hover:underline"
+                          className="inline-flex items-center gap-1 font-mono text-xs text-[#485BFF] hover:underline"
                         >
                           <span>Case study</span>
                           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -983,7 +968,7 @@ export function ResearchGraph() {
                             href={project.repositoryUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 font-mono text-[11px] text-[#737775] hover:text-[#17191B]"
+                            className="inline-flex items-center gap-1 font-mono text-xs text-[#656A67] hover:text-[#17191B]"
                           >
                             <span>{project.repositoryNote || 'GitHub'}</span>
                             <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
@@ -1000,15 +985,15 @@ export function ResearchGraph() {
           {selectedProjectObj && (
             <div>
               <div className="flex items-center justify-between gap-2 border-b border-[#DCDDD5] pb-3">
-                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#485BFF]">
+                <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#485BFF]">
                   Project {selectedProjectObj.index}
                 </span>
-                <span className="font-mono text-[11px] text-[#737775]">
+                <span className="font-mono text-xs text-[#656A67]">
                   {selectedProjectObj.statusLabel}
                 </span>
               </div>
 
-              <p className="mt-4 font-mono text-[11px] text-[#737775]">
+              <p className="mt-4 font-mono text-xs text-[#656A67]">
                 {selectedProjectObj.category}
               </p>
 
@@ -1043,7 +1028,7 @@ export function ResearchGraph() {
               </div>
 
               <div className="mt-5 border-t border-[#DCDDD5] pt-4">
-                <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#737775]">
+                <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67]">
                   Connected Research Domains
                 </span>
                 <ul className="mt-2.5 space-y-2">
@@ -1057,7 +1042,7 @@ export function ResearchGraph() {
                         <span className="font-mono text-xs font-medium text-[#485BFF] group-hover:underline">
                           {domain.label}
                         </span>
-                        <span className="block text-xs text-[#737775]">{relation}</span>
+                        <span className="block text-xs text-[#656A67]">{relation}</span>
                       </button>
                     </li>
                   ))}
@@ -1065,7 +1050,7 @@ export function ResearchGraph() {
               </div>
 
               <div className="mt-5 border-t border-[#DCDDD5] pt-4">
-                <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#737775]">
+                <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67]">
                   Related Disciplines
                 </span>
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -1076,7 +1061,7 @@ export function ResearchGraph() {
                       onClick={() =>
                         setSelection({ kind: 'discipline', id: disc.id })
                       }
-                      className="border border-[#DCDDD5] px-2.5 py-1 font-mono text-[11px] text-[#17191B] hover:border-[#485BFF] hover:text-[#485BFF] transition-colors cursor-pointer"
+                      className="border border-[#DCDDD5] px-2.5 py-1 font-mono text-xs text-[#17191B] hover:border-[#485BFF] hover:text-[#485BFF] transition-colors cursor-pointer"
                     >
                       {disc.label}
                     </button>
@@ -1085,10 +1070,10 @@ export function ResearchGraph() {
               </div>
 
               <div className="mt-5 border-t border-[#DCDDD5] pt-4">
-                <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#737775]">
+                <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67]">
                   Technical Notes
                 </span>
-                <ul className="mt-2 space-y-1 font-mono text-[11px] text-[#737775]">
+                <ul className="mt-2 space-y-1 font-mono text-xs text-[#656A67]">
                   {selectedProjectObj.technicalFocus.map((item) => (
                     <li key={item}>· {item}</li>
                   ))}
@@ -1100,10 +1085,10 @@ export function ResearchGraph() {
           {selectedDisciplineObj && (
             <div>
               <div className="flex items-center justify-between gap-2 border-b border-[#DCDDD5] pb-3">
-                <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[#485BFF]">
+                <span className="font-mono text-xs uppercase tracking-[0.1em] text-[#485BFF]">
                   Primary Discipline
                 </span>
-                <span className="font-mono text-[11px] text-[#737775] tabular-nums">
+                <span className="font-mono text-xs text-[#656A67] tabular-nums">
                   {disciplineProjects.length}{' '}
                   {disciplineProjects.length === 1 ? 'system' : 'systems'}
                 </span>
@@ -1113,12 +1098,12 @@ export function ResearchGraph() {
                 {selectedDisciplineObj.label}
               </h3>
 
-              <p className="mt-2.5 text-sm leading-[1.6] text-[#737775]">
+              <p className="mt-2.5 text-sm leading-[1.6] text-[#656A67]">
                 {selectedDisciplineObj.description}
               </p>
 
               <div className="mt-5 border-t border-[#DCDDD5] pt-4">
-                <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#737775]">
+                <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67]">
                   Research Domains
                 </span>
                 <div className="mt-2.5 flex flex-wrap gap-2">
@@ -1136,7 +1121,7 @@ export function ResearchGraph() {
               </div>
 
               <div className="mt-5 border-t border-[#DCDDD5] pt-4">
-                <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#737775]">
+                <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67]">
                   Connected Systems
                 </span>
                 <ul className="mt-3 divide-y divide-[#DCDDD5]">
@@ -1152,7 +1137,7 @@ export function ResearchGraph() {
                         <span className="font-sans text-base font-semibold text-[#17191B] group-hover:text-[#485BFF] transition-colors">
                           {project.index} · {project.title}
                         </span>
-                        <span className="mt-1 block text-xs leading-relaxed text-[#737775]">
+                        <span className="mt-1 block text-xs leading-relaxed text-[#656A67]">
                           {project.category}
                         </span>
                       </button>
@@ -1160,7 +1145,7 @@ export function ResearchGraph() {
                       <div className="mt-2 flex flex-wrap items-center gap-4">
                         <Link
                           to={`/work/${project.slug}`}
-                          className="inline-flex items-center gap-1 font-mono text-[11px] text-[#485BFF] hover:underline"
+                          className="inline-flex items-center gap-1 font-mono text-xs text-[#485BFF] hover:underline"
                         >
                           <span>Case study</span>
                           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -1170,7 +1155,7 @@ export function ResearchGraph() {
                             href={project.repositoryUrl}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 font-mono text-[11px] text-[#737775] hover:text-[#17191B]"
+                            className="inline-flex items-center gap-1 font-mono text-xs text-[#656A67] hover:text-[#17191B]"
                           >
                             <span>{project.repositoryNote || 'GitHub'}</span>
                             <ExternalLink className="h-2.5 w-2.5" aria-hidden="true" />
@@ -1184,7 +1169,7 @@ export function ResearchGraph() {
             </div>
           )}
 
-          <p className="mt-5 border-t border-[#DCDDD5] pt-3.5 font-mono text-[11px] leading-relaxed text-[#737775]">
+          <p className="mt-5 border-t border-[#DCDDD5] pt-3.5 font-mono text-xs leading-relaxed text-[#656A67]">
             Select any domain, implementation, or discipline node to inspect connections across the notebook.
           </p>
         </aside>

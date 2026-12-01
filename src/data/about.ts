@@ -1,96 +1,80 @@
-import { AboutData } from '../types/portfolio';
+import type { AboutData } from '../types/portfolio';
 
 export const aboutData: AboutData = {
-  headline: 'Curiosity as an engineering discipline.',
-  intro:
-    'I work as an independent software engineer and AI researcher, building small, inspectable systems to test hypotheses about language, memory, and machine agency. Most of my work begins with a concrete friction—a script that standard pipelines misread, an agent loop that wastes context, or a recurrent state whose behavior is easier to understand once implemented from scratch.',
-  previewCopy:
-    'I am an independent software engineer and AI researcher focused on efficient machine learning, language technologies for underrepresented scripts, agent architectures, and open-source systems software. I build small working prototypes to investigate difficult questions directly.',
-  explorationAreas: [
+  "headline": "Building AI that earns its place in the real world.",
+  "intro": "I am a machine learning engineer working at the Fintech Center of Cambodia’s Financial Services Authority. I build systems that help computers understand Khmer documents, investigate how smaller models learn and remember, and develop AI-agent workflows that can be checked rather than simply trusted. My work connects the research question, the experiment, the model and the application that people eventually use.",
+  "previewCopy": "I build practical machine-learning systems and investigate the ideas behind them. My focus is making AI useful on ordinary hardware, supporting Khmer and other underrepresented languages, and measuring what actually works.",
+  "explorationAreas": [
     {
-      title: 'Machine Learning & Predictive Memory',
-      description:
-        'Investigating recurrent architectures, state persistence, and how compact models retain useful structure across sequential observations without unbounded context windows.',
+      "title": "Teaching computers to read documents",
+      "description": "Turn scanned Khmer–English documents into editable text, tables and structured information, while preserving the details that make a page meaningful."
     },
     {
-      title: 'Computer Vision & Document Understanding',
-      description:
-        'Designing lightweight recognition pipelines for complex multi-script layouts—particularly Khmer and English—where stacked diacritics and reading order break naive bounding-box assumptions.',
+      "title": "Making smaller models more capable",
+      "description": "Investigate whether compact models can retain information, adapt and perform verified tasks without relying on ever-larger memory or parameter budgets."
     },
     {
-      title: 'Speech & Language Processing',
-      description:
-        'Building Khmer-first speech recognition and synthesis prototypes with practical attention to natural code-switching and constrained-compute deployment.',
+      "title": "Language and speech for Khmer",
+      "description": "Develop research tools for recognizing and generating Khmer speech, with attention to pronunciation, mixed-language input and measured intelligibility."
     },
     {
-      title: 'Agent Systems & Orchestration',
-      description:
-        'Studying how isolated software agents communicate through narrow, structured contracts rather than verbose prose, turning debugging and workflow orchestration into inspectable state transitions.',
+      "title": "AI agents that can be held accountable",
+      "description": "Design specialized coding-agent teams, measure the value of their communication and independently verify the software changes they produce."
     },
     {
-      title: 'Efficient Architectures & Systems Engineering',
-      description:
-        'Treating CPU budgets, memory footprints, and Linux desktop integration as first-class design constraints rather than afterthoughts.',
+      "title": "Efficient systems and real applications",
+      "description": "Bring models into usable applications, account for latency and memory, and build native desktop and local engineering tools."
     },
     {
-      title: 'Open-Source Engineering',
-      description:
-        'Publishing experimental toolkits and notes in the open so hypotheses can be read, challenged, and rebuilt by others.',
-    },
+      "title": "Research that can be scrutinized",
+      "description": "Share public tools and explain experimental evidence, strong comparisons, negative results and limitations in this notebook."
+    }
   ],
-  backgroundIntro:
-    'Chronological record of engineering roles, independent research, and academic training.',
-  experience: [
+  "backgroundIntro": "My engineering work, independent research and academic background.",
+  "experience": [
     {
-      period: 'Jan 2026 - Present',
-      title: 'Full-Stack Machine Learning Engineer',
-      context: 'Fintech Center of FSA',
-      summary:
-        'Developing full-stack AI portal and Khmer/English OCR workflows spanning synthetic data, PyTorch training, layout and table reconstruction, role-based access, and document review. Built across FinTech OCR (PyTorch, ONNX Runtime, optional Rust/PyO3), KhmerOCR API (FastAPI, ARQ, Redis/Valkey, PostgreSQL with separate general and GPU workers and page-based quotas), KhmerOCR Portal (Vue 3, TypeScript, Zod review and browser-generated exports), and AI Portal (Laravel, Inertia.js, Vue 3 admin panel integrated with FSA SSO).',
+      "period": "Jan 2026 - Present",
+      "title": "Machine Learning Engineer",
+      "context": "Fintech Center of FSA",
+      "summary": "Develop machine-learning models and applications for Khmer–English document recognition and institutional AI services. Work spans training-data generation, recognition models, model export and inference, document layout and table reconstruction, and browser-based review and correction. The goal is a complete workflow that people can use, not an isolated model demonstration."
     },
     {
-      period: 'Ongoing',
-      title: 'Independent AI Research & Open-Source Engineering',
-      context: 'Open-Source & Exploratory R&D',
-      summary:
-        'Building open-source systems and empirical studies across Khmer language tooling, recurrent memory, agent protocols, and Linux systems software. Work includes OCR Foundry / khocr-gen (multiprocess Khmer/English synthetic OCR pipeline with text-disjoint splits and Rust extensions), Khmer Decision Lab (Laya Multilingual intent classification with calibration, frozen-transfer tests, and paired group-bootstrap analysis), Kinetix (Rust LLM gateway with routing/fallback controls and resource-limited WebAssembly plugins), PMM, Murmur, Albert, Kanade, and Whisper/YOLOv8 Khmer audio and scene-text annotation pipelines.',
+      "period": "Ongoing",
+      "title": "Independent AI Research & Open-Source Engineering",
+      "context": "Research and public projects",
+      "summary": "Investigate efficient language models, persistent memory, model adaptation and communication between AI coding agents. Build public tooling for synthetic OCR data, agent orchestration, Khmer text understanding and Linux desktop interfaces. Report controlled results, including unsuccessful experiments, to make the next research decision more informed."
     },
-    // {
-    //   period: 'May 2025 - Aug 2025',
-    //   title: 'Full-Stack Developer',
-    //   context: 'DirexPlay',
-    //   summary:
-    //     'Built RESTful APIs in Go alongside web interfaces with Bootstrap 5 and JavaScript, designed PostgreSQL schemas, SQL queries, and indexes, and implemented JWT authentication.',
-    // },
     {
-      period: '2023 - 2026',
-      title: 'Bachelor of Computer Science',
-      context: 'Cambodia Academy of Digital Technology',
-      summary: 'Specializing in Data Science.',
-    },
+      "period": "2023 - 2026",
+      "title": "Bachelor of Computer Science",
+      "context": "Cambodia Academy of Digital Technology",
+      "summary": "Specializing in Data Science."
+    }
   ],
-  practiceGroups: [
+  "researchPrinciples": [
     {
-      label: 'Languages & Runtimes',
-      items: ['Python', 'TypeScript', 'Rust / Systems C++', 'POSIX Shell'],
+      "label": "Evidence before claims",
+      "items": [
+        "Ask questions that experiments can actually answer.",
+        "Compare with strong, fair alternatives on unseen data.",
+        "Explain unsuccessful and inconclusive outcomes as well as positive ones."
+      ]
     },
     {
-      label: 'Machine Learning & Signals',
-      items: [
-        'PyTorch & ONNX Runtime',
-        'Sequence & Recurrent Modeling',
-        'Optical Character Recognition',
-        'Speech Acoustic & Prosody Pipelines',
-      ],
+      "label": "Make every resource count",
+      "items": [
+        "Treat model size, speed and memory as design constraints.",
+        "Use a simple rule when learning does not improve the result.",
+        "Measure performance on the hardware the system is intended to run on."
+      ]
     },
     {
-      label: 'Systems & Tooling',
-      items: [
-        'Linux Desktop & IPC',
-        'Agent Workflow Orchestration',
-        'CPU-First Inference Optimization',
-        'Interactive Technical Visualization',
-      ],
-    },
-  ],
+      "label": "Build for people, not just benchmarks",
+      "items": [
+        "Connect research to understandable, inspectable systems.",
+        "Evaluate the complete user workflow.",
+        "Distinguish a prototype, a measured result and a deployed product."
+      ]
+    }
+  ]
 };

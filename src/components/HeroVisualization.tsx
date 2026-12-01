@@ -122,10 +122,10 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
       <div className="border border-[#DCDDD5] bg-[#F7F7F2]">
         {/* Top diagram caption bar */}
         <div className="flex items-center justify-between border-b border-[#DCDDD5] px-3.5 py-2">
-          <span className="font-mono text-[10.5px] tracking-[0.1em] text-[#737775] uppercase">
+          <span className="font-mono text-xs tracking-[0.1em] text-[#656A67] uppercase">
             RESEARCH PROCESS / ITERATION 01
           </span>
-          <span className="font-mono text-[10.5px] text-[#485BFF] tabular-nums">
+          <span className="font-mono text-xs text-[#485BFF] tabular-nums">
             {activeStage.step}
           </span>
         </div>
@@ -360,10 +360,10 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
           className="border-t border-[#DCDDD5] px-3.5 py-2.5 min-h-[58px] flex flex-col justify-center"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="font-mono text-[10.5px] font-medium tracking-[0.08em] text-[#485BFF]">
+            <span className="font-mono text-xs font-medium tracking-[0.08em] text-[#485BFF]">
               {activeStage.step} / {activeStage.label}
             </span>
-            <span className="font-mono text-[10px] text-[#737775]">
+            <span className="font-mono text-xs text-[#656A67]">
               {activeId === 'insight' ? 'CENTER' : 'CLOCKWISE LOOP'}
             </span>
           </div>

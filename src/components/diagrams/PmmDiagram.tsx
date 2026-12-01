@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, RotateCcw } from 'lucide-react';
 import { computePmmTrajectory } from '../../lib/portfolioLogic';
 import { TechnicalFigure } from '../TechnicalFigure';
+import { InlineMath } from '../MathFormula';
 
 const SLOT_LABELS = [
   'Ring Slot 0 · Opening 128ch Stride',
@@ -83,15 +84,15 @@ export function PmmDiagram() {
             </span>
             <dl className="mt-3 space-y-2.5 font-mono text-xs tabular-nums">
               <div className="flex items-center justify-between">
-                <dt className="text-[#737775]">Prediction Residual |e_t|</dt>
+                <dt className="text-[#656A67]">Prediction Residual <InlineMath expression={['mrow', ['mo', '|'], ['msub', ['mi', 'e'], ['mi', 't']], ['mo', '|']]} formula="absolute prediction residual" /></dt>
                 <dd className="font-medium text-[#485BFF]">{current.predictionError.toFixed(2)}</dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-[#737775]">Write Gate g_t</dt>
+                <dt className="text-[#656A67]">Write Gate <InlineMath expression={['msub', ['mi', 'g'], ['mi', 't']]} formula="g_t" /></dt>
                 <dd className="font-medium text-[#17191B]">{current.writeGate.toFixed(2)}</dd>
               </div>
               <div className="flex items-center justify-between">
-                <dt className="text-[#737775]">Retention Factor (1 - αg_t)</dt>
+                <dt className="text-[#656A67]">Retention Factor <InlineMath expression={['mrow', ['mo', '('], ['mn', '1'], ['mo', '−'], ['mi', 'α'], ['msub', ['mi', 'g'], ['mi', 't']], ['mo', ')']]} formula="1 minus alpha times g_t" /></dt>
                 <dd className="font-medium text-[#17191B]">{current.retentionGate.toFixed(2)}</dd>
               </div>
             </dl>

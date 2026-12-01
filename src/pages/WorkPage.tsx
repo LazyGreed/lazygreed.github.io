@@ -22,7 +22,7 @@ export function WorkPage() {
     <>
       <SeoHead
         title="Work"
-        description="Selected work, open-source toolkits, and experimental systems across language technology, AI agents, predictive memory, and Linux systems."
+        description="Explore machine-learning systems, research experiments and public engineering projects. Each case explains the problem, design, evidence and current status."
         path="/work"
       />
 
@@ -30,14 +30,14 @@ export function WorkPage() {
         <EditorialContainer>
           {/* Page Header */}
           <div className="border-b border-[#DCDDD5] pb-10 md:pb-14">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#737775]">
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#656A67]">
               WORK ARCHIVE / {String(projects.length).padStart(2, '0')} ENTRIES
             </p>
             <h1 className="editorial-headline mt-5 font-sans text-4xl font-bold tracking-[-0.04em] text-[#17191B] sm:text-6xl lg:text-7xl leading-[0.96]">
               Selected work &amp; experiments.
             </h1>
-            <p className="mt-6 max-w-[65ch] text-base sm:text-lg leading-[1.65] text-[#737775]">
-              Each project here began as an engineering question: how to recognize stacked scripts on CPU, how isolated agents should hand off failure states, or how compact recurrent models retain structure over time.
+            <p className="article-prose mt-6 max-w-[65ch] text-base sm:text-lg leading-[1.65] text-[#656A67]">
+              From turning scanned Khmer documents into editable text to investigating smaller language models and accountable AI coding teams, each case study explains the problem, what I built, the evidence and what remains unresolved.
             </p>
           </div>
 
@@ -48,7 +48,7 @@ export function WorkPage() {
                 type="button"
                 onClick={() => setDomainFilter('all')}
                 aria-pressed={domainFilter === 'all'}
-                className={`px-3 py-1.5 font-mono text-xs border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                className={`min-h-[44px] px-3 py-2 font-mono text-xs border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                   domainFilter === 'all'
                     ? 'border-[#485BFF] bg-[#485BFF] text-[#F7F7F2]'
                     : 'border-[#DCDDD5] bg-[#F7F7F2] text-[#17191B] hover:border-[#17191B]'
@@ -64,7 +64,7 @@ export function WorkPage() {
                     type="button"
                     onClick={() => setDomainFilter(domain.id)}
                     aria-pressed={active}
-                    className={`px-3 py-1.5 font-mono text-xs border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                    className={`min-h-[44px] px-3 py-2 font-mono text-xs border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                       active
                         ? 'border-[#485BFF] bg-[#485BFF] text-[#F7F7F2]'
                         : 'border-[#DCDDD5] bg-[#F7F7F2] text-[#17191B] hover:border-[#17191B]'
@@ -76,7 +76,7 @@ export function WorkPage() {
               })}
             </div>
 
-            <span className="font-mono text-xs text-[#737775] tabular-nums">
+            <span className="font-mono text-xs text-[#656A67] tabular-nums">
               Showing {visibleProjects.length} of {projects.length}
             </span>
           </div>
@@ -92,7 +92,7 @@ export function WorkPage() {
               >
                 <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
                   <div className={`lg:col-span-6 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
-                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#737775]">
+                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#656A67]">
                       <span className="text-[#485BFF] font-medium">{project.index}</span>
                       <span aria-hidden="true">/</span>
                       <span>{project.category}</span>
@@ -109,11 +109,12 @@ export function WorkPage() {
                       </Link>
                     </h2>
 
-                    <p className="mt-4 text-base sm:text-lg leading-[1.6] text-[#17191B] max-w-[56ch]">
+                    <p className="mt-3 font-serif italic text-xl leading-snug text-[#3548D5]">{project.tagline}</p>
+                    <p className="article-prose mt-4 text-base sm:text-lg leading-[1.6] text-[#17191B] max-w-[56ch]">
                       {project.summary}
                     </p>
 
-                    <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-[#737775]">
+                    <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1.5 font-mono text-xs text-[#656A67]">
                       {project.technicalFocus.map((focus, fIdx) => (
                         <span key={focus}>
                           {focus}
@@ -141,7 +142,7 @@ export function WorkPage() {
                           href={project.repositoryUrl}
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-xs text-[#737775] hover:text-[#485BFF] transition-colors"
+                          className="inline-flex items-center gap-1 font-mono text-xs text-[#656A67] hover:text-[#485BFF] transition-colors"
                         >
                           <span>{project.repositoryNote || 'GitHub Repository'}</span>
                           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

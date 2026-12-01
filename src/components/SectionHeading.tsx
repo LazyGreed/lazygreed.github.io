@@ -20,7 +20,7 @@ export function SectionHeading({
     <div
       className={`flex flex-wrap items-baseline justify-between gap-4 border-b border-[#DCDDD5] pb-4 ${className}`}
     >
-      <h2 className="font-mono text-xs tracking-[0.12em] text-[#737775] uppercase">
+      <h2 className="font-mono text-xs tracking-[0.12em] text-[#656A67] uppercase">
         {label}
       </h2>
       {actionLabel && actionTo ? (
@@ -36,7 +36,7 @@ export function SectionHeading({
         </Link>
       ) : (
         rightLabel && (
-          <span className="font-mono text-xs tracking-[0.12em] text-[#737775] uppercase whitespace-nowrap shrink-0">
+          <span className="font-mono text-xs tracking-[0.12em] text-[#656A67] uppercase whitespace-nowrap shrink-0">
             {rightLabel}
           </span>
         )
