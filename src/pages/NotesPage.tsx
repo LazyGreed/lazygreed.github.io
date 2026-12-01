@@ -22,7 +22,7 @@ export function NotesPage() {
     <>
       <SeoHead
         title="Field Notes"
-        description="Technical essays, working drafts, and architecture notes on Khmer OCR, bounded agent communication, predictive memory, and language technology."
+        description="Self-contained research articles on document AI, efficient language models, speech and AI agents, with diagrams, experiments and explanations."
         path="/notes"
       />
 
@@ -35,8 +35,8 @@ export function NotesPage() {
             <h1 className="editorial-headline mt-5 font-sans text-4xl font-bold tracking-[-0.04em] text-[#17191B] sm:text-6xl lg:text-7xl leading-[0.96]">
               Field Notes.
             </h1>
-            <p className="mt-6 max-w-[65ch] text-base sm:text-lg leading-[1.65] text-[#656A67]">
-              Technical essays, architecture diagrams, and open questions written alongside active engineering experiments. Entries marked as working drafts evolve as hypotheses are tested in code.
+            <p className="article-prose mt-6 max-w-[65ch] text-base sm:text-lg leading-[1.65] text-[#656A67]">
+              Each article starts with a real problem, explains the mechanism and shows what the experiments found. No repository access or prior knowledge of my work is required. Research drafts distinguish measured findings from open questions.
             </p>
           </div>
 
@@ -103,7 +103,7 @@ export function NotesPage() {
                       <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#17191B] group-hover:text-[#485BFF] transition-colors">
                         {note.title}
                       </h2>
-                      <p className="mt-3 text-base leading-[1.6] text-[#656A67]">
+                      <p className="article-prose mt-3 text-base leading-[1.6] text-[#656A67]">
                         {note.summary}
                       </p>
                     </div>

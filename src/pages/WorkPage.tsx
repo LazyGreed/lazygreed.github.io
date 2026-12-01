@@ -22,7 +22,7 @@ export function WorkPage() {
     <>
       <SeoHead
         title="Work"
-        description="Selected work, open-source toolkits, and experimental systems across language technology, AI agents, predictive memory, and Linux systems."
+        description="Explore machine-learning systems, research experiments and public engineering projects. Each case explains the problem, design, evidence and current status."
         path="/work"
       />
 
@@ -36,8 +36,8 @@ export function WorkPage() {
             <h1 className="editorial-headline mt-5 font-sans text-4xl font-bold tracking-[-0.04em] text-[#17191B] sm:text-6xl lg:text-7xl leading-[0.96]">
               Selected work &amp; experiments.
             </h1>
-            <p className="mt-6 max-w-[65ch] text-base sm:text-lg leading-[1.65] text-[#656A67]">
-              Each project here began as an engineering question: how to recognize stacked scripts on CPU, how isolated agents should hand off failure states, or how compact recurrent models retain structure over time.
+            <p className="article-prose mt-6 max-w-[65ch] text-base sm:text-lg leading-[1.65] text-[#656A67]">
+              From turning scanned Khmer documents into editable text to investigating smaller language models and accountable AI coding teams, each case study explains the problem, what I built, the evidence and what remains unresolved.
             </p>
           </div>
 
@@ -109,7 +109,7 @@ export function WorkPage() {
                       </Link>
                     </h2>
 
-                    <p className="mt-4 text-base sm:text-lg leading-[1.6] text-[#17191B] max-w-[56ch]">
+                    <p className="article-prose mt-4 text-base sm:text-lg leading-[1.6] text-[#17191B] max-w-[56ch]">
                       {project.summary}
                     </p>
 

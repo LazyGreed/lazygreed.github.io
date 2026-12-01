@@ -112,8 +112,8 @@ export function HeroStatement() {
           transition={{ duration: 0.5, delay: 0.42, ease: LINE_EASE }}
           className="mt-10 md:mt-14 grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end"
         >
-          <p className="md:col-span-7 lg:col-span-6 text-base sm:text-lg md:text-[19px] leading-[1.6] text-[#17191B] max-w-[60ch]">
-            Machine learning engineer building efficient models, Khmer language technologies, document intelligence, and AI-agent systems. Research grounded in experiments, not promises.
+          <p className="md:col-span-7 lg:col-span-6 article-prose text-base sm:text-lg md:text-[19px] leading-[1.65] text-[#17191B] max-w-[60ch]">
+            I am a machine learning engineer building AI that reads Khmer documents, learns with fewer resources, and helps people create reliable software. I turn research questions into working systems and test what actually works.
           </p>
 
           <div className="md:col-span-5 lg:col-span-6 flex flex-wrap items-center gap-x-5 gap-y-3 md:justify-end">

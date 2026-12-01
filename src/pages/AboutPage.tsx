@@ -23,7 +23,7 @@ export function AboutPage() {
             <h1 className="editorial-headline mt-5 max-w-[16ch] font-sans text-4xl font-bold tracking-[-0.04em] text-[#17191B] sm:text-6xl lg:text-7xl leading-[0.96]">
               {aboutData.headline}
             </h1>
-            <p className="mt-7 max-w-[65ch] text-lg sm:text-xl leading-[1.65] text-[#17191B]">
+            <p className="article-prose mt-7 max-w-[65ch] text-lg sm:text-xl leading-[1.65] text-[#17191B]">
               {aboutData.intro}
             </p>
           </header>
@@ -36,7 +36,7 @@ export function AboutPage() {
                   What I Explore
                 </h2>
                 <p className="mt-3 font-serif italic text-2xl text-[#17191B]">
-                  Questions built into small working systems.
+                  The real-world problems and research questions behind my work.
                 </p>
               </div>
 
@@ -49,7 +49,7 @@ export function AboutPage() {
                     <h3 className="mt-2 font-sans text-lg font-semibold text-[#17191B]">
                       {area.title}
                     </h3>
-                    <p className="mt-2 text-sm sm:text-base leading-[1.6] text-[#656A67]">
+                    <p className="article-prose mt-2 text-sm sm:text-base leading-[1.6] text-[#656A67]">
                       {area.description}
                     </p>
                   </div>
@@ -65,7 +65,7 @@ export function AboutPage() {
                 <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#656A67]">
                   Background &amp; Experience
                 </h2>
-                <p className="mt-3 text-sm leading-[1.6] text-[#656A67]">
+                <p className="article-prose mt-3 text-sm leading-[1.6] text-[#656A67]">
                   {aboutData.backgroundIntro}
                 </p>
                 {/*<a
@@ -92,7 +92,7 @@ export function AboutPage() {
                       <p className="mt-0.5 font-mono text-xs text-[#485BFF]">
                         {entry.context}
                       </p>
-                      <p className="mt-2.5 text-sm sm:text-base leading-[1.6] text-[#656A67]">
+                      <p className="article-prose mt-2.5 text-sm sm:text-base leading-[1.6] text-[#656A67]">
                         {entry.summary}
                       </p>
                     </div>
@@ -109,8 +109,8 @@ export function AboutPage() {
                 <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#656A67]">
                   Research Principles
                 </h2>
-                <p className="mt-3 text-sm leading-[1.6] text-[#656A67]">
-                  How I decide what to build, what to measure, and when a result is strong enough to ship.
+                <p className="article-prose mt-3 text-sm leading-[1.6] text-[#656A67]">
+                  How I decide what to build, how to test it fairly, and when a result is strong enough to use.
                 </p>
               </div>
 

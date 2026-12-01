@@ -11,7 +11,7 @@ export const siteConfig: SiteConfig = {
   role: 'Machine Learning Engineer & AI Researcher',
   location: '', // Optional: e.g. 'Phnom Penh / Remote' — leave empty to omit
   shortBio:
-    'Machine learning engineer building efficient models, Khmer language technologies, document intelligence, and evidence-led AI systems.',
+    'Machine learning engineer building efficient document AI for Khmer and English, compact language models and verifiable AI-agent systems.',
   email: 'contact@kosal.dev',
   links: {
     githubPrimary: 'https://github.com/0x1d1e',
@@ -26,7 +26,7 @@ export const siteConfig: SiteConfig = {
     titleTemplate: '%s — Living Notebook',
     defaultTitle: 'Living Notebook — Machine Learning Engineering & AI Research',
     defaultDescription:
-      'Machine learning engineer building efficient models, Khmer language technologies, document intelligence, and evidence-led AI systems.',
+      'Machine learning engineer building efficient document AI for Khmer and English, compact language models and verifiable AI-agent systems.',
   },
   colophon:
     'Typeset in Instrument Sans, Instrument Serif, and IBM Plex Mono. Built with React, TypeScript, and original SVG/Canvas diagrams.',

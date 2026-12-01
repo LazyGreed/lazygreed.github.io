@@ -27,7 +27,7 @@ export function SiteFooter() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#656A67]">
-              Contact & Correspondence
+              Contact & collaboration
             </p>
             <h2 className="editorial-headline mt-5 font-sans text-4xl font-bold tracking-[-0.035em] text-[#17191B] sm:text-5xl lg:text-6xl leading-[0.98]">
               Let&apos;s make something{' '}
@@ -106,7 +106,7 @@ export function SiteFooter() {
               <div className="grid grid-cols-2 gap-4 pt-1">
                 <div>
                   <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67]">
-                    Repositories
+                    Public projects
                   </span>
                   <div className="mt-2 flex flex-col gap-1.5">
                     <a

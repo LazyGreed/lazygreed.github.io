@@ -57,7 +57,7 @@ export function HomePage() {
                     {fintechOcr.title}
                   </h3>
 
-                  <p className="mt-4 text-base sm:text-lg leading-[1.6] text-[#17191B]">
+                  <p className="article-prose mt-4 text-base sm:text-lg leading-[1.6] text-[#17191B]">
                     {fintechOcr.summary}
                   </p>
                 </div>
@@ -118,7 +118,7 @@ export function HomePage() {
                   />
                 </div>
 
-                <p className="mt-3 text-base leading-[1.6] text-[#17191B] max-w-[54ch]">
+                <p className="article-prose mt-3 text-base leading-[1.6] text-[#17191B] max-w-[54ch]">
                   {featuredSecond.summary}
                 </p>
               </Link>
@@ -154,7 +154,7 @@ export function HomePage() {
                   />
                 </div>
 
-                <p className="mt-3 text-base leading-[1.6] text-[#17191B] max-w-[54ch]">
+                <p className="article-prose mt-3 text-base leading-[1.6] text-[#17191B] max-w-[54ch]">
                   {featuredThird.summary}
                 </p>
               </Link>
@@ -162,7 +162,7 @@ export function HomePage() {
           </div>
           <div className="mt-12 md:mt-16 border-t border-[#DCDDD5] pt-6">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <h3 className="font-sans text-2xl font-bold tracking-[-0.025em] text-[#17191B]">More systems.</h3>
+              <h3 className="font-sans text-2xl font-bold tracking-[-0.025em] text-[#17191B]">Explore all the systems.</h3>
               <Link to="/work" className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs text-[#17191B] underline decoration-[#485BFF] underline-offset-4 hover:text-[#485BFF]">Explore the full archive <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
             <div className="mt-4 grid grid-cols-1 gap-x-8 md:grid-cols-2">
@@ -171,7 +171,7 @@ export function HomePage() {
                   <span className="pt-1 font-mono text-xs text-[#485BFF]">{project.index}</span>
                   <div className="min-w-0 flex-1">
                     <h4 className="font-sans text-lg font-semibold text-[#17191B] group-hover:text-[#485BFF]">{project.title}</h4>
-                    <p className="mt-1 text-sm leading-relaxed text-[#656A67]">{project.statusLabel}</p>
+                    <p className="article-prose mt-1 text-sm leading-relaxed text-[#656A67]">{project.statusLabel}</p>
                   </div>
                   <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#656A67] group-hover:text-[#485BFF]" aria-hidden="true" />
                 </Link>
@@ -189,8 +189,8 @@ export function HomePage() {
             <h3 className="lg:col-span-6 editorial-headline font-sans text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#17191B]">
               Where ideas become systems.
             </h3>
-            <p className="lg:col-span-6 text-base leading-[1.6] text-[#656A67] max-w-[60ch]">
-              An interactive map of the research areas I explore, the systems I&apos;ve built, and the connections between them.
+            <p className="article-prose lg:col-span-6 text-base leading-[1.6] text-[#656A67] max-w-[60ch]">
+              Explore how my projects connect: reading documents, learning and memory, speech, AI agents and the systems that make these ideas usable. Select a topic or a project to discover its purpose.
             </p>
           </div>
 
@@ -224,7 +224,7 @@ export function HomePage() {
                     <h3 className="font-sans text-xl sm:text-2xl font-semibold tracking-[-0.02em] text-[#17191B] group-hover:text-[#485BFF] transition-colors duration-150">
                       {note.title}
                     </h3>
-                    <p className="mt-2 text-sm sm:text-base leading-[1.6] text-[#656A67]">
+                    <p className="article-prose mt-2 text-sm sm:text-base leading-[1.6] text-[#656A67]">
                       {note.summary}
                     </p>
                   </div>
@@ -272,10 +272,10 @@ export function HomePage() {
             <div className="lg:col-span-7 space-y-5">
               <div className="space-y-4 text-base sm:text-lg leading-[1.7] text-[#17191B] max-w-[60ch]">
                 <p>
-                  I&apos;m a machine learning engineer working across efficient models, language technologies, and AI systems.
+                  I&apos;m a machine learning engineer working on practical AI and the research behind it.
                 </p>
                 <p>
-                  My work ranges from Khmer–English OCR to predictive memory experiments and AI-agent systems. I like turning questions into working prototypes, testing assumptions, and understanding why things succeed or fail.
+                  I build systems that turn Khmer documents into editable information, investigate what small models can learn, and design AI workflows whose results can be independently checked. Each project and article explains its purpose, implementation and evidence.
                 </p>
               </div>
 
