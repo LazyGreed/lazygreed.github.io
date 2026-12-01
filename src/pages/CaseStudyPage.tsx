@@ -1,11 +1,10 @@
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { projects } from '../data/projects';
+import { fieldNotes } from '../data/notes';
+import { ResearchChartFigure } from '../components/diagrams/ResearchNoteFigure';
 import { SeoHead } from '../components/SeoHead';
 import { EditorialContainer } from '../components/EditorialContainer';
-import { FintechOcrDiagram } from '../components/diagrams/FintechOcrDiagram';
-import { MurmurDiagram } from '../components/diagrams/MurmurDiagram';
-import { PmmDiagram } from '../components/diagrams/PmmDiagram';
 import { ProjectArchitectureDiagram } from '../components/diagrams/ProjectArchitectureDiagram';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -21,17 +20,29 @@ export function CaseStudyPage() {
   const prevProject = projectIndex > 0 ? projects[projectIndex - 1] : null;
   const nextProject = projectIndex < projects.length - 1 ? projects[projectIndex + 1] : null;
   const { caseStudy } = project;
+  const relatedNotes = fieldNotes.filter((note) => note.relatedProjectSlugs.includes(project.slug));
+  const evidenceSlug: Record<string, string> = {
+    'fintech-ocr': 'designing-efficient-khmer-ocr-architectures',
+    'ftc-struct': 'ftc-struct-geometry-first-document-ocr',
+    murmur: 'investigating-bounded-communication-between-ai-agents',
+    pmm: 'experiments-in-predictive-memory',
+    quintet: 'measuring-agent-coordination-overhead',
+    eidavyr: 'controls-before-model-capacity',
+    'khmer-tts': 'language-technologies-for-underrepresented-scripts',
+  };
+  const evidenceNote = relatedNotes.find((note) => note.slug === evidenceSlug[project.slug]);
+  const evidenceFigures = evidenceNote?.blocks.filter((block) => block.type === 'chart').slice(0, 2) ?? [];
 
   const sections = [
-    { id: 'introduction', num: '01', title: 'Editorial Introduction', body: caseStudy.editorialIntro },
-    { id: 'problem', num: '02', title: 'Problem & Research Question', body: caseStudy.problemQuestion },
-    { id: 'motivation', num: '03', title: 'Motivation & Hypothesis', body: caseStudy.motivationHypothesis },
-    { id: 'architecture', num: '04', title: 'Architecture & System Design', body: caseStudy.architectureDesign },
-    { id: 'implementation', num: '05', title: 'Implementation Details', body: caseStudy.implementationDetails },
-    { id: 'methodology', num: '06', title: 'Experimental Methodology', body: caseStudy.experimentalMethodology },
-    { id: 'observations', num: '07', title: 'Observations & Findings', body: caseStudy.resultsObservations },
-    { id: 'limitations', num: '08', title: 'Limitations & Lessons', body: caseStudy.limitationsLessons },
-    { id: 'status', num: '09', title: 'Current Status & Next Steps', body: caseStudy.currentStatus },
+    { id: 'introduction', num: '01', title: 'What it is', body: caseStudy.editorialIntro },
+    { id: 'problem', num: '02', title: 'Why it matters', body: caseStudy.problemQuestion },
+    { id: 'motivation', num: '03', title: 'Design approach', body: caseStudy.motivationHypothesis },
+    { id: 'architecture', num: '04', title: 'How it works', body: caseStudy.architectureDesign },
+    { id: 'implementation', num: '05', title: 'What I built', body: caseStudy.implementationDetails },
+    { id: 'methodology', num: '06', title: 'How I evaluate it', body: caseStudy.experimentalMethodology },
+    { id: 'observations', num: '07', title: 'What the evidence shows', body: caseStudy.resultsObservations },
+    { id: 'limitations', num: '08', title: 'What it does not yet solve', body: caseStudy.limitationsLessons },
+    { id: 'status', num: '09', title: 'Where it goes next', body: caseStudy.currentStatus },
   ];
 
   return (
@@ -67,9 +78,19 @@ export function CaseStudyPage() {
             <h1 className="editorial-headline mt-4 font-sans text-4xl font-bold tracking-[-0.04em] text-[#17191B] sm:text-6xl lg:text-7xl leading-[0.96]">
               {project.title}
             </h1>
-            <p className="mt-6 max-w-[65ch] text-lg sm:text-xl leading-[1.6] text-[#17191B]">
+            <p className="mt-5 max-w-[58ch] font-serif italic text-2xl sm:text-3xl leading-[1.2] text-[#3548D5]">{project.tagline}</p>
+            <p className="article-prose mt-5 max-w-[65ch] text-lg sm:text-xl leading-[1.6] text-[#17191B]">
               {project.summary}
             </p>
+            <dl className="mt-9 grid gap-5 border-y border-[#DCDDD5] py-6 sm:grid-cols-3">
+              {project.highlights.map((item) => (
+                <div key={item.label} className="min-w-0 border-l-2 border-[#485BFF] pl-4">
+                  <dt className="font-mono text-xs text-[#656A67]">{item.label}</dt>
+                  <dd className="mt-1 font-sans text-2xl sm:text-3xl font-bold tracking-[-0.035em] text-[#17191B] [overflow-wrap:anywhere]">{item.value}</dd>
+                  <dd className="mt-2 text-sm leading-relaxed text-[#656A67]">{item.detail}</dd>
+                </div>
+              ))}
+            </dl>
 
             <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
               <div className="flex flex-wrap gap-x-4 gap-y-2 font-mono text-xs text-[#656A67]">
@@ -99,17 +120,7 @@ export function CaseStudyPage() {
 
           {/* Interactive Technical Diagram */}
           <div className="mt-12">
-            {project.diagramType === 'fintech-ocr' && <FintechOcrDiagram />}
-            {project.diagramType === 'murmur' && <MurmurDiagram />}
-            {project.diagramType === 'pmm' && <PmmDiagram />}
-            {(project.diagramType !== 'fintech-ocr' &&
-              project.diagramType !== 'murmur' &&
-              project.diagramType !== 'pmm') && (
-              <ProjectArchitectureDiagram
-                kind={project.diagramType}
-                projectTitle={project.title}
-              />
-            )}
+            <ProjectArchitectureDiagram key={project.slug} kind={project.diagramType} projectTitle={project.title} />
           </div>
 
           {/* 10-Section Case Study Grid with Sticky Side Index */}
@@ -135,12 +146,12 @@ export function CaseStudyPage() {
                   href="#references"
                   className="block font-mono text-xs text-[#656A67] hover:text-[#485BFF] transition-colors"
                 >
-                  10 · References
+                  10 · Explore further
                 </a>
               </nav>
             </aside>
 
-            <div className="lg:col-span-9 space-y-12">
+            <div className="min-w-0 lg:col-span-9 space-y-12">
               {sections.map((sec) => (
                 <section
                   key={sec.id}
@@ -154,10 +165,12 @@ export function CaseStudyPage() {
                         {sec.title}
                       </h2>
                     </div>
-                    <div className="md:col-span-8">
-                      <p className="text-base sm:text-[17px] leading-[1.7] text-[#17191B] max-w-[66ch]">
+                    <div className="min-w-0 md:col-span-8">
+                      <p className="article-prose text-base sm:text-[17px] leading-[1.75] text-[#17191B] max-w-[66ch]">
                         {sec.body}
                       </p>
+
+                      {sec.id === 'observations' && evidenceFigures.map((figure) => figure.type === 'chart' ? <ResearchChartFigure key={figure.figureNumber} block={figure} /> : null)}
 
                       {sec.id === 'implementation' && caseStudy.codeExcerpt && (
                         <figure className="mt-6 border border-[#DCDDD5] bg-[#EFEFE8]/55">
@@ -184,7 +197,7 @@ export function CaseStudyPage() {
                   <div className="md:col-span-4">
                     <span className="font-mono text-xs text-[#485BFF]">10</span>
                     <h2 className="mt-1 font-sans text-xl font-semibold tracking-[-0.02em] text-[#17191B]">
-                      Repository &amp; References
+                      Explore further
                     </h2>
                   </div>
                   <div className="md:col-span-8">
@@ -232,6 +245,23 @@ export function CaseStudyPage() {
               </section>
             </div>
           </div>
+
+          {relatedNotes.length > 0 && (
+            <section className="mt-16 border-t border-[#DCDDD5] pt-6">
+              <h2 className="font-sans text-2xl font-bold text-[#17191B]">Read the research behind this project.</h2>
+              <div className="mt-4 grid gap-x-8 sm:grid-cols-2">
+                {relatedNotes.map((note) => (
+                  <Link key={note.slug} to={`/notes/${note.slug}`} className="group border-b border-[#DCDDD5] py-5">
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="font-sans text-lg font-semibold leading-snug text-[#17191B] group-hover:text-[#485BFF]">{note.title}</h3>
+                      <ArrowUpRight className="h-4 w-4 shrink-0 text-[#656A67]" aria-hidden="true" />
+                    </div>
+                    <p className="mt-2 text-sm leading-relaxed text-[#656A67]">{note.summary}</p>
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Next / Previous Project Navigation */}
           <nav

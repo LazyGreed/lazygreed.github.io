@@ -80,26 +80,26 @@ export function ProjectArtwork({
           {/* Right side pipeline stack */}
           <g transform="translate(432, 34)">
             <rect x="0" y="0" width="184" height="44" fill="#F7F7F2" stroke="#DCDDD5" />
-            <text x="12" y="18" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">STAGE 01 · PP-LCNet</text>
-            <text x="12" y="34" fill="#17191B" fontSize="11.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">Orient &amp; DB Detect</text>
+            <text x="12" y="18" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">01 · PAGE IMAGE</text>
+            <text x="12" y="34" fill="#17191B" fontSize="11.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">Find text regions</text>
 
             <line x1="92" y1="44" x2="92" y2="66" stroke={cobalt} strokeWidth="1.2" />
 
             <rect x="0" y="66" width="184" height="44" fill="#F7F7F2" stroke={cobalt} strokeWidth="1.2" />
-            <text x="12" y="84" fill={cobalt} fontSize="9" fontFamily="IBM Plex Mono, monospace">STAGE 02 · RT-DETR</text>
-            <text x="12" y="100" fill="#17191B" fontSize="11.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">PP-DocLayout &amp; Tables</text>
+            <text x="12" y="84" fill={cobalt} fontSize="9" fontFamily="IBM Plex Mono, monospace">02 · LAYOUT</text>
+            <text x="12" y="100" fill="#17191B" fontSize="11.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">Understand layout</text>
 
             <line x1="92" y1="110" x2="92" y2="132" stroke={cobalt} strokeWidth="1.2" />
 
             <rect x="0" y="132" width="184" height="44" fill="#F7F7F2" stroke="#DCDDD5" />
-            <text x="12" y="150" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">STAGE 03 · v1-v6 CTC</text>
-            <text x="12" y="166" fill="#17191B" fontSize="11.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">core.OCR / OnnxOCR</text>
+            <text x="12" y="150" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">03 · RECOGNITION</text>
+            <text x="12" y="166" fill="#17191B" fontSize="11.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">Recognize text</text>
 
             <line x1="92" y1="176" x2="92" y2="198" stroke={cobalt} strokeWidth="1.2" />
 
             <rect x="0" y="198" width="184" height="44" fill="#F7F7F2" stroke="#DCDDD5" />
-            <text x="12" y="216" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">STAGE 04 · STRUCTURE</text>
-            <text x="12" y="232" fill="#17191B" fontSize="11.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">MD / HTML / JSON AST</text>
+            <text x="12" y="216" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">04 · OUTPUT</text>
+            <text x="12" y="232" fill="#17191B" fontSize="11.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">Editable document</text>
           </g>
         </svg>
       );
@@ -109,35 +109,35 @@ export function ProjectArtwork({
         <svg viewBox="0 0 360 180" className={`w-full h-auto ${className}`} fill="none" aria-hidden="true">
           {/* Synthetic crop block */}
           <rect x="16" y="32" width="96" height="116" fill="#F7F7F2" stroke="#17191B" strokeWidth="1.1" />
-          <text x="24" y="50" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">RAQM + KH/EN</text>
+          <text x="24" y="50" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">RENDER TEXT</text>
           <rect x="24" y="62" width="80" height="36" fill="#EFEFE8" stroke={cobalt} strokeDasharray="3 2" />
           <text x="34" y="86" fill="#17191B" fontSize="14.5" fontFamily="Instrument Sans, sans-serif">ក្រុម + 02</text>
-          <text x="24" y="116" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">12px ink guard</text>
-          <text x="24" y="132" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">NFC logical GT</text>
+          <text x="24" y="116" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">preserve glyphs</text>
+          <text x="24" y="132" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">reference text</text>
 
           {/* Wire */}
           <line x1="112" y1="90" x2="130" y2="90" stroke={cobalt} strokeWidth="1.25" />
 
           {/* Augmentation & provenance */}
           <rect x="130" y="32" width="102" height="116" fill="#F7F7F2" stroke={cobalt} strokeWidth="1.25" />
-          <text x="138" y="50" fill={cobalt} fontSize="8" fontFamily="IBM Plex Mono, monospace">28 AUGMENTS</text>
+          <text x="138" y="50" fill={cobalt} fontSize="8" fontFamily="IBM Plex Mono, monospace">28 TRANSFORMS</text>
           <line x1="138" y1="58" x2="224" y2="58" stroke="#DCDDD5" />
-          <text x="138" y="78" fill="#17191B" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">Khmr:0.75 Latn:0.9</text>
-          <text x="138" y="96" fill="#17191B" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">khocr-gen-core</text>
-          <text x="138" y="114" fill="#17191B" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">LMDB + raw PNG</text>
-          <text x="138" y="132" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">provenance.jsonl</text>
+          <text x="138" y="78" fill="#17191B" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">capture variation</text>
+          <text x="138" y="96" fill="#17191B" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">optional Rust core</text>
+          <text x="138" y="114" fill="#17191B" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">images + labels</text>
+          <text x="138" y="132" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">source record</text>
 
           {/* Wire */}
           <line x1="232" y1="90" x2="250" y2="90" stroke={cobalt} strokeWidth="1.25" />
 
           {/* Offline eval */}
           <rect x="250" y="32" width="94" height="116" fill="#F7F7F2" stroke="#17191B" strokeWidth="1.1" />
-          <text x="258" y="50" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">EVAL v0.2.1</text>
+          <text x="258" y="50" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">EVALUATE</text>
           <rect x="258" y="66" width="78" height="22" fill="#EFEFE8" stroke="#DCDDD5" />
-          <text x="264" y="81" fill="#17191B" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">real_doc_v1</text>
+          <text x="264" y="81" fill="#17191B" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">frozen references</text>
           <rect x="258" y="98" width="78" height="22" fill="#F7F7F2" stroke={accent} />
           <text x="264" y="113" fill={cobalt} fontSize="8.5" fontFamily="IBM Plex Mono, monospace">103 lines</text>
-          <text x="258" y="136" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">stdlib scorer</text>
+          <text x="258" y="136" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">offline scoring</text>
         </svg>
       );
 
@@ -146,32 +146,32 @@ export function ProjectArtwork({
         <svg viewBox="0 0 420 220" className={`w-full h-auto ${className}`} fill="none" aria-hidden="true">
           {/* Debugger node */}
           <rect x="18" y="36" width="128" height="122" fill="#F7F7F2" stroke="#17191B" strokeWidth="1.2" />
-          <text x="28" y="56" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">PI STDIN ISOLATED</text>
+          <text x="28" y="56" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">BUG + EVIDENCE</text>
           <text x="28" y="76" fill="#17191B" fontSize="13.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">Diagnoser</text>
           <line x1="28" y1="88" x2="136" y2="88" stroke="#DCDDD5" />
-          <text x="28" y="108" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">-tools -mcp -skills</text>
-          <text x="28" y="126" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">redacts &gt;=24ch lines</text>
-          <text x="28" y="144" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">canary: 9f3a</text>
+          <text x="28" y="108" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">isolated analysis</text>
+          <text x="28" y="126" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">limited evidence</text>
+          <text x="28" y="144" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">validate message</text>
 
           {/* Bounded channel */}
           <line x1="146" y1="97" x2="274" y2="97" stroke={cobalt} strokeWidth="1.5" strokeDasharray="4 3" />
           <rect x="166" y="70" width="88" height="54" fill="#F7F7F2" stroke={cobalt} strokeWidth="1.25" />
           <text x="176" y="90" fill={cobalt} fontSize="8.5" fontFamily="IBM Plex Mono, monospace">&lt;= 2,048 B</text>
-          <text x="176" y="105" fill="#17191B" fontSize="9.5" fontFamily="IBM Plex Mono, monospace">5-key JSON</text>
-          <text x="176" y="118" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">fail-closed</text>
+          <text x="176" y="105" fill="#17191B" fontSize="9.5" fontFamily="IBM Plex Mono, monospace">5-field message</text>
+          <text x="176" y="118" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">strict limit</text>
 
           {/* Fixer node */}
           <rect x="274" y="36" width="128" height="122" fill="#F7F7F2" stroke={accent} strokeWidth="1.2" />
-          <text x="284" y="56" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">BWRAP SANDBOX</text>
+          <text x="284" y="56" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">ISOLATED REPAIR</text>
           <text x="284" y="76" fill="#17191B" fontSize="13.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">Fixer</text>
           <line x1="284" y1="88" x2="392" y2="88" stroke="#DCDDD5" />
           <text x="284" y="108" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">source + handoff</text>
-          <text x="284" y="126" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">no network bwrap</text>
-          <text x="284" y="144" fontSize="9" fill={cobalt} fontFamily="IBM Plex Mono, monospace">null: 10/12 vs 9/12</text>
+          <text x="284" y="126" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">hidden tests</text>
+          <text x="284" y="144" fontSize="9" fill={cobalt} fontFamily="IBM Plex Mono, monospace">10/12 vs 9/12</text>
 
           {/* Verification return path */}
           <path d="M 338 158 L 338 190 L 82 190 L 82 158" stroke="#656A67" strokeWidth="1" strokeDasharray="2 3" />
-          <text x="138" y="184" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">HELD-OUT SUITE &amp; SHA-256 LOG</text>
+          <text x="138" y="184" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">INDEPENDENT REPAIR TESTS</text>
         </svg>
       );
 
@@ -253,15 +253,15 @@ export function ProjectArtwork({
 
           {/* Lower subsystem cards */}
           <rect x="36" y="92" width="90" height="54" fill="#F7F7F2" stroke="#17191B" />
-          <text x="44" y="110" fill={cobalt} fontSize="8.5" fontFamily="IBM Plex Mono, monospace">20 SURFACES</text>
+          <text x="44" y="110" fill={cobalt} fontSize="8.5" fontFamily="IBM Plex Mono, monospace">ADAPTIVE UI</text>
           <text x="44" y="128" fill="#17191B" fontSize="9.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">Media &amp; Dock</text>
 
           <rect x="135" y="92" width="90" height="54" fill="#F7F7F2" stroke={cobalt} />
-          <text x="143" y="110" fill={cobalt} fontSize="8.5" fontFamily="IBM Plex Mono, monospace">IPC SOCKETS</text>
+          <text x="143" y="110" fill={cobalt} fontSize="8.5" fontFamily="IBM Plex Mono, monospace">SYSTEM EVENTS</text>
           <text x="143" y="128" fill="#17191B" fontSize="9.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">niri / Umbriel</text>
 
           <rect x="234" y="92" width="90" height="54" fill="#F7F7F2" stroke="#17191B" />
-          <text x="242" y="110" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">crates/lock</text>
+          <text x="242" y="110" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">LOCK SCREEN</text>
           <text x="242" y="128" fill="#17191B" fontSize="9.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">PAM + SDDM</text>
         </svg>
       );
@@ -285,7 +285,7 @@ export function ProjectArtwork({
           <rect x="206" y="44" width="128" height="92" fill="#F7F7F2" stroke="#17191B" />
           <text x="218" y="66" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">CODE-SWITCHING</text>
           <text x="218" y="92" fill="#17191B" fontSize="13" fontFamily="Instrument Sans, sans-serif">ភាសា + model</text>
-          <text x="218" y="118" fill={cobalt} fontSize="9.5" fontFamily="IBM Plex Mono, monospace">KH / EN LATTICE</text>
+          <text x="218" y="118" fill={cobalt} fontSize="9.5" fontFamily="IBM Plex Mono, monospace">KHMER + ENGLISH</text>
         </svg>
       );
 

@@ -17,19 +17,19 @@ export const researchDisciplines: Discipline[] = [
     id: 'memory-learning',
     label: 'Memory & Learning',
     description:
-      'Recurrent architectures and predictive memory mechanisms for compact sequential state retention.',
+      'How small models learn, retain earlier information and use it in later decisions.',
   },
   {
     id: 'agents-tooling',
     label: 'Agents & Tooling',
     description:
-      'Bounded multi-agent communication protocols, workflow orchestration, and engineering harnesses.',
+      'How AI agents cooperate, exchange useful evidence and verify each other's work.',
   },
   {
     id: 'systems-engineering',
     label: 'Systems Engineering',
     description:
-      'CPU-first inference runtimes, edge deployment constraints, and lightweight Linux desktop utilities.',
+      'Efficient computing on ordinary hardware and native desktop or application systems.',
   },
 ];
 
@@ -40,7 +40,7 @@ export const researchDomains: ResearchDomain[] = [
     shortLabel: 'OCR & Layout',
     primaryDiscipline: 'language-perception',
     description:
-      'Bilingual document segmentation, stacked script line recognition, reading order reconstruction, and OCR dataset tooling.',
+      'Turning Khmer–English page images into readable text, reconstructing structure and building training data.',
   },
   {
     id: 'speech-recognition',
@@ -48,7 +48,7 @@ export const researchDomains: ResearchDomain[] = [
     shortLabel: 'Speech Recognition',
     primaryDiscipline: 'language-perception',
     description:
-      'Khmer-first acoustic and language modeling with attention to natural code-switching and compact deployment.',
+      'Turning spoken Khmer and mixed-language audio into text, with efficient deployment as a research goal.',
   },
   {
     id: 'speech-synthesis',
@@ -56,7 +56,7 @@ export const researchDomains: ResearchDomain[] = [
     shortLabel: 'Speech Synthesis',
     primaryDiscipline: 'language-perception',
     description:
-      'Efficient voice generation, prosody modeling, and multilingual pronunciation handling for Khmer and mixed utterances.',
+      'Generating understandable Khmer speech, including pronunciation, timing and mixed-language inputs.',
   },
   {
     id: 'predictive-memory',
@@ -64,7 +64,7 @@ export const researchDomains: ResearchDomain[] = [
     shortLabel: 'Predictive Memory',
     primaryDiscipline: 'memory-learning',
     description:
-      'Recurrent architectures and state persistence mechanisms that learn compressed representations from sequential data.',
+      'Small models that carry information forward rather than rereading a growing text history.',
   },
   {
     id: 'agent-systems',
@@ -72,7 +72,7 @@ export const researchDomains: ResearchDomain[] = [
     shortLabel: 'Agent Systems',
     primaryDiscipline: 'agents-tooling',
     description:
-      'Bounded inter-agent communication protocols, role isolation, and deterministic workflow orchestration.',
+      'Organizing AI agents, testing their communication and independently checking software changes.',
   },
   {
     id: 'developer-tooling',
@@ -80,7 +80,7 @@ export const researchDomains: ResearchDomain[] = [
     shortLabel: 'Developer Tooling',
     primaryDiscipline: 'agents-tooling',
     description:
-      'Practical engineering harnesses for OCR datasets, debugging handoffs, workflow verification, and local utilities.',
+      'Tools for reliable datasets, software testing and manageable local AI workflows.',
   },
   {
     id: 'systems-engineering',
@@ -88,29 +88,35 @@ export const researchDomains: ResearchDomain[] = [
     shortLabel: 'Systems Engineering',
     primaryDiscipline: 'systems-engineering',
     description:
-      'Low-overhead Linux desktop utilities, system integration, and CPU-first runtime optimization.',
+      'Native interfaces, reliable applications and efficient model execution on ordinary CPUs.',
   },
 ];
 
 const DOMAIN_PROJECT_RELATION_NOTES: Record<string, string> = {
-  'ocr:fintech-ocr': 'Primary domain: v1-v6 CTC backbones, ONNX DB detection, and RT-DETR/SLANet layout',
-  'systems-engineering:fintech-ocr': 'ONNX runtime gateway, Clean Architecture boundaries, and PyO3 Rust acceleration',
-  'ocr:ocr-foundry': 'Primary domain: Khmer/English RAQM line synthesis, 28 augmentations, and real_doc_v1 eval',
-  'developer-tooling:ocr-foundry': 'PyPI v0.2.1 CLI, JSONL SHA-256 provenance, and stdlib-only offline benchmark harness',
-  'agent-systems:murmur': 'Primary domain: 2,048-byte fail-closed handoff experiments and closed null studies',
-  'developer-tooling:murmur': 'Pi stdin isolation and networkless bubblewrap sandbox harness',
-  'predictive-memory:pmm': 'Primary domain: Remli-KM selective SSM + 128x64-d episodic ring on Khmer Wikipedia',
-  'systems-engineering:kanade': 'Primary domain: Rust Wayland layer-shell, Vulkan/WGSL runtime, and PAM lock',
-  'developer-tooling:kanade': 'kanade <verb|activity|ui|doctor> IPC CLI for niri and Umbriel sessions',
-  'ocr:ftc-struct': 'Geometry-first layout, table and order experiments with explicit controls',
-  'systems-engineering:ftc-struct': 'Matched CPU timing and ONNX export parity; research only',
-  'agent-systems:quintet': 'Native subagents and evidence-led workflow contracts',
-  'ocr:khmerocr-portal': 'Human review, correction and document export',
-  'predictive-memory:eidavyr': 'Composable weight programs and matched controls',
-  'predictive-memory:khmer-decision-lab': 'Compact candidate scoring, calibration and transfer',
-  'speech-recognition:khmer-asr': 'Primary domain — Khmer-first ASR & code-switching',
-  'systems-engineering:khmer-asr': 'Efficient edge & local deployment focus',
-  'speech-synthesis:khmer-tts': 'Primary domain — Khmer TTS & multilingual handling',
+  "ocr:fintech-ocr": "Reads Khmer and English text and reconstructs page structure.",
+  "systems-engineering:fintech-ocr": "Runs exported models through a shared deployment interface.",
+  "ocr:ocr-foundry": "Generates labeled text images and keeps evaluation independent.",
+  "developer-tooling:ocr-foundry": "Provides reproducible generation and benchmark tools.",
+  "agent-systems:murmur": "Tests whether short diagnostic messages improve AI bug repair.",
+  "developer-tooling:murmur": "Isolates patches and grades them with hidden tests.",
+  "predictive-memory:pmm": "Compares small language models and memory; now investigates verified code edits.",
+  "systems-engineering:kanade": "Builds a native adaptive Linux desktop interface.",
+  "developer-tooling:kanade": "Offers local desktop automation.",
+  "ocr:ftc-struct": "Evaluates page-layout, table and reading-order mechanisms separately.",
+  "systems-engineering:ftc-struct": "Measures layout latency and export agreement.",
+  "agent-systems:quintet": "Coordinates specialized coding agents with independent review.",
+  "developer-tooling:quintet": "Provides installation and selectable workflows.",
+  "ocr:khmerocr-portal": "Makes recognized documents reviewable, correctable and exportable.",
+  "systems-engineering:khmerocr-portal": "Separates browser workflows from model execution.",
+  "systems-engineering:ai-portal": "Organizes institutional AI services and application management.",
+  "developer-tooling:ai-portal": "Provides a maintainable content interface.",
+  "predictive-memory:eidavyr": "Tests composable model changes against exact and statistical controls.",
+  "predictive-memory:khmer-decision-lab": "Investigates compact text scoring, confidence and transfer.",
+  "speech-recognition:khmer-asr": "Builds a Khmer-first speech-to-text research pipeline.",
+  "systems-engineering:khmer-asr": "Tests export, quantization and CPU runtime feasibility.",
+  "speech-synthesis:khmer-tts": "Investigates how to generate intelligible Khmer speech.",
+  "developer-tooling:agyva": "Makes local AI configuration and usage inspectable.",
+  "systems-engineering:agyva": "Protects local credentials and supports recovery."
 };
 
 /**
