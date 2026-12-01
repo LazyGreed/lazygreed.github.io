@@ -114,7 +114,44 @@ export interface ResearchEdge {
   relation: string;
 }
 
+export interface ResearchChartRow {
+  label: string;
+  value: number;
+  highlight?: boolean;
+  /** Optional reported interval, in the same units as value. */
+  interval?: [number, number];
+}
+
+export interface ResearchChartPanel {
+  title: string;
+  unit: string;
+  /** Zero-based axis maximum; all plotted values must fit. */
+  max: number;
+  precision: number;
+  rows: ResearchChartRow[];
+  reference?: { value: number; label: string };
+}
+
+export interface ResearchChartBlock {
+  type: 'chart';
+  figureNumber: string;
+  title: string;
+  caption: string;
+  panels: ResearchChartPanel[];
+}
+
+export interface ResearchFlowBlock {
+  type: 'flow';
+  figureNumber: string;
+  title: string;
+  caption: string;
+  layout: 'sequence' | 'branch';
+  steps: { label: string; detail: string }[];
+}
+
 export type NoteBlock =
+  | ResearchChartBlock
+  | ResearchFlowBlock
   | { type: 'paragraph'; text: string }
   | { type: 'heading'; level: 2 | 3; id: string; text: string }
   | { type: 'list'; ordered?: boolean; items: string[] }

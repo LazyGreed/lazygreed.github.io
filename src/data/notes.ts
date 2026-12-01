@@ -96,6 +96,55 @@ const foundationalNotes: FieldNote[] = [
         "text": "Version 6 is a compact CPU-oriented recognizer with a convolutional stem, grouped row attention, depthwise squeeze-and-excitation blocks and a CTC output. Its documented input height is 96 pixels; the default width stride is eight. The architecture emphasizes local feature extraction and a small representation instead of a large general-purpose sequence model. This is a design trade-off, not proof that v6 wins against every other backbone on hard photographs or arbitrary scripts."
       },
       {
+        "type": "chart",
+        "title": "Inference footprint of the recognizers",
+        "caption": "Approximate documented inference counts for a small Khmer–English vocabulary. v5 variants are distinct; parameter count is not an accuracy ranking.",
+        "panels": [
+          {
+            "title": "Parameters",
+            "unit": "million parameters",
+            "max": 16,
+            "precision": 2,
+            "rows": [
+              {
+                "label": "v1 · CNN-T",
+                "value": 3.8
+              },
+              {
+                "label": "v2 · SVTRv2",
+                "value": 6.7
+              },
+              {
+                "label": "v3 · modified SVTR",
+                "value": 8.8
+              },
+              {
+                "label": "v4 · PPLCNetV3",
+                "value": 6.2
+              },
+              {
+                "label": "v5 tiny",
+                "value": 0.6
+              },
+              {
+                "label": "v5 small",
+                "value": 3
+              },
+              {
+                "label": "v5 medium",
+                "value": 15.6
+              },
+              {
+                "label": "v6 · Conv-SE CTC",
+                "value": 1.25,
+                "highlight": true
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N01.2"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "sequence-budget",
@@ -109,6 +158,31 @@ const foundationalNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "CTC marginalizes over alignments that collapse to the target sequence. Its output length is bounded by the time axis, so overly aggressive horizontal downsampling can make some labels impossible to align regardless of the training data. The target length must be evaluated in the chosen tokenization, not visual glyph count. Vertical resolution and horizontal sequence length are related through resizing, but need not be spent equally. With Khmer, preserving vertical distinctions is useful even when a modest horizontal stride suffices. Training should record impossible alignments and per-length error rather than hiding them in a corpus-wide CER."
+      },
+      {
+        "type": "flow",
+        "title": "From a text-line raster to a CTC transcript",
+        "caption": "Conceptual architecture. Actual feature-map dimensions and decoder steps depend on the selected backbone and input width.",
+        "layout": "sequence",
+        "steps": [
+          {
+            "label": "Line crop",
+            "detail": "Preserve upper and lower glyph marks."
+          },
+          {
+            "label": "Visual backbone",
+            "detail": "Extract spatial features without losing fine ink detail."
+          },
+          {
+            "label": "Height collapse + sequence",
+            "detail": "Preserve sufficient time steps for the normalized target."
+          },
+          {
+            "label": "CTC output",
+            "detail": "Collapse repeated labels and blanks into text."
+          }
+        ],
+        "figureNumber": "FIG. N01.3"
       },
       {
         "type": "heading",
@@ -248,6 +322,56 @@ const foundationalNotes: FieldNote[] = [
         "text": "The repair-quality track closed on 17 November 2026 without an established ordering. In the conditional hard stratum, selected because the source-only screen had failed, the structured handoff still did not meet the preregistered improvement rule. The blank arm was not measurably worse than receiving a meaningful diagnosis under the tested settings. This is a counterexample to assuming a narrow information channel is automatically helpful. It does not demonstrate that diagnosis never helps, or that English and JSON are universally equivalent."
       },
       {
+        "type": "chart",
+        "title": "Resolved repair blocks by condition",
+        "caption": "Reported paired study outcomes. Each denominator is 12 blocks; the two panels are separate experiments, not pooled evidence.",
+        "panels": [
+          {
+            "title": "Retry-controlled",
+            "unit": "resolved blocks out of 12",
+            "max": 12,
+            "precision": 0,
+            "rows": [
+              {
+                "label": "Source only",
+                "value": 10,
+                "highlight": true
+              },
+              {
+                "label": "Structured handoff",
+                "value": 9
+              },
+              {
+                "label": "Blank handoff",
+                "value": 10
+              }
+            ]
+          },
+          {
+            "title": "Hard-stratum first attempt",
+            "unit": "resolved blocks out of 12",
+            "max": 12,
+            "precision": 0,
+            "rows": [
+              {
+                "label": "Source only",
+                "value": 8,
+                "highlight": true
+              },
+              {
+                "label": "Structured handoff",
+                "value": 7
+              },
+              {
+                "label": "Blank handoff",
+                "value": 7
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N02.2"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "overhead",
@@ -260,6 +384,39 @@ const foundationalNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "A useful reporting design therefore accounts for the extra diagnoser call even if the handoff is rejected, records retries and provider failures separately, and retains paired per-task outcomes. A handoff that fixes the one failure a source-only fixer consistently misses can be more valuable than one that repeats a source-only success, but this needs a paired comparison and a predefined success rule. Small selected strata are particularly sensitive to sampling variation."
+      },
+      {
+        "type": "chart",
+        "title": "Prompt-accounting ladder",
+        "caption": "Strict first-attempt outcomes on the 18 November ladder; no established repair-quality ordering.",
+        "panels": [
+          {
+            "title": "Four authored prompt variants",
+            "unit": "resolved blocks out of 12",
+            "max": 12,
+            "precision": 0,
+            "rows": [
+              {
+                "label": "Minimal",
+                "value": 9,
+                "highlight": true
+              },
+              {
+                "label": "Schema",
+                "value": 7
+              },
+              {
+                "label": "Extended",
+                "value": 7
+              },
+              {
+                "label": "Constrained",
+                "value": 4
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N02.3"
       },
       {
         "type": "heading",
@@ -414,6 +571,85 @@ const foundationalNotes: FieldNote[] = [
         "text": "The copy-channel observation is restricted to recurrence-selected positions, which cover 4.90% of the test bytes. Whole-test scoring and false-copy rate remain pending in the source summary. An improvement on such a slice is useful diagnostic evidence, but it cannot be turned into a general recall or capability claim."
       },
       {
+        "type": "chart",
+        "title": "Matched-exposure Khmer language-model performance",
+        "caption": "Three-seed teacher-forced test means at about eight data passes. Lower bits per byte is better; these are not free-running generation scores.",
+        "panels": [
+          {
+            "title": "Overall test",
+            "unit": "bits per byte",
+            "max": 1,
+            "precision": 4,
+            "rows": [
+              {
+                "label": "GRU",
+                "value": 0.8399
+              },
+              {
+                "label": "Selective SSM",
+                "value": 0.7584,
+                "highlight": true
+              },
+              {
+                "label": "Transformer",
+                "value": 0.8501
+              }
+            ]
+          },
+          {
+            "title": "Beyond 512",
+            "unit": "bits per byte",
+            "max": 1,
+            "precision": 4,
+            "rows": [
+              {
+                "label": "GRU",
+                "value": 0.8051
+              },
+              {
+                "label": "Selective SSM",
+                "value": 0.7264,
+                "highlight": true
+              },
+              {
+                "label": "Transformer",
+                "value": 0.8085
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N03.2"
+      },
+      {
+        "type": "chart",
+        "title": "Explicit memory against stronger controls",
+        "caption": "The memory GRU looks useful against a windowed GRU but loses to a wider recurrent control. These one-pass values are separate from the eight-pass comparison.",
+        "panels": [
+          {
+            "title": "Beyond 512, one pass",
+            "unit": "bits per byte",
+            "max": 1.2,
+            "precision": 4,
+            "rows": [
+              {
+                "label": "Windowed GRU",
+                "value": 1.0506
+              },
+              {
+                "label": "Memory GRU",
+                "value": 0.9611,
+                "highlight": true
+              },
+              {
+                "label": "Wide GRU",
+                "value": 0.8865
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N03.3"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "pivot",
@@ -426,6 +662,31 @@ const foundationalNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "The next meaningful experiment needs an objective that cannot be satisfied by the exact baseline or short-context shortcut. A controlled-gap retrieval instrument can separate information acquisition, storage, retrieval and the final action; a downstream code-edit task can then test whether the representation actually helps. Freeze the evaluation before changing the model, count all acquisition and inference work, and carry forward failures as constraints on the next design."
+      },
+      {
+        "type": "flow",
+        "title": "A coding experiment with an executable endpoint",
+        "caption": "Conceptual next instrument; not an executed experiment or a capability claim.",
+        "layout": "sequence",
+        "steps": [
+          {
+            "label": "Controlled task",
+            "detail": "Define the missing information and permitted inputs."
+          },
+          {
+            "label": "Candidate edit",
+            "detail": "Compare learned selection with exact enumeration."
+          },
+          {
+            "label": "Independent check",
+            "detail": "Run hidden tests and charge all work."
+          },
+          {
+            "label": "Decision",
+            "detail": "Advance only if the learned arm earns its cost."
+          }
+        ],
+        "figureNumber": "FIG. N03.4"
       }
     ],
     "footnotes": [
@@ -495,6 +756,31 @@ const foundationalNotes: FieldNote[] = [
         "text": "A separate reported Whisper medium LoRA experiment on Khmer FLEURS obtained strict codepoint CER of 0.592045. That result is not considered usable and is not a passed Gate 1. The Whisper large-v3 zero-shot run produced a collapsed decode, so treating it as a reliable accuracy baseline would be misleading. Before a compact custom model is compared, fix audio segmentation, reference normalization and speaker or source splits. Then compare the encoder and tokenization arms on the same evaluation set."
       },
       {
+        "type": "flow",
+        "title": "Compare tokenizations under one recognition contract",
+        "caption": "Conceptual ASR V2 evaluation design. No tokenizer or encoder wins by definition.",
+        "layout": "branch",
+        "steps": [
+          {
+            "label": "Normalized reference",
+            "detail": "Shared text policy and acoustic input"
+          },
+          {
+            "label": "Codepoint",
+            "detail": "Direct Unicode sequence; count its token rate."
+          },
+          {
+            "label": "Cluster",
+            "detail": "Group orthographic units; compare alignment."
+          },
+          {
+            "label": "BPE variants",
+            "detail": "Fit only on admitted training text."
+          }
+        ],
+        "figureNumber": "FIG. N04.2"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "tts",
@@ -529,6 +815,53 @@ const foundationalNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "The real-mel copies provide a useful diagnostic: when the vocoder receives real acoustic features, the outputs are considerably more intelligible in this check. That suggests investigating text-to-mel prediction and CTC supervision, but does not distinguish which one causes the failure. The project remains not release-ready. Additional speaker-match and naturalness tests require a separately designed listening protocol, not a claim based on a few appealing examples."
+      },
+      {
+        "type": "chart",
+        "title": "Intelligibility diagnostic: predicted versus real mel",
+        "caption": "The reported small one-rater check used different assistance conditions; the CER bars are diagnostic, not a controlled ranking or population estimate.",
+        "panels": [
+          {
+            "title": "Listening naturalness",
+            "unit": "rating out of 5",
+            "max": 5,
+            "precision": 0,
+            "rows": [
+              {
+                "label": "Cluster-step synthesis",
+                "value": 1,
+                "highlight": true
+              },
+              {
+                "label": "Word-step synthesis",
+                "value": 1,
+                "highlight": true
+              },
+              {
+                "label": "Real-mel vocoder copies",
+                "value": 3
+              }
+            ]
+          },
+          {
+            "title": "Transcription errors",
+            "unit": "CER (%)",
+            "max": 100,
+            "precision": 1,
+            "rows": [
+              {
+                "label": "Unassisted predicted-mel syntheses",
+                "value": 100,
+                "highlight": true
+              },
+              {
+                "label": "Human-verified assisted real-mel copies",
+                "value": 1.1
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N04.3"
       },
       {
         "type": "heading",

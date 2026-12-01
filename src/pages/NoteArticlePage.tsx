@@ -10,6 +10,7 @@ import {
 import { SeoHead } from '../components/SeoHead';
 import { EditorialContainer } from '../components/EditorialContainer';
 import { NoteInlineDiagram } from '../components/diagrams/NoteInlineDiagram';
+import { ResearchChartFigure, ResearchFlowFigure } from '../components/diagrams/ResearchNoteFigure';
 import { NotFoundPage } from './NotFoundPage';
 
 function CodeBlock({
@@ -182,8 +183,8 @@ export function NoteArticlePage() {
               </div>
             </aside>
 
-            <div className="lg:col-span-9">
-              <div className="max-w-[68ch]">
+            <div className="min-w-0 lg:col-span-9">
+              <div className="min-w-0 max-w-[68ch]">
                 {note.blocks.map((block, idx) => {
                   switch (block.type) {
                     case 'paragraph':
@@ -308,6 +309,12 @@ export function NoteArticlePage() {
                           )}
                         </figure>
                       );
+
+                    case 'chart':
+                      return <ResearchChartFigure key={idx} block={block} />;
+
+                    case 'flow':
+                      return <ResearchFlowFigure key={idx} block={block} />;
 
                     case 'diagram':
                       return (

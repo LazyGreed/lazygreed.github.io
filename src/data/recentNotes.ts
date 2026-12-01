@@ -65,6 +65,31 @@ export const recentNotes: FieldNote[] = [
         "text": "The purpose of the budgets is to test an efficiency claim, not to reward unused parameters. A system that fits inside its budget and scores poorly has not passed. Conversely, an exact rule that performs better than a learned model is valuable: it avoids training and inference cost and exposes which information is actually necessary. The research keeps layout, table and order verdicts separate, so a successful layout arm cannot conceal a table failure."
       },
       {
+        "type": "flow",
+        "title": "Three independently graded document tasks",
+        "caption": "Conceptual workstream decomposition. Layout, tables and order have distinct baselines, parameter budgets and verdicts.",
+        "layout": "branch",
+        "steps": [
+          {
+            "label": "FTC-Struct",
+            "detail": "Geometry-first document parsing"
+          },
+          {
+            "label": "Layout",
+            "detail": "Propose regions, localize, classify."
+          },
+          {
+            "label": "Table",
+            "detail": "Recover row and column associations."
+          },
+          {
+            "label": "Order",
+            "detail": "Resolve spatial reading sequence."
+          }
+        ],
+        "figureNumber": "FIG. N05.2"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "architecture",
@@ -83,6 +108,31 @@ export const recentNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "The parameter-free XY-cut and rules baseline scored 0.074 mAP, while the reported geometry-only learned arm scored 0.5027. These are diagnostic comparisons: geometric information is rich, but a simple partition rule is not sufficient for the entire semantic region-labeling task. The full-coverage vision_fixed r1 layout model uses 0.61M parameters, within the 1.2M target. The initial six-shard study covered only about 21% of training pages. Expanding to all 29 shards and 69,375 pages improved the arm by about 29 points. The early interpretation that capacity was binding was withdrawn."
+      },
+      {
+        "type": "flow",
+        "title": "Where layout errors can originate",
+        "caption": "Conceptual dependency path: later stages cannot recover an absent proposal.",
+        "layout": "sequence",
+        "steps": [
+          {
+            "label": "Candidate proposals",
+            "detail": "Represent page geometry and candidate regions."
+          },
+          {
+            "label": "Localization",
+            "detail": "Refine or select region boundaries."
+          },
+          {
+            "label": "Semantic labels",
+            "detail": "Use geometric and visual evidence."
+          },
+          {
+            "label": "Structured output",
+            "detail": "Pass selected labeled regions downstream."
+          }
+        ],
+        "figureNumber": "FIG. N05.3"
       },
       {
         "type": "heading",
@@ -118,6 +168,39 @@ export const recentNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "The absolute held-out improvement is 24.17 percentage points, with disjoint intervals. The development-to-test decrease is smaller for the compact arm (about 1.9 points versus 3.8 for the incumbent). This is evidence on an untouched sample from the same dataset family. It does not establish domain generalization to Khmer forms, photographed pages, invoices or other document populations. The incumbent is the upstream 20-class export, not the deployed 11-class fine-tune; the latter has seen training pages and is not a valid comparator on this split."
+      },
+      {
+        "type": "chart",
+        "title": "Layout mAP on the untouched test sample",
+        "caption": "500 frozen DocLayNet test pages; points are reported means, whiskers are 95% bootstrap intervals. Comparator is the upstream 20-class export, not the deployed fine-tune.",
+        "panels": [
+          {
+            "title": "Held-out test",
+            "unit": "mAP (fraction)",
+            "max": 1,
+            "precision": 4,
+            "rows": [
+              {
+                "label": "FTC-Layout · 0.61M",
+                "value": 0.5316,
+                "highlight": true,
+                "interval": [
+                  0.4987,
+                  0.562
+                ]
+              },
+              {
+                "label": "PP-DocLayout_plus-L",
+                "value": 0.2899,
+                "interval": [
+                  0.2729,
+                  0.3218
+                ]
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N05.4"
       },
       {
         "type": "heading",
@@ -156,6 +239,65 @@ export const recentNotes: FieldNote[] = [
         "text": "A prior explanation assigned the gap to semantic labels. The decomposition changed that conclusion. The compact arm misses many more regions at the proposal stage, while its best-matching boxes are tighter and its label accuracy is higher in the reported diagnostic. On the held-out sample the report again identifies missing regions as a bottleneck. This provides a concrete direction for improvement: examine proposal recall by class, size and geometry before widening the classifier. A model with strong conditional accuracy on surviving proposals can still miss crucial page content."
       },
       {
+        "type": "chart",
+        "title": "Layout failure decomposition",
+        "caption": "Reported development diagnostics. The three endpoints are distinct; stronger localization and labels do not compensate for missing proposals.",
+        "panels": [
+          {
+            "title": "Proposal recall @100",
+            "unit": "fraction",
+            "max": 1,
+            "precision": 3,
+            "rows": [
+              {
+                "label": "Compact arm",
+                "value": 0.782,
+                "highlight": true
+              },
+              {
+                "label": "Incumbent",
+                "value": 0.936
+              }
+            ]
+          },
+          {
+            "title": "Median best IoU",
+            "unit": "fraction",
+            "max": 1,
+            "precision": 3,
+            "rows": [
+              {
+                "label": "Compact arm",
+                "value": 0.95,
+                "highlight": true
+              },
+              {
+                "label": "Incumbent",
+                "value": 0.789
+              }
+            ]
+          },
+          {
+            "title": "Label accuracy",
+            "unit": "fraction",
+            "max": 1,
+            "precision": 3,
+            "rows": [
+              {
+                "label": "Compact arm",
+                "value": 0.928,
+                "highlight": true
+              },
+              {
+                "label": "Incumbent",
+                "value": 0.806
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N05.5"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "latency",
@@ -184,6 +326,31 @@ export const recentNotes: FieldNote[] = [
         "text": "The revised report compares idle runs with the same thread count, batch and timing boundaries. The reported speed ratio is approximately 25.5× at three threads; rounded timing values yield about 25.6×. An earlier incumbent measurement was taken while training ran and was withdrawn as an unfair comparison. The one-thread result is separately reported. These measurements describe the layout workstream on the benchmark host, not end-to-end document OCR including recognition, PDF processing, and tables."
       },
       {
+        "type": "chart",
+        "title": "Matched idle CPU layout latency",
+        "caption": "Three threads, matched end-to-end layout timing boundaries. Lower is better; not complete OCR service latency.",
+        "panels": [
+          {
+            "title": "Page layout",
+            "unit": "ms/page",
+            "max": 450,
+            "precision": 1,
+            "rows": [
+              {
+                "label": "FTC-Layout",
+                "value": 16.5,
+                "highlight": true
+              },
+              {
+                "label": "Upstream incumbent",
+                "value": 422.4
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N05.6"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "table",
@@ -198,6 +365,52 @@ export const recentNotes: FieldNote[] = [
         "text": "The submitted table model uses only 45.7K of the available 800K parameters. A 202.4K probe improves the submitted result by only 0.8 points. This suggests that simply enlarging the existing formulation is unlikely to close the gap; the column-axis representation is the identified limit in the study. The next experiment needs a stronger column-structure model and matched reconstruction controls, not an unfounded promise that a wider network will fix the error."
       },
       {
+        "type": "chart",
+        "title": "Table reconstruction: target not met",
+        "caption": "Locked document-level test split, corrected reconstruction configuration. TEDS-Struct is a fraction; higher is better.",
+        "panels": [
+          {
+            "title": "Table structure",
+            "unit": "TEDS-Struct",
+            "max": 1,
+            "precision": 4,
+            "rows": [
+              {
+                "label": "FTC-Table",
+                "value": 0.6736,
+                "highlight": true
+              },
+              {
+                "label": "Incumbent",
+                "value": 0.8194
+              }
+            ]
+          },
+          {
+            "title": "Parameter budget use",
+            "unit": "thousand parameters",
+            "max": 800,
+            "precision": 1,
+            "rows": [
+              {
+                "label": "Submitted arm",
+                "value": 45.7,
+                "highlight": true
+              },
+              {
+                "label": "Larger diagnostic probe",
+                "value": 202.4
+              }
+            ],
+            "reference": {
+              "value": 800,
+              "label": "800K cap"
+            }
+          }
+        ],
+        "figureNumber": "FIG. N05.7"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "reading-order",
@@ -206,6 +419,35 @@ export const recentNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "The learned order scorer reproduces the original XY-cut rule at 0.9403. The best learned arm scores 0.9544, but XY-cut supplied with the page-direction convention reaches 1.0000 on the measured setup. That direction is an oracle input, not an automatically inferred production feature. An RTL-only twin reaches 1.0000 and a ridge readout on frozen features 0.9996, while the page-direction readout remains at chance because the cue is absent from the input. This supports a feature-support diagnosis in the read-only audit, not a weight-repair claim. An inexpensive direction estimate plus a deterministic ordering rule is a candidate to test, with explicit failure cases for mixed-direction pages."
+      },
+      {
+        "type": "chart",
+        "title": "Reading order versus the direction-aware rule",
+        "caption": "The direction-aware XY-cut baseline is supplied an oracle page-direction bit. The chart does not claim that direction is inferred automatically.",
+        "panels": [
+          {
+            "title": "Reading-order score",
+            "unit": "fraction",
+            "max": 1,
+            "precision": 4,
+            "rows": [
+              {
+                "label": "Learned scorer reproducing XY-cut",
+                "value": 0.9403
+              },
+              {
+                "label": "Best learned arm",
+                "value": 0.9544,
+                "highlight": true
+              },
+              {
+                "label": "XY-cut + oracle direction",
+                "value": 1
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N05.8"
       },
       {
         "type": "heading",
@@ -284,6 +526,31 @@ export const recentNotes: FieldNote[] = [
         "text": "The proposed adaptive V2 changes in PR #4 make the routine path smaller, batch checks for independent work, and reserve the full graph process for dependent streams. Recovery state is created on failure rather than as universal ceremony. The proposed V3 runtime in PR #5 schedules tasks from verified prerequisites, transports revision-bound handoffs, receives runtime session notifications, and reconciles interruption or stale evidence. These branches are distinct from released default behavior."
       },
       {
+        "type": "flow",
+        "title": "Choose the coordination path by task shape",
+        "caption": "Conceptual proposed adaptive workflow structure; independent review and revision-bound checks remain necessary.",
+        "layout": "branch",
+        "steps": [
+          {
+            "label": "Task scope",
+            "detail": "Define observable acceptance and ownership."
+          },
+          {
+            "label": "Single stream",
+            "detail": "Direct implementation and risk-based review."
+          },
+          {
+            "label": "Independent streams",
+            "detail": "Batch graph and ownership checks."
+          },
+          {
+            "label": "Dependent streams",
+            "detail": "Full dependency graph; recheck stale evidence."
+          }
+        ],
+        "figureNumber": "FIG. N06.1"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "instrument",
@@ -346,6 +613,77 @@ export const recentNotes: FieldNote[] = [
         "text": "V2's improvement lowers installed rule size by 25.9% and reduces coordinator tool calls, while V3 moves more coordination into its runtime. Yet V3 has higher wall time and estimated cost in this replay. The apparent disagreement is the useful observation: fewer coordinator turns are not a sufficient proxy for total inference tokens, latency or dollars. Input tokens in V3's replay are 8,313 on average versus 3,013 for original V2, while output and cache quantities change independently. The cost values are estimates from fixture payloads and synthetic usage events."
       },
       {
+        "type": "chart",
+        "title": "Three-arm replay: coordination and execution costs",
+        "caption": "18 accepted scripted trials per arm. Panels have distinct units; replay time and estimated dollars are not live provider measurements.",
+        "panels": [
+          {
+            "title": "Coordinator turns",
+            "unit": "mean turns",
+            "max": 4,
+            "precision": 2,
+            "rows": [
+              {
+                "label": "Original V2",
+                "value": 3.17
+              },
+              {
+                "label": "Improved V2",
+                "value": 3.17
+              },
+              {
+                "label": "Improved V3",
+                "value": 1.67,
+                "highlight": true
+              }
+            ]
+          },
+          {
+            "title": "Coordinator-facing tool calls",
+            "unit": "mean calls",
+            "max": 30,
+            "precision": 2,
+            "rows": [
+              {
+                "label": "Original V2",
+                "value": 28.5
+              },
+              {
+                "label": "Improved V2",
+                "value": 25.5
+              },
+              {
+                "label": "Improved V3",
+                "value": 11,
+                "highlight": true
+              }
+            ]
+          },
+          {
+            "title": "Replay wall time",
+            "unit": "seconds",
+            "max": 6,
+            "precision": 2,
+            "rows": [
+              {
+                "label": "Original V2",
+                "value": 1.14
+              },
+              {
+                "label": "Improved V2",
+                "value": 1.42
+              },
+              {
+                "label": "Improved V3",
+                "value": 5.06,
+                "highlight": true
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N06.2"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "routine",
@@ -390,6 +728,56 @@ export const recentNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "The direct path in V3 removes relays that are not necessary when there is little dependency uncertainty. For dependent work, however, a prior verification result can become stale after an upstream revision changes. A workflow must not trade away that invariant for a lower call count. All three arms detect the scripted stale evidence and ownership violations, report no redundant dispatches or unsupported completions in these scenarios, and satisfy the scripted acceptance probes. This establishes a bounded behavioral equivalence of the replay, not a guarantee on arbitrary live tasks."
+      },
+      {
+        "type": "chart",
+        "title": "Routine-path tool calls",
+        "caption": "Offline scenario replay: identical acceptance probes; no live-model quality or billing claim.",
+        "panels": [
+          {
+            "title": "Single stream",
+            "unit": "coordinator-facing calls",
+            "max": 10,
+            "precision": 0,
+            "rows": [
+              {
+                "label": "Original V2",
+                "value": 9
+              },
+              {
+                "label": "Improved V2",
+                "value": 6
+              },
+              {
+                "label": "Improved V3",
+                "value": 5,
+                "highlight": true
+              }
+            ]
+          },
+          {
+            "title": "Two independent streams",
+            "unit": "coordinator-facing calls",
+            "max": 30,
+            "precision": 0,
+            "rows": [
+              {
+                "label": "Original V2",
+                "value": 25
+              },
+              {
+                "label": "Improved V2",
+                "value": 24
+              },
+              {
+                "label": "Improved V3",
+                "value": 9,
+                "highlight": true
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N06.3"
       },
       {
         "type": "heading",
@@ -504,6 +892,31 @@ export const recentNotes: FieldNote[] = [
         "text": "All three endpoints reach the same ceiling for the learned affine fits and the exact ledger. The two-byte logical prefix comparator is much smaller than the 48-byte writer representation for this particular instrument. The result does not falsify every possible weight-program architecture, but it removes the rationale for advancing full E1 on this task. An improved experiment needs unseen combinations, a distribution where the exact ledger is genuinely constrained, or a well-defined additional behavior that the proposed interface can express."
       },
       {
+        "type": "chart",
+        "title": "Cost of an equally successful synthetic representation",
+        "caption": "Reported logical prefix bytes on the fixed development-only grammar. Both representations reached the same endpoint ceilings; this is not full model storage.",
+        "panels": [
+          {
+            "title": "Logical prefix storage",
+            "unit": "bytes",
+            "max": 50,
+            "precision": 0,
+            "rows": [
+              {
+                "label": "Affine writer",
+                "value": 48,
+                "highlight": true
+              },
+              {
+                "label": "Exact ledger",
+                "value": 2
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N07.1"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "language",
@@ -532,6 +945,31 @@ export const recentNotes: FieldNote[] = [
         "text": "The bounded decoder demonstrates training, reload and a fixed affine inference port. Its development score trails the matched n-gram. This is a stronger limitation than simply noting that the model is small: an inexpensive conventional predictor is better on the measured endpoint. It follows that broad language competence, instruction following, coding and comparisons to large commercial models remain future targets rather than achieved capabilities."
       },
       {
+        "type": "chart",
+        "title": "A language instrument against its matched control",
+        "caption": "Author-disjoint development split, teacher-forced English byte prediction. Lower is better. Broad language competence is unproven.",
+        "panels": [
+          {
+            "title": "Byte prediction",
+            "unit": "bits per byte",
+            "max": 4,
+            "precision": 3,
+            "rows": [
+              {
+                "label": "246,432-parameter decoder",
+                "value": 3.308,
+                "highlight": true
+              },
+              {
+                "label": "Matched byte n-gram",
+                "value": 2.949
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N07.2"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "protocol",
@@ -550,6 +988,31 @@ export const recentNotes: FieldNote[] = [
           "Define a task that distinguishes the desired generalization from copying, memorization and direct lookup.",
           "Stop or redesign when the comparator saturates the endpoint; do not weaken the acceptance rule after seeing results."
         ]
+      },
+      {
+        "type": "flow",
+        "title": "Evidence gates before increasing the model budget",
+        "caption": "Conceptual decision sequence, not an executed Eidavyr milestone.",
+        "layout": "sequence",
+        "steps": [
+          {
+            "label": "Operator correctness",
+            "detail": "Composition, bias, reload and rollback"
+          },
+          {
+            "label": "Discriminating objective",
+            "detail": "Check strong baseline headroom"
+          },
+          {
+            "label": "Matched evaluation",
+            "detail": "Freeze fresh worlds and resource accounting"
+          },
+          {
+            "label": "Advance or stop",
+            "detail": "Only advance when the mechanism earns its cost"
+          }
+        ],
+        "figureNumber": "FIG. N07.3"
       },
       {
         "type": "heading",
@@ -607,6 +1070,31 @@ export const recentNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "The documented multilingual-realistic configuration uses a 12-pixel glyph-ink height guard, a 25% clean fraction, Khmer and Latin script-intensity factors, mild rotation and morphological weights. These values are a starting recipe rather than universal optimal settings. The guard checks glyph evidence rather than a nominal font size: a line rendered at a given point size can have very different visible ink extents depending on font and marks."
+      },
+      {
+        "type": "flow",
+        "title": "The synthetic rendering contract",
+        "caption": "Conceptual Foundry workflow. Shaping, reference text and degradation are separately auditable.",
+        "layout": "sequence",
+        "steps": [
+          {
+            "label": "Licensed text + fonts",
+            "detail": "Normalize labels; identify source and font digests."
+          },
+          {
+            "label": "Shape and render",
+            "detail": "Keep clusters and glyph envelopes intact."
+          },
+          {
+            "label": "Apply degradation",
+            "detail": "Seeded transforms with recorded parameters."
+          },
+          {
+            "label": "Dataset + manifest",
+            "detail": "Validate image, label and provenance alignment."
+          }
+        ],
+        "figureNumber": "FIG. N08.1"
       },
       {
         "type": "heading",
@@ -693,6 +1181,31 @@ export const recentNotes: FieldNote[] = [
         ]
       },
       {
+        "type": "flow",
+        "title": "Separate source units before generating variants",
+        "caption": "Conceptual split policy; the branches denote disjoint partitions, not measured dataset sizes.",
+        "layout": "branch",
+        "steps": [
+          {
+            "label": "Source documents and lines",
+            "detail": "Group linked text and images before splitting."
+          },
+          {
+            "label": "Training",
+            "detail": "Render variants for learning."
+          },
+          {
+            "label": "Development",
+            "detail": "Tune on separate source units."
+          },
+          {
+            "label": "Frozen evaluation",
+            "detail": "Admit independent real or synthetic cohorts."
+          }
+        ],
+        "figureNumber": "FIG. N08.2"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "status",
@@ -762,6 +1275,31 @@ export const recentNotes: FieldNote[] = [
         "text": "Asynchronous processing should have an inspectable state transition: acceptance of the upload, queued work, progress, successful output or a classified failure. A transient network failure is not proof that the server-side job stopped; a job identifier and recoverable status contract are necessary to avoid creating duplicates. Document corrections likewise should have a clear relationship to the raw prediction. Users need to know whether they are viewing the machine output, their edits or an exported revision."
       },
       {
+        "type": "flow",
+        "title": "Inspectable asynchronous document state",
+        "caption": "Conceptual success path; interrupted or failed jobs need explicit recovery states.",
+        "layout": "sequence",
+        "steps": [
+          {
+            "label": "Upload accepted",
+            "detail": "Retain stable job identity."
+          },
+          {
+            "label": "Queued / running",
+            "detail": "Expose progress independently of the browser connection."
+          },
+          {
+            "label": "Review result",
+            "detail": "Distinguish raw predictions from corrections."
+          },
+          {
+            "label": "Export revision",
+            "detail": "Preserve the corrected text and structure."
+          }
+        ],
+        "figureNumber": "FIG. N09.2"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "metrics",
@@ -811,6 +1349,31 @@ export const recentNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "Character error rate is computed from normalized reference and predicted strings. It cannot measure whether a result is easy to correct. Conversely, a successful job response does not prove the recognized content is correct. Measure the model and application separately, and join results only through a stable document identity. An end-to-end test should include at least one difficult document and assert that the user's correction survives an export, rather than merely asserting that the download button exists."
+      },
+      {
+        "type": "flow",
+        "title": "A model score is only one evaluation boundary",
+        "caption": "Conceptual evaluation stack; no production measurements implied.",
+        "layout": "sequence",
+        "steps": [
+          {
+            "label": "Inference",
+            "detail": "Recognition and page-structure quality"
+          },
+          {
+            "label": "Service",
+            "detail": "Completion, latency and recovery"
+          },
+          {
+            "label": "Human review",
+            "detail": "Correction preservation and review effort"
+          },
+          {
+            "label": "Export",
+            "detail": "Round-trip document consistency"
+          }
+        ],
+        "figureNumber": "FIG. N09.3"
       },
       {
         "type": "heading",

@@ -52,6 +52,31 @@ export const researchNotes: FieldNote[] = [
         "text": "The replication uses three seeds and nine runs, each with 500 steps of 128 sequences. The two GGF arms have 385,704 parameters each; the DeltaNet comparator has 382,608. The registered acceptance compares the constrained write against the parameter-identical free write, requiring a paired mean improvement of at least 0.05 and a worst-seed constrained accuracy of at least 0.70."
       },
       {
+        "type": "flow",
+        "title": "Associative recall beyond intervening filler",
+        "caption": "Illustrative event sequence; not the exact frozen generator tape. The generator interleaves fillers after bindings and queries.",
+        "layout": "sequence",
+        "steps": [
+          {
+            "label": "Bind a key",
+            "detail": "Write a key-value association."
+          },
+          {
+            "label": "Interleave fillers",
+            "detail": "Require persistent state across irrelevant events."
+          },
+          {
+            "label": "Query the key",
+            "detail": "Recover the latest relevant binding."
+          },
+          {
+            "label": "Grade recall",
+            "detail": "Compare matched seeded recurrence arms."
+          }
+        ],
+        "figureNumber": "FIG. N10.1"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "results",
@@ -81,6 +106,52 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "The paired mean advantage is 0.182 in the report, comfortably above the 0.05 floor, and the minimum constrained score clears the competence requirement. Independent verification recorded supported for this exploratory condition on 27 November 2026. The earlier single-seed observation reproduces under the registered multi-seed instrument. This is not a validated confirmatory claim, and it does not establish an advantage on unrelated recall distributions or language modeling."
+      },
+      {
+        "type": "chart",
+        "title": "Filler-separated recall across three seeds",
+        "caption": "Reported held-out synthetic results. The constrained write passes both registered thresholds on this condition; no general language-model claim.",
+        "panels": [
+          {
+            "title": "Mean recall accuracy",
+            "unit": "fraction",
+            "max": 1,
+            "precision": 3,
+            "rows": [
+              {
+                "label": "Constrained GGF",
+                "value": 0.984,
+                "highlight": true
+              },
+              {
+                "label": "Unconstrained GGF",
+                "value": 0.802
+              }
+            ]
+          },
+          {
+            "title": "Worst seed",
+            "unit": "fraction",
+            "max": 1,
+            "precision": 3,
+            "rows": [
+              {
+                "label": "Constrained GGF",
+                "value": 0.98,
+                "highlight": true
+              },
+              {
+                "label": "Unconstrained GGF",
+                "value": 0.581
+              }
+            ],
+            "reference": {
+              "value": 0.7,
+              "label": "Constrained-arm minimum gate"
+            }
+          }
+        ],
+        "figureNumber": "FIG. N10.2"
       },
       {
         "type": "heading",
@@ -179,6 +250,43 @@ export const researchNotes: FieldNote[] = [
         ]
       },
       {
+        "type": "chart",
+        "title": "A retracted free write competes with the geodesic",
+        "caption": "Mechanism-discrimination experiment; formal verdict inconclusive under the frozen rule despite the opposite observed direction.",
+        "panels": [
+          {
+            "title": "Mean recall accuracy",
+            "unit": "fraction",
+            "max": 1,
+            "precision": 4,
+            "rows": [
+              {
+                "label": "Free + orthonormal retraction",
+                "value": 0.9963,
+                "highlight": true
+              },
+              {
+                "label": "Geodesic + orthonormal placebo",
+                "value": 0.9836
+              },
+              {
+                "label": "Geodesic reference",
+                "value": 0.9831
+              },
+              {
+                "label": "Unconstrained free",
+                "value": 0.7926
+              },
+              {
+                "label": "Free + column normalization",
+                "value": 0.7507
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N11.1"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "followup",
@@ -233,6 +341,31 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "E3.1b measured periodic-four versus Cholesky accuracy difference −0.0894, interval [−0.1580, −0.0209], with a whole-step cost ratio of 0.790. This does not establish the desired combination of accuracy and cheaper retraction. E4 found a faster compiled forward path, but gradient equivalence was not measured because CUDA graph capture failed. Forward speed is not a training-throughput claim. The frozen program-level E5 decision returned stop with one of five conditions met; missing measurements are not interchangeable with disconfirmed mechanisms."
+      },
+      {
+        "type": "chart",
+        "title": "E5 program-level stopping gate",
+        "caption": "One of five registered scaling conditions met. Not-met conditions include unmeasured or inconclusive outcomes, not five independent falsifications.",
+        "panels": [
+          {
+            "title": "Gate count",
+            "unit": "conditions out of 5",
+            "max": 5,
+            "precision": 0,
+            "rows": [
+              {
+                "label": "Met",
+                "value": 1,
+                "highlight": true
+              },
+              {
+                "label": "Not met",
+                "value": 4
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N11.2"
       },
       {
         "type": "heading",
@@ -306,6 +439,31 @@ export const researchNotes: FieldNote[] = [
         ]
       },
       {
+        "type": "flow",
+        "title": "Charge the whole transfer pipeline",
+        "caption": "Conceptual PHOENIX accounting boundary; a compact payload does not imply a cheap acquisition or reconstruction process.",
+        "layout": "sequence",
+        "steps": [
+          {
+            "label": "Acquisition",
+            "detail": "Match observations and sender rights."
+          },
+          {
+            "label": "Serialize",
+            "detail": "Charge packed examples, codes and metadata."
+          },
+          {
+            "label": "Reconstruct",
+            "detail": "Account for receiver setup and compute."
+          },
+          {
+            "label": "Held-out inference",
+            "detail": "Grade composition and fact retrieval separately."
+          }
+        ],
+        "figureNumber": "FIG. N12.1"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "packing",
@@ -340,6 +498,31 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "In the 128-byte packing result, 99.77% of the gain falls on newly covered rows. At larger caps the relevant packed methods converge. The improvement is therefore largely a coverage and coding result rather than evidence that a receiver learned a more compositional mechanism. The portability pilot exhibits the same pattern: in the held-out receiver, rank-covered rows explain 99.1% of its net depth-two gain over factorized teaching at 128 bytes. This is why exact and packed controls are essential."
+      },
+      {
+        "type": "chart",
+        "title": "PHX-01 packing: direct coverage matters",
+        "caption": "128-byte depth-2 comparison only. The archived analysis attributes 99.77% of the gain to newly covered rows, not a new learned compositional mechanism.",
+        "panels": [
+          {
+            "title": "Depth-2 accuracy at 128 B",
+            "unit": "accuracy (%)",
+            "max": 100,
+            "precision": 2,
+            "rows": [
+              {
+                "label": "Rank coding",
+                "value": 32.51,
+                "highlight": true
+              },
+              {
+                "label": "Packed replay",
+                "value": 16.39
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N12.2"
       },
       {
         "type": "heading",
@@ -484,6 +667,48 @@ export const researchNotes: FieldNote[] = [
         "text": "A later boundary-only repair reduced estimated arithmetic and reached a measured median of 33.93 ms versus 34.81 ms for the same-run exact reference. It recorded no false accepts among 774 accepted bypasses, but only three of 24 return probes used the bypass. The second colliding signature was not retained as required. Zero observed errors in a restricted workload cannot establish a rare-failure bound, and avoiding a risky prediction by never making it is not equivalent to retaining useful coverage."
       },
       {
+        "type": "chart",
+        "title": "Trace cache full-stream cost",
+        "caption": "Phase 1.5 complete-workload timings include profiling and compilation. Separate Phase 1.6 matched timings are shown on their own scale.",
+        "panels": [
+          {
+            "title": "Phase 1.5",
+            "unit": "median ms",
+            "max": 200,
+            "precision": 1,
+            "rows": [
+              {
+                "label": "Exact interpreter",
+                "value": 39.1
+              },
+              {
+                "label": "Two-way middle",
+                "value": 192.9,
+                "highlight": true
+              }
+            ]
+          },
+          {
+            "title": "Phase 1.6 boundary-only repair",
+            "unit": "median ms",
+            "max": 40,
+            "precision": 2,
+            "rows": [
+              {
+                "label": "Same-run exact",
+                "value": 34.81
+              },
+              {
+                "label": "Repair",
+                "value": 33.93,
+                "highlight": true
+              }
+            ]
+          }
+        ],
+        "figureNumber": "FIG. N13.1"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "coded-memory",
@@ -496,6 +721,36 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "The later selective repair improved density at 36 KB, but missed the 2× threshold in every 256 KB setting. In the drift setting it reached 1.39× the matched full-residual control yet only 0.95× the direct full control. Many legitimate attempts remained unresolved even when explicit rejections were low. A metric that counts only rejected writes misses an important form of loss: a pending update never promoted to memory."
+      },
+      {
+        "type": "chart",
+        "title": "Guarded coded memory loses density under drift",
+        "caption": "Reported Phase 1.5 guard-plus-escape ratios at 36 KB. Reference is the same-setting full-residual arm; both conditions miss the 2× density gate.",
+        "panels": [
+          {
+            "title": "Density relative to full residual",
+            "unit": "multiple (×)",
+            "max": 2,
+            "precision": 2,
+            "rows": [
+              {
+                "label": "Clean",
+                "value": 1.8,
+                "highlight": true
+              },
+              {
+                "label": "Drift + poison",
+                "value": 0.69,
+                "highlight": true
+              }
+            ],
+            "reference": {
+              "value": 2,
+              "label": "Advancement gate"
+            }
+          }
+        ],
+        "figureNumber": "FIG. N13.2"
       },
       {
         "type": "heading",
@@ -550,6 +805,27 @@ export const researchNotes: FieldNote[] = [
         "text": "The full Prism-TA architecture includes proposed components beyond routing, such as a shift-reduce grammar, description-length-oriented table grids, an unmixing model, Khmer weighted finite-state decoding, a compact parser and an uncertain-band router. The research archive explicitly states that this full architecture is untested. EXP-2026-0109 stayed preregistered; its official entrypoint was not launched after the pre-run check identified a degenerate comparison. EXP-2026-0110 tested a narrower river-count routing rule on one seeded synthetic stream. Conflating the two would assign evidence to an experiment that never ran."
       },
       {
+        "type": "flow",
+        "title": "The tested routing component is not the entire parser",
+        "caption": "Conceptual scope of the proposal. Only the narrow river-count routing heuristic was tested; the other branch represents unmeasured architecture.",
+        "layout": "branch",
+        "steps": [
+          {
+            "label": "Prism-TA proposal",
+            "detail": "Separate a broad parser design from a component-level test."
+          },
+          {
+            "label": "Routing heuristic",
+            "detail": "Executed exploratory synthetic comparison; not supported."
+          },
+          {
+            "label": "Remaining parser mechanisms",
+            "detail": "Grammar, table grid, unmixing and other components untested."
+          }
+        ],
+        "figureNumber": "FIG. N14.1"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "result",
@@ -592,6 +868,31 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "One important distinction is that routing quality and parser quality are not the same endpoint. A policy can correctly select the cheaper branch while both branches perform badly; an accurate parser can make a router redundant if its total cost is already small. A successor study should define the compute budget in terms of actual branch execution, the downstream quality tolerance and the penalty of incorrect routing before fitting a learned gate."
+      },
+      {
+        "type": "flow",
+        "title": "A successor routing instrument",
+        "caption": "Conceptual proposal; not a measured experiment.",
+        "layout": "sequence",
+        "steps": [
+          {
+            "label": "Admit document cohort",
+            "detail": "Include ambiguous inputs and group source variants."
+          },
+          {
+            "label": "Matched routing policies",
+            "detail": "Compare geometry, abstention and learned selection."
+          },
+          {
+            "label": "Fixed downstream branches",
+            "detail": "Use identical recognizers and structure modules."
+          },
+          {
+            "label": "Joint evaluation",
+            "detail": "Measure quality loss and actual branch cost."
+          }
+        ],
+        "figureNumber": "FIG. N14.2"
       },
       {
         "type": "heading",
@@ -682,6 +983,48 @@ export const researchNotes: FieldNote[] = [
         "text": "The formal experiment remains proposed with verdict pending; the development screening and the decision to discontinue the old search are separate. Fixture readiness and crop-to-document lineage remain open in the source. Supplementary inspections and derived-result replays do not constitute an independent held-out experiment."
       },
       {
+        "type": "chart",
+        "title": "Development screen: both limits missed",
+        "caption": "Fastest latency and best residual-edit count need not come from the same grid point. Development screening only; held-out evaluation did not run.",
+        "panels": [
+          {
+            "title": "Decoder-only median latency",
+            "unit": "multiple of greedy",
+            "max": 2,
+            "precision": 3,
+            "rows": [
+              {
+                "label": "Fastest candidate",
+                "value": 1.761,
+                "highlight": true
+              }
+            ],
+            "reference": {
+              "value": 1.25,
+              "label": "Maximum allowed"
+            }
+          },
+          {
+            "title": "Degraded Khmer residual edits",
+            "unit": "edit count",
+            "max": 100,
+            "precision": 0,
+            "rows": [
+              {
+                "label": "Best candidate",
+                "value": 88,
+                "highlight": true
+              }
+            ],
+            "reference": {
+              "value": 3,
+              "label": "Maximum allowed"
+            }
+          }
+        ],
+        "figureNumber": "FIG. N15.1"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "successor",
@@ -694,6 +1037,31 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "A difficulty is that an average work cap can hide failures on clean text. The new design therefore includes uncapped clean-slice evaluation and a separately specified mixed clean/degraded stream diagnostic. Its primary criterion uses a degraded Khmer grapheme-error improvement of at least 0.05 percentage points against normalized greedy and matched comparators, with separate clean regression and latency gates. The exact integer headroom rule distinguishes insufficient, sufficient and unresolved oracle headroom rather than letting rounding decide whether the experiment is worth running."
+      },
+      {
+        "type": "flow",
+        "title": "Legality-conditioned CTC routing",
+        "caption": "Conceptual successor protocol. Compare all routing policies under matched calibration and work caps; no held-out result.",
+        "layout": "sequence",
+        "steps": [
+          {
+            "label": "CTC emissions",
+            "detail": "Decode the normalized greedy candidate."
+          },
+          {
+            "label": "Legality / uncertainty check",
+            "detail": "Determine whether extra search is justified."
+          },
+          {
+            "label": "Constrained work",
+            "detail": "Invoke bounded decoding or the zero-beam fallback."
+          },
+          {
+            "label": "Score actual text",
+            "detail": "Measure degraded gain, clean regression and latency."
+          }
+        ],
+        "figureNumber": "FIG. N15.2"
       },
       {
         "type": "heading",
@@ -805,6 +1173,27 @@ export const researchNotes: FieldNote[] = [
         "text": "The fresh acquisition study requires the base to pass absolute recognition, exact-match, nonempty-output and prediction-diversity gates in each required validation cell. This prevents a degenerate base from creating artificial improvement headroom. The degraded specialist and matched clean continuation isolate the targeted acquisition change from the effect of simply training longer. The replay-aware follow-up preserves the original thresholds while comparing a specified clean replay fraction with no replay."
       },
       {
+        "type": "flow",
+        "title": "Fresh native-v6 acquisition arms",
+        "caption": "Proposed design, not outcome-bearing training. The two fine-tunes share a verified base and matched optimization exposure.",
+        "layout": "branch",
+        "steps": [
+          {
+            "label": "Native v6 terminal base",
+            "detail": "Must pass absolute admission gates."
+          },
+          {
+            "label": "Degraded specialist",
+            "detail": "Acquire targeted degradation behavior."
+          },
+          {
+            "label": "Clean continuation",
+            "detail": "Control for additional optimization."
+          }
+        ],
+        "figureNumber": "FIG. N16.1"
+      },
+      {
         "type": "heading",
         "level": 2,
         "id": "lineage",
@@ -813,6 +1202,31 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "paragraph",
         "text": "Dataset identities should be tracked across source document, source line, original image, crop, image bytes and normalized text. Independently generated identifiers do not prove independence when the underlying source content is shared. The proposed validation checks cross-pool content hashes and document lineage, while an independent custodian retains held-out manifests. The acquisition arm receives only the permitted aggregate audit and immutable digests, not hidden evaluation rows. A rights-cleared corpus and verified split audit are preconditions for a legitimate run."
+      },
+      {
+        "type": "flow",
+        "title": "Independent admission and evaluation boundary",
+        "caption": "Conceptual custody workflow; no corpus or held-out result has been admitted by this figure.",
+        "layout": "sequence",
+        "steps": [
+          {
+            "label": "Source lineage",
+            "detail": "Audit documents, images, crops, labels and hashes."
+          },
+          {
+            "label": "Independent custodian",
+            "detail": "Keep held-out identities and contents sealed."
+          },
+          {
+            "label": "Approved acquisition",
+            "detail": "Receive only permitted aggregate audit and digests."
+          },
+          {
+            "label": "Frozen comparison",
+            "detail": "Require authorization and matched resource receipts."
+          }
+        ],
+        "figureNumber": "FIG. N16.2"
       },
       {
         "type": "heading",

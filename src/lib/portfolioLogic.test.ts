@@ -275,3 +275,34 @@ test('field notes are substantial articles with stable, unique section anchors a
     }
   }
 });
+
+
+test('research figures have complete coverage, unique numbers and valid zero-based data ranges', () => {
+  for (const note of fieldNotes) {
+    const figures = note.blocks.filter((block) => block.type === 'diagram' || block.type === 'chart' || block.type === 'flow');
+    assert.ok(figures.length >= 2, note.slug);
+    assert.equal(new Set(figures.map((figure) => figure.figureNumber)).size, figures.length, note.slug);
+    for (const figure of figures) {
+      assert.ok(figure.caption.trim(), note.slug);
+      if (figure.type === 'chart') {
+        assert.ok(figure.panels.length > 0, note.slug);
+        assert.equal(new Set(figure.panels.map((panel) => panel.title)).size, figure.panels.length, note.slug);
+        for (const panel of figure.panels) {
+          assert.ok(Number.isFinite(panel.max) && panel.max > 0, note.slug);
+          assert.ok(Number.isInteger(panel.precision) && panel.precision >= 0 && panel.precision <= 6, note.slug);
+          assert.ok(panel.unit.trim() && panel.rows.length > 0, note.slug);
+          assert.equal(new Set(panel.rows.map((row) => row.label)).size, panel.rows.length, note.slug);
+          for (const row of panel.rows) {
+            assert.ok(Number.isFinite(row.value) && row.value >= 0 && row.value <= panel.max, row.label);
+            if (row.interval) assert.ok(row.interval[0] >= 0 && row.interval[0] <= row.value && row.interval[1] >= row.value && row.interval[1] <= panel.max, row.label);
+          }
+          if (panel.reference) assert.ok(Number.isFinite(panel.reference.value) && panel.reference.value >= 0 && panel.reference.value <= panel.max, note.slug);
+        }
+      } else if (figure.type === 'flow') {
+        assert.ok(figure.steps.length >= 2 && figure.steps.length <= 4, note.slug);
+        assert.equal(new Set(figure.steps.map((step) => step.label)).size, figure.steps.length, note.slug);
+        assert.ok(figure.steps.every((step) => step.label.trim() && step.detail.trim()), note.slug);
+      }
+    }
+  }
+});
