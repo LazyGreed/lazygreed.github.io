@@ -49,6 +49,7 @@ test('filterNotes filters notes by category or returns all', () => {
   assert.equal(filterNotes(fieldNotes, 'all').length, fieldNotes.length);
   const agentNotes = filterNotes(fieldNotes, 'Agent Systems');
   assert.equal(agentNotes.length, 2);
+  assert.deepEqual(agentNotes.map((note) => note.index), ['N-02', 'N-06']);
   assert.ok(agentNotes.some((note) => note.slug === 'investigating-bounded-communication-between-ai-agents'));
   assert.ok(agentNotes.some((note) => note.slug === 'measuring-agent-coordination-overhead'));
 });
@@ -250,7 +251,7 @@ test('expanded archive has unique identities, complete graph coverage and valid 
   assert.equal(fieldNotes.length, new Set(fieldNotes.map((n) => n.index)).size);
   for (const project of projects) for (const domain of project.domains) assert.ok(researchEdges.some((edge) => edge.toProjectSlug === project.slug && edge.from === domain));
   for (const note of fieldNotes) for (const slug of note.relatedProjectSlugs) assert.ok(projects.some((p) => p.slug === slug), `${note.slug}: ${slug}`);
-  assert.equal(fieldNotes[0].slug, 'ftc-struct-geometry-first-document-ocr');
+  assert.deepEqual(fieldNotes.map((note) => note.index), Array.from({ length: 16 }, (_, i) => `N-${String(i + 1).padStart(2, '0')}`));
 });
 
 

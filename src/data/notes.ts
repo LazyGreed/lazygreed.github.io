@@ -1029,4 +1029,9 @@ const foundationalNotes: FieldNote[] = [
   }
 ];
 
-export const fieldNotes: FieldNote[] = [recentNotes[0], ...researchNotes, ...recentNotes.slice(1), ...foundationalNotes];
+// Keep every archive, filtered list and homepage preview in numeric note order.
+export const fieldNotes: FieldNote[] = [
+  ...foundationalNotes,
+  ...recentNotes,
+  ...researchNotes,
+].sort((a, b) => Number(a.index.slice(2)) - Number(b.index.slice(2)));
