@@ -5,10 +5,10 @@ export const researchNotes: FieldNote[] = [
   {
     "slug": "ggf-filler-separated-recall",
     "index": "N-10",
-    "title": "Grassmannian memory: when a constrained write helps",
+    "title": "Can geometric constraints make a small model remember better?",
     "category": "Machine Learning / Memory",
     "statusNote": "Exploratory research · Dec 2026",
-    "summary": "A three-seed GGF replication tests orthonormal recurrent writes against a parameter-identical unconstrained control on filler-separated associative recall.",
+    "summary": "Geodesic Grassmann Flows tests whether keeping a model's memory representation orthonormal improves its ability to recall associations separated by irrelevant tokens.",
     "relatedProjectSlugs": [
       "pmm",
       "eidavyr"
@@ -16,17 +16,21 @@ export const researchNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "Associative recall asks a sequence model to bind a key to a value, preserve that association through intervening observations, and recover the value when the key appears again. A short-context model can appear competent when the last relevant write is still visible. Once the binding moves outside the attention window, the representation must retain information rather than merely locate a recent token. Geodesic Grassmann Flows (GGF) explores whether constraining a recurrent state to an orthonormal subspace improves that retention relative to an unrestricted delta-style write."
+        "text": "Imagine asking a small model to remember that a particular key belongs to a particular value. After many irrelevant inputs, it must retrieve the correct value without rereading the original sequence. This is a simple but important version of the memory problem that language models face. Geodesic Grassmann Flows (GGF) is a research program exploring a structured way to update a recurrent state: preserve an orthonormal representation rather than letting its basis drift freely. The goal of this experiment is to isolate whether that constraint helps recall under a controlled synthetic condition."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "geometry",
-        "text": "1. A geometric hypothesis about recurrent memory"
+        "text": "Why preserve a geometric constraint on memory?"
       },
       {
         "type": "paragraph",
-        "text": "A subspace representation carries information through its span. An orthonormal basis provides a well-conditioned coordinate representation of that span. The proposed geodesic-style update follows a structured path on the space of subspaces instead of allowing arbitrary drift in the basis. The scientific question is whether the constraint improves useful recall at a matched parameter and training budget, not whether the update can preserve orthogonality by construction."
+        "text": "A matrix of basis vectors represents directions in a high-dimensional space. When those vectors are orthonormal, each has unit length and different vectors are perpendicular. That gives the representation a well-behaved coordinate system. Repeated unconstrained updates may distort the representation or cause directions to become redundant. A geometric memory update tries to preserve the orthonormality constraint while the represented subspace changes."
+      },
+      {
+        "type": "paragraph",
+        "text": "The experiment compares a structured update with an otherwise parameter-identical free update. This is important: giving one model more weights would obscure the contribution of the memory rule. At this stage, a positive result could arise from maintaining orthonormality rather than from the specific geometric path used to update it. The follow-up experiment asks that separate question."
       },
       {
         "type": "math",
@@ -34,22 +38,18 @@ export const researchNotes: FieldNote[] = [
         "caption": "Orthonormal basis condition; this is the geometric invariant, not a complete definition of the implemented GGF recurrence."
       },
       {
-        "type": "paragraph",
-        "text": "A fair comparison must distinguish the geodesic direction from the numerical benefit of maintaining a well-conditioned basis. The initial filler-gap replication compares the constrained write with a parameter-identical unconstrained arm; subsequent mechanism studies introduce additional retraction controls. Do not infer from this first comparison that the geodesic itself is uniquely responsible for a gain."
-      },
-      {
         "type": "heading",
         "level": 2,
         "id": "instrument",
-        "text": "2. A controlled memory task"
+        "text": "A memory problem with deliberately irrelevant information"
       },
       {
         "type": "paragraph",
-        "text": "The synthetic task separates binding and query events with intervening filler tokens. The locked protocol describes a fixed gap, but the actual frozen generator samples fillers after each binding and query. The report records the difference rather than rewriting the protocol after seeing outcomes. All arms share the executed generator, so the comparison remains interpretable under that actual condition; the claim must follow the generated distribution, not the original prose."
+        "text": "The synthetic task writes sixteen key-value associations, interleaves irrelevant filler tokens and later queries the associated keys. The actual generator draws zero to six fillers independently after each binding and query, rather than inserting one fixed gap as the original protocol prose described. The report retains that discrepancy, so the evidence is scoped to the executed distribution."
       },
       {
         "type": "paragraph",
-        "text": "The replication uses three seeds and nine runs, each with 500 steps of 128 sequences. The two GGF arms have 385,704 parameters each; the DeltaNet comparator has 382,608. The registered acceptance compares the constrained write against the parameter-identical free write, requiring a paired mean improvement of at least 0.05 and a worst-seed constrained accuracy of at least 0.70."
+        "text": "Nine runs cover three seeds and three model conditions. Each run trains for 500 steps with 128 sequences per step, 16.38 million tokens. The two GGF variants each have 385,704 parameters; a separate DeltaNet recurrence reference has 382,608. The primary comparison requires at least five percentage points mean advantage for the constrained variant over its parameter-identical free-write counterpart, and at least 70% accuracy for its weakest seed."
       },
       {
         "type": "flow",
@@ -80,7 +80,20 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "results",
-        "text": "3. The result is positive, but conditional"
+        "text": "The constrained update improves recall in this condition"
+      },
+      {
+        "type": "paragraph",
+        "text": "The constrained model achieves approximately 98.4% mean recall and 98.0% at its weakest seed. The free-write version averages 80.2%, with its weakest seed at 58.1%. The exact paired difference recorded by the report is 0.1819, about 18.2 percentage points; the lowest constrained score is 0.9802. Both registered conditions pass."
+      },
+      {
+        "type": "math",
+        "formula": "Recall accuracy = correct retrieved values / graded queries",
+        "caption": "Each query asks for a value associated with a key. Accuracy measures retrieval on the held-out synthetic condition, not open-ended language understanding."
+      },
+      {
+        "type": "paragraph",
+        "text": "The improvement is uneven across seeds: two contribute much of the margin, and the third differs by about 3.3 points. Independent verification recorded support for the exploratory condition. That is useful evidence for further investigation, but it is not a demonstration that the same update will improve natural-language prediction, long-context reasoning or all recall distributions."
       },
       {
         "type": "table",
@@ -102,10 +115,6 @@ export const researchNotes: FieldNote[] = [
             "0.581"
           ]
         ]
-      },
-      {
-        "type": "paragraph",
-        "text": "The paired mean advantage is 0.182 in the report, comfortably above the 0.05 floor, and the minimum constrained score clears the competence requirement. Independent verification recorded supported for this exploratory condition on 27 November 2026. The earlier single-seed observation reproduces under the registered multi-seed instrument. This is not a validated confirmatory claim, and it does not establish an advantage on unrelated recall distributions or language modeling."
       },
       {
         "type": "chart",
@@ -157,49 +166,72 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "controls",
-        "text": "4. A different recurrence question needs a different test"
+        "text": "Change the memory pressure, not just the sequence length"
       },
       {
         "type": "paragraph",
-        "text": "The related windowed synthetic recall study EXP-2026-0116 asks whether a Mamba-2 reference improves out-of-window retrieval over a four-position causal attention control by five percentage points. The local-attention and hybrid arms use similar but not identical parameter counts; their persistent recurrent storage is explicit. GGF is a descriptive comparator in that experiment, not the primary graded contrast. Its result must not be substituted for the filler-gap replication."
+        "text": "A related experiment considers a four-position causal attention window augmented by recurrent state. The primary question there is whether a Mamba-2 reference improves retrieval of bindings older than the window by at least five points; GGF is a descriptive comparator. That is a different experiment from the filler-separated test."
       },
       {
         "type": "paragraph",
-        "text": "Recall accuracy can depend on the number of bindings, repetitions, collisions, filler placement, write/query ratio and how far queries occur beyond the receptive field. Increasing sequence length by appending irrelevant padding is not a robust capacity test. A future instrument should vary memory pressure independently of raw length, compare write rules under the same retraction, and report paired seed-level outcomes with uncertainty."
+        "text": "A more informative future comparison varies the number of bindings, repeated writes, key collisions and distance to the query independently. It keeps storage and training exposure comparable. A model that succeeds by exploiting a recent-token shortcut has not demonstrated persistent memory. Likewise, a model trained under one filler pattern must be tested on new patterns before claiming a broader mechanism."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "scope",
-        "text": "5. What the evidence does and does not establish"
+        "text": "What should be tested next?"
       },
       {
         "type": "paragraph",
-        "text": "The useful result is narrower than the architectural ambition: constraining the write improved the measured filler-separated retrieval condition relative to the particular unconstrained control. The next question is whether that benefit comes from a special geometric trajectory or from better conditioning of the stored representation. The follow-up note examines why a free write with retraction can remove the need for the original mechanism. That distinction determines whether further training effort should target geometry, state capacity or implementation efficiency."
+        "text": "The result supports a narrow claim: a constrained recurrent write improved the measured filler-separated retrieval condition relative to a parameter-identical unrestricted write. We still need to establish why it helped. A free update followed by a projection back onto an orthonormal representation could potentially achieve the same effect without following the proposed geometric path."
+      },
+      {
+        "type": "paragraph",
+        "text": "The next article explains that mechanism-discrimination experiment and the larger research program's stopping decision. The point of the positive result is to direct further tests, not to transform a controlled synthetic benchmark into a claim of superior language intelligence."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "Frozen replication report: https://github.com/0x1d1e/research/blob/main/docs/reports/ggf/gap-replication-results.md (restricted)."
+        "text": "Grassmannian memory research: filler-separated recall replication and its frozen protocol, November 2026. Reported internal results; the generator, comparison and thresholds are explained here."
       },
       {
         "id": "2",
-        "text": "Registered protocol and independent verification: https://github.com/0x1d1e/research/blob/main/docs/reports/ggf/gap-replication-protocol.md."
+        "text": "Related windowed synthetic-recall research protocol. Its primary Mamba-2 comparison is separate from the GGF replication."
+      }
+    ],
+    "keyTakeaways": [
+      "The constrained memory write reached 98.4% mean recall versus 80.2% for a parameter-identical unrestricted write.",
+      "The three-seed replication met its registered thresholds on the actual filler-separated synthetic condition.",
+      "The result does not yet identify a uniquely beneficial geometric update or establish a general language-model advantage."
+    ],
+    "terms": [
+      {
+        "term": "Associative recall",
+        "definition": "Retrieve a value previously bound to a queried key."
       },
       {
-        "id": "3",
-        "text": "Related windowed recall protocol: https://github.com/0x1d1e/research/blob/main/docs/research/experiments/EXP-2026-0116.md. Internal draft; publication clearance required."
+        "term": "Recurrent state",
+        "definition": "A fixed-size representation carried forward as new inputs arrive."
+      },
+      {
+        "term": "Orthonormal basis",
+        "definition": "Vectors of unit length that are mutually perpendicular, so their coordinates remain well-conditioned."
+      },
+      {
+        "term": "Grassmannian",
+        "definition": "The mathematical space of subspaces of a fixed dimension."
       }
     ]
   },
   {
     "slug": "ggf-retraction-and-stopping-gate",
     "index": "N-11",
-    "title": "GGF after replication: geometry, retraction and the stopping gate",
+    "title": "Why a simpler memory update challenges the original geometric hypothesis",
     "category": "Machine Learning / Memory",
     "statusNote": "Exploratory research · Dec 2026",
-    "summary": "Why a free write followed by orthonormal retraction challenges the geodesic-specific mechanism, and why the five-condition scaling gate returned stop.",
+    "summary": "The GGF follow-up distinguishes maintaining an orthonormal state from following a special geometric update, and explains why further scaling was stopped.",
     "relatedProjectSlugs": [
       "pmm",
       "eidavyr"
@@ -207,17 +239,21 @@ export const researchNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "A positive result is the start of a mechanism investigation, not its end. The filler-gap GGF replication established a useful controlled observation, but it changed two things together: the write trajectory and the maintenance of an orthonormal state. A later study separated these ingredients. If an unconstrained write followed by retraction to an orthonormal basis works just as well, the initial evidence supports the broader constraint rather than a unique geodesic update."
+        "text": "A positive experiment can establish that two designs behave differently without revealing which ingredient caused the difference. In the preceding memory study, a geometric update improved recall over an unrestricted one. But the geometric variant both changes the update trajectory and maintains an orthonormal representation. I want to know which of those properties matters. The follow-up adds a simpler comparison: make a free update, then restore orthonormality. That alternative tests the mechanism rather than merely repeating the original result."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "discrimination",
-        "text": "1. Discriminate the write from the constraint"
+        "text": "Distinguish the special update from a simpler constraint"
       },
       {
         "type": "paragraph",
-        "text": "Research PR #29 reports a preregistered comparison between a geodesic reference and a free write with orthonormal retraction. The registered direction predicted an advantage for the geodesic. The observed reference-minus-test mean was −0.01318; every paired seed was negative and the 90% paired interval was [−0.02327, −0.00309]. The retracted free arm actually scored higher. The formal outcome nevertheless remained inconclusive because a separate clause in the frozen decision rule required the repaired arm to stay near the original free arm, which it exceeded by too much. That is a defect in the decision rule, not support for the prediction."
+        "text": "The mechanism experiment compares a geometric reference with a free update followed by orthonormal retraction. The registered prediction requires a geometric advantage of at least five percentage points, with positive differences on all three seeds. Instead, the reference-minus-retracted difference is −0.01318, or −1.318 points; every seed has the opposite sign. The reported 90% paired interval is [−0.02327, −0.00309]."
+      },
+      {
+        "type": "paragraph",
+        "text": "The formal decision remains inconclusive because an additional condition demanded that the repaired model remain within five points of the original unrestricted model. Retraction exceeded that original model by about 20.37 points, so the clause could not pass. The protocol is not retroactively changed. The observed direction contradicts the geometric-specific prediction even though the frozen formal verdict cannot be rewritten."
       },
       {
         "type": "table",
@@ -290,17 +326,34 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "followup",
-        "text": "2. Narrow the follow-up to attainable contrasts"
+        "text": "What happens with a more direct follow-up comparison?"
       },
       {
         "type": "paragraph",
-        "text": "The E2.3b follow-up uses six seeds at P=16. Its reported contrast compares free write with per-step Cholesky retraction against geodesic write. The observed mean difference C−A is +0.0287 with interval [−0.0136, +0.0709], clearing the specified noninferiority margin of −0.02. The tangent-step arm is a different contrast and remains descriptive; its interval includes differences worse than the margin. The result cannot be generalized from Cholesky retraction to every orthonormalization schedule."
+        "text": "A six-seed study tests a free write with Cholesky-based retraction at every step against the geometric write. Cholesky factorization is one numerical way to restore an orthonormal basis from its Gram matrix. The measured mean candidate-minus-reference difference is +0.0287, with interval [−0.0136, +0.0709]. Its lower endpoint exceeds the specified −0.02 noninferiority margin. The candidate therefore meets this particular registered comparison."
+      },
+      {
+        "type": "paragraph",
+        "text": "This does not establish that every approximate or cheaper retraction method is equivalent. A tangent-step contrast is descriptive and remains unresolved. Different schedules change both numerical behavior and cost, so they require their own measurements."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "gate",
-        "text": "3. Scaling needs more than one successful contrast"
+        "text": "A promising component is not enough to fund a larger model"
+      },
+      {
+        "type": "paragraph",
+        "text": "The research program required five conditions before a larger pilot: a competitive retracted update, capacity at a larger association count, cheaper retraction, language-model parity and adequate compiled execution. Only the first condition was met. The capacity study completed four of ten planned runs. Retraction every fourth step reduced full-step time to 0.790 of the reference but lost 8.94 accuracy points, failing the desired quality-cost combination."
+      },
+      {
+        "type": "paragraph",
+        "text": "The two-seed language-prediction loss ratio is 0.98772 relative to the Transformer, with a 95% interval [0.96096, 1.01449]. However, the required auxiliary control became nonfinite, so the overall condition could not be graded as met. The compiled forward path had a time ratio of 0.2906 and matching logits, but the required gradient comparison was unavailable. The five-condition program gate consequently returned stop."
+      },
+      {
+        "type": "math",
+        "formula": "Passed scaling conditions = 1 / 5",
+        "caption": "A program-level resource decision: conditions that were unmeasured or inconclusive are not the same as demonstrated failures."
       },
       {
         "type": "table",
@@ -339,10 +392,6 @@ export const researchNotes: FieldNote[] = [
         ]
       },
       {
-        "type": "paragraph",
-        "text": "E3.1b measured periodic-four versus Cholesky accuracy difference −0.0894, interval [−0.1580, −0.0209], with a whole-step cost ratio of 0.790. This does not establish the desired combination of accuracy and cheaper retraction. E4 found a faster compiled forward path, but gradient equivalence was not measured because CUDA graph capture failed. Forward speed is not a training-throughput claim. The frozen program-level E5 decision returned stop with one of five conditions met; missing measurements are not interchangeable with disconfirmed mechanisms."
-      },
-      {
         "type": "chart",
         "title": "E5 program-level stopping gate",
         "caption": "One of five registered scaling conditions met. Not-met conditions include unmeasured or inconclusive outcomes, not five independent falsifications.",
@@ -371,45 +420,68 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "cost",
-        "text": "4. Why the proposed efficiency envelope is not a measured scale limit"
+        "text": "Why forward speed is not training throughput"
       },
       {
         "type": "paragraph",
-        "text": "The direction report extrapolates a potential training envelope from observed throughput under a particular shape. That calculation assumes constant throughput when model dimensions and training regimes change. Kernel utilization, memory traffic, retraction cost, optimizer state and backward execution can all break that assumption. A compact forward implementation cannot establish the full-system budget until a matched training-step benchmark includes the actual gradient path and numerics."
+        "text": "The direction report projects a possible training envelope from observed throughput under a particular model shape. Extrapolating assumes that throughput stays constant as dimensions and training conditions change. That assumption is unverified. Memory traffic, numerical retraction, optimizer state and backward execution may all change the limiting resource."
+      },
+      {
+        "type": "paragraph",
+        "text": "A future implementation comparison should time complete matched training steps and check numerical and gradient agreement. The current forward-path observation is a useful engineering lead, not a measured maximum model size or training budget."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "conclusion",
-        "text": "5. Scientific outcome versus portfolio decision"
+        "text": "Keep the narrow finding; stop the unsupported scaling claim"
       },
       {
         "type": "paragraph",
-        "text": "The follow-up evidence weakens a geodesic-specific interpretation and suggests that an orthonormal representation can be useful under the studied synthetic condition. It does not establish a superior language-model backbone or justify scaling the current implementation. The registry remains the authority for formal verdicts; the stage reports and program-level stop decision are separate from independent verification of individual records. The next research direction should isolate what state conditioning contributes, test genuine recall capacity and measure the full training path before revisiting the scale decision. An unrun condition remains unrun even when the portfolio chooses not to pursue it."
+        "text": "The evidence weakens a claim that the specific geometric trajectory is uniquely responsible for improved memory. A simpler retraction can match or surpass the reference in the measured recall comparisons. The broader language-model and efficiency claims remain unresolved, and the current scaling route did not clear its predefined gate."
+      },
+      {
+        "type": "paragraph",
+        "text": "Future research should isolate the contribution of state conditioning, test real recall capacity and compare complete execution paths. A decision not to spend more compute on the current design is compatible with continued investigation of the underlying geometric idea. That distinction is central to honest experimental engineering."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "Mechanism discrimination: https://github.com/0x1d1e/research/pull/29."
+        "text": "GGF mechanism-discrimination and next-direction reports, November 2026. Formal grades, observed directions and program-level resource decisions are distinguished in the text."
+      }
+    ],
+    "keyTakeaways": [
+      "The retracted free-write model scored 99.63% versus 98.31% for the geometric reference in the mechanism test.",
+      "The formal verdict remained inconclusive because the frozen decision rule had an unsuitable recovery condition; the predicted direction was contradicted.",
+      "Only one of five conditions for further scaling was met. The program-level decision was to stop, not to claim every unmeasured mechanism failed."
+    ],
+    "terms": [
+      {
+        "term": "Retraction",
+        "definition": "An operation that moves an updated representation back onto the required constraint surface, such as orthonormalizing its basis."
       },
       {
-        "id": "2",
-        "text": "Follow-up synthesis: https://github.com/0x1d1e/research/blob/main/docs/reports/ggf/next-direction-report.md."
+        "term": "Noninferiority",
+        "definition": "A comparison asking whether a candidate is no worse than a reference by more than a predefined margin."
       },
       {
-        "id": "3",
-        "text": "Five-condition decision: https://github.com/0x1d1e/research/blob/main/docs/reports/ggf/e5-gate-decision.md. Restricted research; reported stage grades and portfolio decision are not blanket formal validation."
+        "term": "Paired interval",
+        "definition": "An uncertainty estimate computed from differences on matched seeds or trials."
+      },
+      {
+        "term": "Advancement gate",
+        "definition": "A set of predefined experimental conditions that must be satisfied before spending more resources."
       }
     ]
   },
   {
     "slug": "phoenix-byte-budgeted-behavior-transfer",
     "index": "N-12",
-    "title": "PHOENIX: transferring behavior under a strict byte budget",
+    "title": "PHOENIX: how much learned behavior can fit in a few bytes?",
     "category": "Machine Learning / Memory",
     "statusNote": "Exploratory research · Dec 2026",
-    "summary": "What happened when factorized teaching, packed replay and weight codecs competed under explicit acquisition, serialization and receiver-side budgets.",
+    "summary": "A controlled investigation into transferring knowledge between models, comparing compact teaching messages, packed examples and weight transformations under equal resource budgets.",
     "relatedProjectSlugs": [
       "eidavyr",
       "pmm"
@@ -417,17 +489,21 @@ export const researchNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "Transferring a learned capability between independently initialized models is different from copying a checkpoint. A transfer artifact might contain compressed examples, a teacher's behavioral targets, a parameter update, or a structured description of a rule. The interesting question is whether a compact artifact enables a receiver to generalize beyond the examples it directly covers, while preserving existing behavior. PHOENIX studies that question under explicit byte and computation budgets rather than comparing an inexpensive teaching payload with an uncharged receiver or oracle."
+        "text": "Suppose two small neural networks start with different parameters. One has learned a rule or a fact; the other needs to acquire it without receiving an entire checkpoint. Could a tiny message transfer the useful behavior? PHOENIX investigates that question under strict byte budgets. Instead of judging a transfer method by its apparent sophistication, I compare what a receiver can actually reconstruct and generalize against what straightforward compression and exact algorithms can already achieve."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "protocol",
-        "text": "1. Separate acquisition, transfer and reconstruction"
+        "text": "Compare the entire acquisition-to-inference system"
       },
       {
         "type": "paragraph",
-        "text": "A sender's acquisition rights determine what it may know about the task. A receiver may have a different initialization or compatible held-out architecture. Charge the serialized frame, model-dependent setup, receiver covariates, decoding and reconstruction work. A transfer method that uses a small message but assumes access to large uncounted side information has not demonstrated compression of the complete system. Likewise, a method that memorizes fact values and a method that learns composition should be graded on separate endpoints."
+        "text": "A compact message may depend on information that is never included in its reported byte count. The teacher may see more examples, or the receiver may rely on a precomputed basis. To make a fair transfer comparison, match acquisition rights and charge serialized metadata, construction, receiver-side setup and reconstruction work."
+      },
+      {
+        "type": "paragraph",
+        "text": "The study separates two tasks. Arbitrary facts can be retrieved directly if their information is stored in the message. Rule composition requires applying learned transformations to unfamiliar combinations. The intended portability test uses a compatible receiver not used for transfer-design selection and removes the teacher, acquisition observations and transfer artifact from neural-only inference."
       },
       {
         "type": "list",
@@ -467,7 +543,15 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "packing",
-        "text": "2. Packed replay is an unexpectedly strong baseline"
+        "text": "A better code can explain a surprising improvement"
+      },
+      {
+        "type": "paragraph",
+        "text": "At a 128-byte budget in the packing study, rank coding reaches 32.51% depth-two accuracy, compared with 16.39% for packed replay. Rank coding represents a choice through its position in a known ordered set. The study attributes 99.77% of the observed gain to newly covered rows. At 512 bytes, the two approaches both score 27.05% at depth eight."
+      },
+      {
+        "type": "paragraph",
+        "text": "The portability study shows a similar pattern. At 128 bytes, directly covered rows account for 99.1% of rank coding's net depth-two improvement over factorized teaching in the held-out receiver. These are useful compression observations, not proof that the receiver acquired a new compositional learning mechanism. When testing transfer, always distinguish what the message directly contains from what the receiver infers beyond that information."
       },
       {
         "type": "table",
@@ -494,10 +578,6 @@ export const researchNotes: FieldNote[] = [
             "Rank replay leads all three teaching arms on both outcomes across 12 comparisons"
           ]
         ]
-      },
-      {
-        "type": "paragraph",
-        "text": "In the 128-byte packing result, 99.77% of the gain falls on newly covered rows. At larger caps the relevant packed methods converge. The improvement is therefore largely a coverage and coding result rather than evidence that a receiver learned a more compositional mechanism. The portability pilot exhibits the same pattern: in the held-out receiver, rank-covered rows explain 99.1% of its net depth-two gain over factorized teaching at 128 bytes. This is why exact and packed controls are essential."
       },
       {
         "type": "chart",
@@ -528,59 +608,91 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "identifiability",
-        "text": "3. When the acquisition data cannot identify a rule"
+        "text": "A model cannot reliably recover information its observations do not identify"
       },
       {
         "type": "paragraph",
-        "text": "The partial-observation study considers affine maps whose observed inputs span all or only part of the state space. With a spanning acquisition mask, an exact solver identifies the map and matches the learned Walsh fit at full accuracy with identical frames and lower encode-through-inference CPU cost. With incomplete affine observations, multiple maps remain compatible with the acquisition data. A posterior over compatible maps provides a principled ceiling for inference; a learned method cannot be credited for information that its acquisition does not contain."
+        "text": "Consider a four-dimensional affine map. If the teacher sees enough appropriately placed input-output examples, the map can be determined exactly. In the spanning-observation regime, an exact solver matches the learned fit at full accuracy using identical frames and lower total CPU cost. When observations span only part of the space, multiple transformations remain consistent with them."
       },
       {
         "type": "paragraph",
-        "text": "Shared-latent acquisition creates a different problem: the posterior over rule selectors may be dependent even when selectors are independent before observing data. Multiplying marginal distributions discards that dependence. PHX-02's learned joint pilot did not clear its screen; the required absolute improvement was also impossible given the conventional baseline's small nonnegative KL. The useful lesson is to test attainable margins before committing to a run."
+        "text": "The right reference then depends on the information available. A posterior distribution represents plausible rules given the observations. A shared latent variable can also create dependencies among rules after observing data, so treating them as independently inferred can lose information. The learned joint-prediction pilot did not beat its conventional baseline. Its required absolute KL improvement was also unattainable because the reference loss was already below that margin and KL is nonnegative."
+      },
+      {
+        "type": "math",
+        "formula": "D_KL(P ∥ Q) = Σₓ P(x) log₂(P(x) / Q(x)) ≥ 0",
+        "caption": "For discrete distributions, KL measures the discrepancy between reference P and prediction Q. A requested improvement larger than the baseline's nonnegative loss cannot be attained."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "geometry",
-        "text": "4. Weight transfer and representation geometry"
+        "text": "Changing the receiver can change the best weight representation"
       },
       {
         "type": "paragraph",
-        "text": "Later fixed-feature pilots compare a hybrid allocator, sparse tails, functional residuals and direct weight codecs. The tested hybrid loses to the strongest capped control on mean composition loss at all caps in both regimes. Some same-prefix refinement comparisons favor functional residuals, but changing the receiver basis reverses parts of the ordering. Matched weight codecs remain stronger than direct teaching targets in the tested receiver-basis conditions. Quantization geometry, alignment and receiver-local setup can dominate the result."
+        "text": "Later experiments compare compressed parameter updates, functional residuals and direct coefficient coding in controlled feature spaces. A receiver can represent the same behavior using different internal coordinates. Changing its basis may alter which coefficients are easy to quantize or reconstruct, even if the target function stays the same."
+      },
+      {
+        "type": "paragraph",
+        "text": "The tested hybrid allocator loses to the strongest capped control on mean composition loss at every compared cap in both regimes. Some same-prefix functional refinements are useful, but changing receiver geometry reverses parts of the ordering. The more credible next question is how an encoding interacts with receiver-local geometry, rather than whether one fixed allocation strategy is universally better."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "limits",
-        "text": "5. What is still unknown"
+        "text": "What would count as a real transfer capability?"
       },
       {
         "type": "paragraph",
-        "text": "Four paired worlds support the R-stage comparisons, while portability uses three independent twin sets with one seed per architecture. Repeated depths, caps and same-input replays are not additional independent worlds. The archived synthesis records ten executed experiments with formal verdicts pending; the December publication branch contains further review and sign-off records not yet merged into main. No published paper or broad transfer capability follows from these exploratory pilots. Next work needs fresh-world replication, complete byte accounting, independently initialized receivers, interference and retention tests, and baselines with comparable acquisition rights. The broad question remains open even though the tested fixed allocator and teaching variants have been retired."
+        "text": "The later exploratory comparisons use four paired worlds; portability uses three independent twin sets with one seed per architecture. Different depths, byte caps and repeated replays of the same worlds do not provide additional independent experiments. The archive contains executed exploratory studies and a separate December publication workstream; no published-paper or general capability claim follows from those records alone."
+      },
+      {
+        "type": "paragraph",
+        "text": "A stronger test requires fresh independent worlds, compatible receivers with distinct initializations, a matched acquisition budget, full accounting and independent interference and retention checks. A successful transfer method would improve unfamiliar compositions or preserve behavior at a demonstrably better cost than direct coverage and exact reconstruction. That is the research question PHOENIX still needs to answer."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "Evidence synthesis: https://github.com/0x1d1e/research/blob/main/studies/neural-architectures/phoenix/synthesis.md (restricted)."
+        "text": "PHOENIX issue-level evidence synthesis and controlled transfer reports, reviewed 1 December 2026. Reported exploratory outcomes; unpublished source artifacts and the publication workstream are not required to read this article."
+      }
+    ],
+    "keyTakeaways": [
+      "At 128 bytes, rank coding scored 32.51% versus 16.39% for packed replay at depth two; almost all of the gain came from newly covered examples.",
+      "Exact methods are particularly strong when the observed examples already identify the underlying rule.",
+      "The tested hybrid allocator did not beat the strongest capped controls, and broader behavioral transfer remains unproven."
+    ],
+    "terms": [
+      {
+        "term": "Transfer artifact",
+        "definition": "The serialized message or parameter change sent from a source model or teacher to a receiver."
       },
       {
-        "id": "2",
-        "text": "Byte-capped transfer pilots: https://github.com/0x1d1e/research/pull/31."
+        "term": "Packed replay",
+        "definition": "A compact representation of observations that the receiver can replay or reconstruct."
       },
       {
-        "id": "3",
-        "text": "December publication workstream: https://github.com/0x1d1e/research/pull/49 (unmerged when inspected on 1 December 2026). No public-release claim."
+        "term": "Composition depth",
+        "definition": "How many transformations are combined in a test query."
+      },
+      {
+        "term": "Affine map",
+        "definition": "A linear transformation plus an offset, used here to construct controlled rule-learning worlds."
+      },
+      {
+        "term": "KL divergence",
+        "definition": "A measure of how one predicted probability distribution differs from a reference distribution; lower is better."
       }
     ]
   },
   {
     "slug": "continual-backbone-memory-and-trace-repair",
     "index": "N-13",
-    "title": "Continual backbones: trace compilation, compaction and coded memory",
+    "title": "Can a model reuse computations and compress its memories safely?",
     "category": "Machine Learning / Memory",
     "statusNote": "Exploratory research · Dec 2026",
-    "summary": "A sequence of exploratory CPU studies examines recurrence shortcuts, interference, side-information storage and selective repair; local wins do not justify advancing the complete architectures.",
+    "summary": "Exploratory CPU experiments test repeated-computation shortcuts and compact memory representations, revealing why local efficiency gains can disappear when the complete workload is measured.",
     "relatedProjectSlugs": [
       "pmm",
       "eidavyr"
@@ -588,13 +700,21 @@ export const researchNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "A continually adapting model faces a resource allocation problem: information must survive updates without unbounded storage, and expensive computations should be reused only when reuse is safe. The continual-backbone program explored several mechanisms before attempting a large neural training run. Its small CPU instruments are intended to reject bad assumptions cheaply. Their formal verdicts and advancement decisions must be kept distinct because a promising local observation may justify a follow-up without satisfying the full scientific hypothesis."
+        "text": "Continually learning systems must retain useful information while processing new observations. One possible shortcut is to reuse computations that resemble earlier ones. Another is to store smaller representations of remembered facts. Both ideas sound efficient, but they have a hidden cost: a stale shortcut can produce an incorrect state, and compressed memories can lose information when their assumptions change. This research tests those mechanisms at small scale before spending resources on a larger neural model."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "first",
-        "text": "1. Four initial mechanism probes"
+        "text": "Test small mechanisms before training a full model"
+      },
+      {
+        "type": "paragraph",
+        "text": "The first CPU studies compare four mechanisms on matched sequential streams. A compacted hierarchy attempts to store updates efficiently, but its immediate clean-overwrite result trails a flat control by 50 points. An information-filtering mechanism shows a short-term retention advantage that disappears at longer horizons. The trace shortcut and coded-memory mechanisms show conditional arithmetic and storage benefits and are selected for follow-up."
+      },
+      {
+        "type": "paragraph",
+        "text": "The initial trace probe reports an 86.52% mean recurring-operation reduction; syndrome storage reaches 2.95 times the exact-fact density of its matched-byte control under a correlated condition. These observations justify harder experiments, not a claim of successful continual learning. The initial hierarchy hypothesis is formally unsupported, while the other three initial exploratory verdicts are inconclusive."
       },
       {
         "type": "table",
@@ -628,22 +748,26 @@ export const researchNotes: FieldNote[] = [
         ]
       },
       {
-        "type": "paragraph",
-        "text": "These are small mechanisms on matched, seeded prequential streams, not end-to-end pretrained language models. Independent verification recorded EXP-2026-0101 not supported and EXP-2026-0102 through 0104 inconclusive. The last two rows illustrate why pilot disposition and scientific verdict are different: a local resource benefit can warrant a more demanding test without establishing the complete proposed system."
-      },
-      {
         "type": "heading",
         "level": 2,
         "id": "trace",
-        "text": "2. Trace compilation must charge guard failures and setup"
+        "text": "A fast shortcut can make the complete system slower"
       },
       {
         "type": "paragraph",
-        "text": "A trace bypass approximates a repeated computation and uses a guard to decide when it is safe to reuse. If the guard accepts a changed internal trajectory, the approximation can corrupt recurrent state; if it rejects frequently, the setup cost and fallback path erase the benefit. In the Phase 1.5 two-way cache study, the middle guard accepted 97 erroneous traces out of 1,272 accepts, or 7.63%, against a limit of 1%. All trace arms were slower than the exact NumPy interpreter over the complete workload."
+        "text": "A trace bypass attempts to reuse an approximate computation when a guard predicts that it is safe. If the guard misses a changed internal state, the resulting error can propagate through later recurrent updates. If it rejects too often, setup and fallback work consume the expected savings."
+      },
+      {
+        "type": "paragraph",
+        "text": "In the later two-way cache study, a middle-threshold guard falsely accepts 97 of 1,272 traces, 7.63%, against a limit of 1%. Its full-stream runtime is 192.9 milliseconds versus 39.1 for exact NumPy execution. The cache repeatedly recompiles when multiple signatures collide. A stricter guard avoids observed false accepts in its sweep, but a small workload cannot establish a reliable rare-failure bound."
+      },
+      {
+        "type": "paragraph",
+        "text": "The subsequent boundary-only repair takes 33.93 ms versus 34.81 ms for its same-run exact reference. It records zero false accepts among 774 bypasses, but only three of 24 return probes use the shortcut and the second colliding signature is not retained. Avoiding errors by declining to reuse useful work does not satisfy the full coverage requirement."
       },
       {
         "type": "table",
-        "caption": "Reported full-stream time for exact and two-way middle trace arms.",
+        "caption": "Reported full-stream time for exact and two-way middle trace variants.",
         "headers": [
           "Arm",
           "Median time",
@@ -661,10 +785,6 @@ export const researchNotes: FieldNote[] = [
             "97 / 1,272"
           ]
         ]
-      },
-      {
-        "type": "paragraph",
-        "text": "A later boundary-only repair reduced estimated arithmetic and reached a measured median of 33.93 ms versus 34.81 ms for the same-run exact reference. It recorded no false accepts among 774 accepted bypasses, but only three of 24 return probes used the bypass. The second colliding signature was not retained as required. Zero observed errors in a restricted workload cannot establish a rare-failure bound, and avoiding a risky prediction by never making it is not equivalent to retaining useful coverage."
       },
       {
         "type": "chart",
@@ -712,20 +832,25 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "coded-memory",
-        "text": "3. Coded storage works only while side information is reliable"
+        "text": "Compression depends on the reliability of reconstruction"
       },
       {
         "type": "paragraph",
-        "text": "Syndrome storage compresses an observed value by using correlated side information at reconstruction. The initial density gain motivated a learned-side-information pilot. At 36 KB the guard-plus-escape arm reached 1.80× the full residual density in the clean setting, but only 0.69× under drift with poison. It missed the 2× density gate in every condition and exceeded the false-cull limit. The guard protected some known anchors but discarded many legitimate near-anchor writes, showing that a guard can trade one kind of corruption for another."
+        "text": "Syndrome coding stores a compact representation while using correlated side information to reconstruct a value. It is efficient when that side information is accurate. A guard can reject suspicious updates, but a strict guard can also discard legitimate new information. In the 36 KB follow-up, the guard-plus-escape design reaches 1.80 times the full-residual density on the clean stream but only 0.69 times under drift and poisoned inputs."
+      },
+      {
+        "type": "math",
+        "formula": "Density = correctly recovered facts / allocated bytes",
+        "caption": "Count all allocated storage, including tables, model weights and unused reserved capacity. The result depends on the stated recovery tolerance and workload."
       },
       {
         "type": "paragraph",
-        "text": "The later selective repair improved density at 36 KB, but missed the 2× threshold in every 256 KB setting. In the drift setting it reached 1.39× the matched full-residual control yet only 0.95× the direct full control. Many legitimate attempts remained unresolved even when explicit rejections were low. A metric that counts only rejected writes misses an important form of loss: a pending update never promoted to memory."
+        "text": "The later repair improves density at 36 KB but misses the twofold target in every 256 KB condition. Under drift it reaches 1.39 times the matched control and 0.95 times the direct full-storage control. Many legitimate writes remain unresolved despite a low explicit rejection count. Count pending information that never reaches the store as well as rejected writes; a protective mechanism is not useful if it silently loses valid updates."
       },
       {
         "type": "chart",
         "title": "Guarded coded memory loses density under drift",
-        "caption": "Reported Phase 1.5 guard-plus-escape ratios at 36 KB. Reference is the same-setting full-residual arm; both conditions miss the 2× density gate.",
+        "caption": "Reported Phase 1.5 guard-plus-escape ratios at 36 KB. Reference is the same-setting full-residual variant; both conditions miss the 2× density gate.",
         "panels": [
           {
             "title": "Density relative to full residual",
@@ -756,35 +881,58 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "conclusion",
-        "text": "4. Stop at the mechanism boundary"
+        "text": "What the negative results teach us about efficient systems"
       },
       {
         "type": "paragraph",
-        "text": "Both Phase 1.5 survivor pilots and both Phase 1.6 repair pilots received not_supported formal verdicts after independent verification. The proposed model-scale gate did not advance. The evidence still helps design future instruments: charge setup and full-stream time, vary collision pressure, measure coverage as well as conditional error, count unresolved writes, and compare a compressed store with a competitive direct representation at multiple budgets. None of the studies establishes a continual language-model capability. The value lies in identifying exactly which small-scale assumptions failed before paying for a large run."
+        "text": "Both survivor pilots and their later repair attempts were formally unsupported after independent verification. The larger model-scale phase did not advance. The findings still provide concrete design requirements: include setup and full-stream time, vary collision pressure, measure shortcut coverage and conditional error together, and compare compressed memory against strong direct storage at multiple budgets."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is how small exploratory studies save resources. They identify which assumptions fail while the experiments remain cheap. No general language-model capability or continual-learning performance is established by these mechanisms."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "Continual backbone studies: https://github.com/0x1d1e/research/blob/main/docs/reports/backbone.md."
+        "text": "Continual backbone exploratory CPU studies, survivor pilot and selective repair reports, 25–26 November 2026. Results describe the specified synthetic workloads, not full language-model training."
+      }
+    ],
+    "keyTakeaways": [
+      "Initial small-scale studies identified conditional computation and storage benefits, not demonstrated model-level capabilities.",
+      "A later trace-cache experiment took 192.9 ms versus 39.1 ms for exact execution, while its false-accept rate exceeded the 1% limit.",
+      "The guarded memory design failed its density and protection gates; both follow-up repair pilots failed to advance."
+    ],
+    "terms": [
+      {
+        "term": "Trace cache",
+        "definition": "A stored approximation or reusable path for a repeated computation."
       },
       {
-        "id": "2",
-        "text": "Phase 1.5 survivor pilots: https://github.com/0x1d1e/research/blob/main/docs/reports/survivors/index.md."
+        "term": "Guard",
+        "definition": "A check that decides whether a shortcut may be used or exact computation is needed."
       },
       {
-        "id": "3",
-        "text": "Phase 1.6 selective repair: https://github.com/0x1d1e/research/blob/main/docs/reports/sleep-repair/index.md. Restricted evidence; exploratory scope."
+        "term": "Side information",
+        "definition": "Related information available during reconstruction of a compressed value."
+      },
+      {
+        "term": "Drift",
+        "definition": "A change in the observation distribution that can invalidate prior assumptions."
+      },
+      {
+        "term": "False accept",
+        "definition": "A shortcut accepted by its guard even though its output exceeds the allowed error."
       }
     ]
   },
   {
     "slug": "prism-ta-routing-negative-result",
     "index": "N-14",
-    "title": "Prism-TA: a routing heuristic is not a document architecture",
+    "title": "When a document-routing shortcut fails: the Prism-TA experiment",
     "category": "Language Technology / Vision",
     "statusNote": "Negative research result · Dec 2026",
-    "summary": "An exploratory geometric routing comparison failed, illustrating why a component-level rejection must not be confused with a verdict on the untested full parser.",
+    "summary": "A proposed lightweight document router was tested against a simple geometry rule. The narrower routing experiment failed, while the broader document-parser design remains untested.",
     "relatedProjectSlugs": [
       "ftc-struct",
       "fintech-ocr"
@@ -792,17 +940,21 @@ export const researchNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "Document parsers often dispatch inputs to different processing paths: a simple line recognizer, a page-layout module or a specialized table handler. A routing policy is attractive if it avoids running expensive components on uncomplicated inputs. The policy must nevertheless make decisions from features that are available at inference time and preserve the information required by the downstream tasks. Prism-TA investigated a lightweight geometric routing heuristic within a broader document-architecture proposal. The observed negative result applies to the heuristic, not to every proposed component."
+        "text": "A document-processing system might receive a single text line, a full page, or a table. Running the most expensive processing path on every input wastes compute; choosing the wrong cheaper path can lose important information. Prism-TA explores a broader document-understanding design, and one early experiment tests a small geometric rule for deciding how an input should be routed. It illustrates why an inexpensive heuristic needs a strong comparison and why a failed component should not be confused with a verdict on an entire untested architecture."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "hypothesis",
-        "text": "1. Establish what the experiment actually tests"
+        "text": "Start with a problem a routing experiment can answer"
       },
       {
         "type": "paragraph",
-        "text": "The full Prism-TA architecture includes proposed components beyond routing, such as a shift-reduce grammar, description-length-oriented table grids, an unmixing model, Khmer weighted finite-state decoding, a compact parser and an uncertain-band router. The research archive explicitly states that this full architecture is untested. EXP-2026-0109 stayed preregistered; its official entrypoint was not launched after the pre-run check identified a degenerate comparison. EXP-2026-0110 tested a narrower river-count routing rule on one seeded synthetic stream. Conflating the two would assign evidence to an experiment that never ran."
+        "text": "The broader Prism-TA proposal includes ideas for grammatical parsing, compact table structure, image unmixing, Khmer text constraints and uncertainty-aware routing. Those components are proposed, not measured. The narrower experiment asks whether a particular whitespace-based routing heuristic can outperform a conventional geometry rule."
+      },
+      {
+        "type": "paragraph",
+        "text": "An initial registered experiment was never launched. A pre-run check found that its two comparisons were effectively identical on the specified seed, making the acceptance rule unable to fail. Detecting that defect before training is more useful than calling an inevitable tie a positive result."
       },
       {
         "type": "flow",
@@ -829,31 +981,90 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "result",
-        "text": "2. Interpret the registered negative"
+        "text": "The simple geometry rule wins this comparison"
       },
       {
         "type": "paragraph",
-        "text": "The executed routing heuristic received a not_supported scientific verdict and the portfolio disposition pruned. That means the registered comparison did not support the hypothesis in its tested condition. The decision to stop investing in this pilot is an allocation choice; the broader proposal contains unmeasured components. The experiment provides no grounds for claiming that a full grammar-based parser, learned uncertainty estimator or table reconstruction algorithm must fail."
+        "text": "The successor experiment ran once on a seeded synthetic stream. Its aspect-ratio reference scores 0.859266 macro F1 and the river rule 0.645314. On 767 cases where their decisions disagree, the aspect rule is correct 597 times and the river rule 170 times. The measured disagreement margin is negative, about −0.557. The registered routing hypothesis was not supported."
+      },
+      {
+        "type": "math",
+        "formula": "F1 = 2 × precision × recall / (precision + recall)",
+        "caption": "Macro F1 averages the score separately across classes. This avoids treating performance on the most common class as the only measure of quality."
+      },
+      {
+        "type": "paragraph",
+        "text": "The portfolio decision is to stop the tested routing pilot. It is not a rejection of the proposed grammar-based parser, table reconstruction or other components that did not run."
+      },
+      {
+        "type": "chart",
+        "figureNumber": "FIG. N14.2",
+        "title": "The geometric baseline outperforms the proposed routing shortcut",
+        "caption": "One seeded synthetic stream. Higher macro F1 is better. This does not establish routing performance on authentic Khmer documents.",
+        "panels": [
+          {
+            "title": "Macro F1",
+            "unit": "fraction",
+            "max": 1,
+            "precision": 4,
+            "rows": [
+              {
+                "label": "Aspect-ratio reference",
+                "value": 0.8592660165904105,
+                "highlight": true
+              },
+              {
+                "label": "River-count heuristic",
+                "value": 0.6453143382810725
+              }
+            ]
+          },
+          {
+            "title": "Correct decisions where rules disagree",
+            "unit": "cases out of 767",
+            "max": 767,
+            "precision": 0,
+            "rows": [
+              {
+                "label": "Aspect-ratio reference",
+                "value": 597,
+                "highlight": true
+              },
+              {
+                "label": "River-count heuristic",
+                "value": 170
+              }
+            ]
+          }
+        ]
       },
       {
         "type": "heading",
         "level": 2,
         "id": "instrument",
-        "text": "3. Inspect the test distribution before interpreting the result"
+        "text": "Why the generated data matters"
       },
       {
         "type": "paragraph",
-        "text": "A routing test should include situations in which the competing branches genuinely need different processing. A degenerate generator can make the simple baseline nearly sufficient by construction. A good benchmark should distinguish obvious single lines, multi-column pages, tables, headings, figure captions, diagrams, rotated content and cases whose appearance is ambiguous. Source-disjoint grouping matters because the same page template may appear in multiple rendered variations. The measured task's distribution, feature access and downstream cost should be reported beside classification accuracy."
+        "text": "The executed generator uses class-conditional image dimensions: synthetic lines frequently have a high width-to-height ratio, while pages are generated from a different size distribution and painted with bands. Those choices favor a simple aspect rule in many cases. The study does not contain actual Khmer–English pages, tables, handwriting or scanner captures."
       },
       {
         "type": "paragraph",
-        "text": "In a practical pipeline the cost of a routing error is asymmetric. Sending a complex page through a simple line path can delete regions or destroy reading order, whereas routing a simple image through a more capable parser may mainly add compute. That asymmetry suggests reporting conditional downstream loss and latency, rather than maximizing a single routing score. An abstention path can also be valuable when a cheap classifier cannot distinguish the intended task."
+        "text": "For routing to be useful in a real application, the evaluation must include ambiguous images that require different processing. A complex page incorrectly sent through a line-only recognizer may lose content; a simple line sent through a full parser mostly wastes resources. Report downstream quality and cost rather than assuming every routing mistake has the same effect."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "controls",
-        "text": "4. A more discriminating successor experiment"
+        "text": "A stronger successor design must measure downstream outcomes"
+      },
+      {
+        "type": "paragraph",
+        "text": "A future study should hold recognition and page-structure components fixed, compare the best simple geometry rule with learned and uncertainty-based alternatives, and use source-disjoint cohorts. It should include multi-column pages, tables, figures, rotations and ambiguous cases. A policy that declines an uncertain cheap decision can be evaluated as a separate alternative."
+      },
+      {
+        "type": "paragraph",
+        "text": "Define the processing budget as actual branch execution cost and measure the quality loss caused by choosing the wrong branch. A router is useful only when its cheaper decisions preserve output quality at an acceptable risk. If a compact full parser is already fast enough, routing itself may be unnecessary."
       },
       {
         "type": "list",
@@ -864,10 +1075,6 @@ export const researchNotes: FieldNote[] = [
           "Use matched downstream models and identical input images for competing routing policies.",
           "Record the distribution of failures instead of treating the majority-class accuracy as sufficient."
         ]
-      },
-      {
-        "type": "paragraph",
-        "text": "One important distinction is that routing quality and parser quality are not the same endpoint. A policy can correctly select the cheaper branch while both branches perform badly; an accurate parser can make a router redundant if its total cost is already small. A successor study should define the compute budget in terms of actual branch execution, the downstream quality tolerance and the penalty of incorrect routing before fitting a learned gate."
       },
       {
         "type": "flow",
@@ -892,37 +1099,64 @@ export const researchNotes: FieldNote[] = [
             "detail": "Measure quality loss and actual branch cost."
           }
         ],
-        "figureNumber": "FIG. N14.2"
+        "figureNumber": "FIG. N14.3"
       },
       {
         "type": "heading",
         "level": 2,
         "id": "lesson",
-        "text": "5. Connection to geometry-first document OCR"
+        "text": "A failed heuristic is still useful research evidence"
       },
       {
         "type": "paragraph",
-        "text": "FTC-Struct reaches a similar lesson from another direction. A parameter-free rule is a meaningful baseline for reading order, but the learned geometry and visual layout arm is needed for a different semantic task. The right question is which component earns its computation under a defined data distribution. The failed Prism-TA routing pilot therefore narrows the empirical search without claiming to settle document architecture design. Keep the unexecuted protocol separate from the negative run, and require new evidence before reviving either the routing mechanism or the broader architecture."
+        "text": "FTC-Struct offers an analogous lesson. A geometric rule is a strong reading-order comparator, while learned geometric and visual representations are useful for the different task of semantic region detection. Neither observation implies that all document tasks should be handled by rules or by neural networks."
+      },
+      {
+        "type": "paragraph",
+        "text": "The research goal is to identify which mechanisms earn their cost under an explicit distribution. Prism-TA's tested shortcut did not do so on this synthetic stream; the complete proposal remains untested. A genuinely different and better-controlled evaluation would be needed before reviving it."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "Tri-axis topic verdict: https://github.com/0x1d1e/research/blob/main/docs/reports/tri-axis-verdict.md (restricted)."
+        "text": "Prism-TA tri-axis routing verdict and follow-up synthetic-stream experiment, November 2026. The quoted F1 and disagreement counts are the recorded measurements; no real-document result or full-parser evaluation is claimed."
+      }
+    ],
+    "keyTakeaways": [
+      "A simple aspect-ratio rule achieved macro F1 of 0.8593 versus 0.6453 for the tested river-count routing rule on one synthetic stream.",
+      "Among 767 disagreements, the aspect rule was correct 597 times and the river rule 170 times.",
+      "The result rejects the measured routing hypothesis, not the full Prism-TA architecture or routing on genuine Khmer documents."
+    ],
+    "terms": [
+      {
+        "term": "Router",
+        "definition": "A decision mechanism that selects which processing path to run."
       },
       {
-        "id": "2",
-        "text": "Canonical records EXP-2026-0109 and EXP-2026-0110 in the research archive. The full Prism-TA architecture is untested; no external release is asserted."
+        "term": "Aspect ratio",
+        "definition": "Image width divided by height, a simple geometric feature."
+      },
+      {
+        "term": "River count",
+        "definition": "A proposed geometric feature based on whitespace patterns used in the tested routing rule."
+      },
+      {
+        "term": "Macro F1",
+        "definition": "The average of per-class F1 scores, giving each class equal weight."
+      },
+      {
+        "term": "Pruned",
+        "definition": "A decision to stop investing in a tested line of work, distinct from a verdict on untested ideas."
       }
     ]
   },
   {
     "slug": "khmer-ctc-orthotactic-decoding",
     "index": "N-15",
-    "title": "Khmer CTC decoding: legality, latency and recoverable errors",
+    "title": "Can the rules of Khmer spelling improve text recognition?",
     "category": "Language Technology / Vision",
     "statusNote": "Research decision · Dec 2026",
-    "summary": "Why the previous orthotactic decoding grid stopped, how legality-conditioned routing changes the instrument, and why the successor remains unrun.",
+    "summary": "A character-decoding research program tests when additional linguistic constraints could recover OCR mistakes without making the system too slow. Its first development grid stopped; a more targeted successor remains unrun.",
     "relatedProjectSlugs": [
       "fintech-ocr",
       "ocr-foundry"
@@ -930,27 +1164,35 @@ export const researchNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "A line recognizer produces a distribution over labels at each time step. Greedy CTC decoding takes the locally highest-probability labels and collapses repeats and blanks; more expensive decoders explore alternative alignments or incorporate linguistic priors. Khmer orthography motivates an additional constraint: some sequences of labels violate the allowed organization of base consonants, subscripts and vowel or mark positions. The question is whether recognizing those violations can improve actual transcription accuracy under a narrow CPU latency budget. A valid-looking output is not necessarily the right output."
+        "text": "An OCR model may predict a sequence of characters that does not form a valid Khmer cluster. A human reader can often recognize that something is wrong from the writing system itself. Could a decoder use those rules to recover the intended text? This research explores that possibility, but with a practical constraint: an expensive search that changes every prediction can consume the latency budget and introduce new mistakes. The next useful question is not whether a decoder can make a string look legal, but whether it can fix actual transcription errors at a measured cost."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "diagnosis",
-        "text": "1. Separate legality from recoverability"
+        "text": "A legal string is not necessarily the right string"
       },
       {
         "type": "paragraph",
-        "text": "A recognizer error may originate in a clipped crop, an ambiguous raster, a missing glyph feature, or a decoder choice. An orthotactic constraint can reject an impossible sequence, but it cannot restore information that the posterior never assigns to the correct label. If the correct sequence is absent from the candidate set, adding beam search may only make a wrong answer more linguistically plausible. Measure candidate recoverability and greedy error independently; the difference places an upper bound on what a given search budget can rescue."
+        "text": "The neural recognizer predicts probabilities for possible labels at each visual time step. Greedy CTC decoding takes the highest-probability path; a more expensive search considers alternative paths. Khmer constraints can reject some impossible character combinations, but they cannot recreate evidence removed by a clipped image or absent from the recognizer's probabilities."
+      },
+      {
+        "type": "paragraph",
+        "text": "Measure whether the correct transcript appears among the admissible candidates before spending time searching them. If the correct candidate is absent, a rule may produce a valid-looking but incorrect word. Legality, recoverability and transcription accuracy are different endpoints."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "previous",
-        "text": "2. Why the previous grid did not advance"
+        "text": "Why the first search stopped before held-out testing"
       },
       {
         "type": "paragraph",
-        "text": "The Phase 2 development calibrations in research PR #32 investigated the decoder under owner-approved development locks. Both historical calibration runs exceeded the registered 1.25× median decoder-only latency cap at all eight grid points. The fastest historical candidate took 1.761× normalized greedy latency. The best candidate still left 88 degraded Khmer edits on development against a budget of three. No configuration was eligible to freeze, and the report stops the current grid rather than selecting another threshold after seeing the outcome."
+        "text": "The previous development study evaluates eight candidate configurations. Its allowed decoder-only median latency is at most 1.25 times normalized greedy decoding. Both historical calibration runs exceed this limit at every point. The fastest candidate takes 1.761 times greedy decoding. The best error result still contains 88 degraded-Khmer edits against a permitted budget of three; the fastest and most accurate configurations need not be the same."
+      },
+      {
+        "type": "paragraph",
+        "text": "No configuration was eligible to freeze for held-out evaluation. Additional diagnostic work and fixture inspection did not replace the missing independent evaluation. The research decision stops the previous search grid, while its outcome-bearing experiment remains proposed with verdict pending. This is why the chart is labeled development screening rather than a final benchmark."
       },
       {
         "type": "table",
@@ -977,10 +1219,6 @@ export const researchNotes: FieldNote[] = [
             "Not run"
           ]
         ]
-      },
-      {
-        "type": "paragraph",
-        "text": "The formal experiment remains proposed with verdict pending; the development screening and the decision to discontinue the old search are separate. Fixture readiness and crop-to-document lineage remain open in the source. Supplementary inspections and derived-result replays do not constitute an independent held-out experiment."
       },
       {
         "type": "chart",
@@ -1028,15 +1266,20 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "successor",
-        "text": "3. The legality-conditioned successor"
+        "text": "Spend extra decoding effort only where it may help"
       },
       {
         "type": "paragraph",
-        "text": "Research PR #36 records administrative closure of the original EXP-2026-0113 issue under the pruned disposition. A successor proposes routing uncertain or illegal greedy outputs through a constrained decoder. This changes the hypothesis from running an expensive search everywhere to identifying where extra work can help. It explicitly compares normalized greedy, legality-triggered greedy, entropy-only and script-margin policies with equal calibration and work budgets. A compute-aware router must compete against these simple alternatives, not only against an always-on expensive decoder."
+        "text": "The successor design focuses on routing uncertain or illegal greedy predictions into a constrained decoding path. A high-confidence valid prediction can remain on the cheaper path. The comparison is against equally calibrated alternatives based on entropy, script margin, legality-only decisions and normalized greedy decoding. All use explicitly matched work budgets and comparison rules."
       },
       {
         "type": "paragraph",
-        "text": "A difficulty is that an average work cap can hide failures on clean text. The new design therefore includes uncapped clean-slice evaluation and a separately specified mixed clean/degraded stream diagnostic. Its primary criterion uses a degraded Khmer grapheme-error improvement of at least 0.05 percentage points against normalized greedy and matched comparators, with separate clean regression and latency gates. The exact integer headroom rule distinguishes insufficient, sufficient and unresolved oracle headroom rather than letting rounding decide whether the experiment is worth running."
+        "text": "The proposed primary criterion requires at least a 0.05-percentage-point degraded Khmer grapheme-error improvement against normalized greedy and its matched alternatives, with separate clean-regression and latency conditions. Test clean text without the work cap so regressions cannot be hidden by skipping difficult cases. A mixed clean/degraded stream measures whether the router allocates effort sensibly when the true condition is unknown."
+      },
+      {
+        "type": "math",
+        "formula": "Decoder overhead = candidate median latency / normalized greedy median latency",
+        "caption": "The old development grid required a ratio of at most 1.25. Faster decoding does not by itself establish better transcription."
       },
       {
         "type": "flow",
@@ -1067,7 +1310,15 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "protocol",
-        "text": "4. Preserve the controls"
+        "text": "Freeze the comparison and account for actual search work"
+      },
+      {
+        "type": "paragraph",
+        "text": "Validate the writing-system legality rules independently of the decoder. Calibrate alternatives on the same development data, with the same objectives and deterministic tie-breaking. Count actual label-extension operations under an explicit cap; compare zero-beam fallbacks separately from search-budget policies."
+      },
+      {
+        "type": "paragraph",
+        "text": "Before freezing the held-out test, verify that the candidate distribution has enough recoverable error for the requested gain to be possible. A good router should outperform strong simple selection rules rather than merely outperform always-on expensive decoding."
       },
       {
         "type": "list",
@@ -1083,35 +1334,62 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "status",
-        "text": "5. What remains unresolved"
+        "text": "The remaining question is measurable, but unanswered"
       },
       {
         "type": "paragraph",
-        "text": "Methodological verification of the successor protocol is not an outcome-bearing run. The proposed successor needs a frozen admitted cohort, verified attainable headroom, and scoped execution approval before testing. An improvement on legality alone would not suffice if the decoded text is less faithful, nor would a gain on a degraded slice justify regressions on clean text. The strongest practical result would be a routing policy that preserves quality on easy cases, spends extra work only where recoverable mistakes exist, and beats equal-budget simple controls. That claim is not established yet."
+        "text": "The previous research track was closed administratively and a successor protocol has been reviewed methodologically. That means the design has been inspected; it is not evidence that the proposed algorithm improves OCR. A frozen, independently admitted cohort and execution approval are still needed."
+      },
+      {
+        "type": "paragraph",
+        "text": "A useful result would preserve clean-text accuracy, recover genuine degraded-text mistakes and beat equally budgeted simple controls without violating the latency limit. That would be evidence for selective linguistic decoding. The current record motivates that experiment but does not establish the result."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "Development calibration and stopping record: https://github.com/0x1d1e/research/pull/32."
+        "text": "Khmer CTC orthotactic decoding development calibration and stopping decision, November 2026. Held-out testing was not run."
       },
       {
         "id": "2",
-        "text": "Administrative closure and successor protocol: https://github.com/0x1d1e/research/pull/36."
+        "text": "Successor legality-conditioned routing research protocol, reviewed 1 December 2026. Methodological review is separate from experimental execution."
+      }
+    ],
+    "keyTakeaways": [
+      "The previous eight-point development search missed both its decoder-latency and error targets.",
+      "The fastest candidate took 1.761 times normalized greedy decoding; the best result left 88 degraded-Khmer edits against a budget of three.",
+      "The successor proposes selective legality-conditioned search and matched uncertainty controls. It has not undergone held-out evaluation."
+    ],
+    "terms": [
+      {
+        "term": "CTC decoder",
+        "definition": "Converts time-step label probabilities into a text sequence, collapsing repeated labels and blanks."
       },
       {
-        "id": "3",
-        "text": "Successor hypothesis: https://github.com/0x1d1e/research/blob/main/docs/research/hypotheses/khmer-legality-conditioned-routing.md. Restricted source; held-out evaluation pending."
+        "term": "Greedy decoding",
+        "definition": "Choose the highest-probability label at each time step before CTC collapse."
+      },
+      {
+        "term": "Beam search",
+        "definition": "Retain multiple candidate sequences during decoding instead of just one."
+      },
+      {
+        "term": "Orthotactic legality",
+        "definition": "Whether the sequence of written characters follows the allowed ordering of a writing system."
+      },
+      {
+        "term": "Headroom",
+        "definition": "The maximum possible improvement available to a method under its given candidate set and information."
       }
     ]
   },
   {
     "slug": "native-v6-specialist-acquisition",
     "index": "N-16",
-    "title": "Neural Linker for OCR: why fresh specialist acquisition matters",
+    "title": "Can one OCR model borrow another model's specialist ability?",
     "category": "Language Technology / Vision",
     "statusNote": "Proposed research · Dec 2026",
-    "summary": "The native v6 specialist study remains blocked by historical lineage and resource-accounting gaps; a fresh acquisition design isolates the actual preservation-constrained editing question.",
+    "summary": "A weight-space research program investigates transferring degraded-text recognition into a compact base model while preserving clean-text behavior. The historical models failed the admission audit, so a fresh controlled acquisition is proposed.",
     "relatedProjectSlugs": [
       "fintech-ocr",
       "ocr-foundry",
@@ -1120,27 +1398,35 @@ export const researchNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "A specialist recognizer trained on degraded text may recover information that a clean-text base handles poorly. Weight-space linking asks whether some of that specialization can be transferred into the base while retaining its behavior on clean inputs. A direct merge, low-rank update or fitted correction can all appear effective if the base and specialist have compatible representations. The evaluation must separate the effect of the linking mechanism from ordinary fine-tuning, additional data exposure and shared ancestry. Otherwise a successful merge tells us little about preservation-constrained capability transfer."
+        "text": "Imagine two versions of a text recognition model. One is good at clean documents, while another has been adapted to blurred or degraded text. Instead of always running both models, could we transfer the specialist behavior into one compact model without damaging its existing accuracy? Neural Linker investigates that kind of preservation-constrained model adaptation. The challenge is establishing a fair comparison: a model that has seen more training data or inherited different weights may appear to improve for reasons unrelated to the proposed linking mechanism."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "admission",
-        "text": "1. Compatibility is necessary, not sufficient"
+        "text": "Matching model shapes does not establish a valid comparison"
       },
       {
         "type": "paragraph",
-        "text": "The readiness audit in research PR #37 identifies a native Conv-SE CTC v6 candidate pair with matching tensor-entry structure and identical vocabulary bytes. That satisfies useful engineering preconditions: shape compatibility and output-label identity. It does not establish a valid scientific comparison. The historical specialist's manifest names a scratch parent without the corresponding parent digest, and the recorded source tree for the base was dirty without a recoverable effective patch. Reproducing the architecture does not reproduce the exact acquisition history."
+        "text": "The historical candidate pair uses FinTech OCR's native compact Conv-SE CTC v6 architecture. Its tensor shapes and text vocabulary are compatible. This is an important engineering prerequisite for combining parameters, but it does not establish scientific equivalence. The historical specialist record lacks the digest of its named parent, and the base was trained from a modified source tree whose exact changes are unavailable."
       },
       {
         "type": "paragraph",
-        "text": "The audit also finds substantial shared indexed image payloads between the two training LMDBs, with differing raw labels on some reused rows. The reuse violates the original study's train/train isolation requirement. It is not automatically evidence of contamination of an as-yet unadmitted held-out cohort: evaluation leakage needs a separate source-lineage analysis. The distinction matters because correcting the wrong type of leakage can leave the original scientific confound intact."
+        "text": "The audit also finds substantial shared image content between historical training datasets, with some reused images carrying different raw labels. The original study required training-pool isolation, so that pair is ineligible under its registered design. This is distinct from proving leakage into a new test cohort; the latter needs its own source-lineage audit. Compatible files cannot repair missing provenance."
       },
       {
         "type": "heading",
         "level": 2,
         "id": "new-design",
-        "text": "2. Acquire the arms together under one frozen plan"
+        "text": "Build the comparison from the same verified starting point"
+      },
+      {
+        "type": "paragraph",
+        "text": "The fresh acquisition starts with a native v6 base checkpoint that must meet absolute accuracy, exact-match, nonempty-output and prediction-diversity requirements on its admitted validation conditions. This avoids creating apparent improvement by comparing against a degenerate base. Train a degraded-image specialist and an equally optimized clean continuation from that verified base."
+      },
+      {
+        "type": "paragraph",
+        "text": "The clean continuation is a control for training longer: if both alternatives improve similarly, there is little evidence that targeted degradation acquisition is responsible. A separately proposed replay comparison contrasts 25% clean replay with none while preserving the original metric thresholds. The subsequent linking method would need to improve degraded recognition while keeping clean behavior inside the allowed regression limits."
       },
       {
         "type": "table",
@@ -1169,10 +1455,6 @@ export const researchNotes: FieldNote[] = [
         ]
       },
       {
-        "type": "paragraph",
-        "text": "The fresh acquisition study requires the base to pass absolute recognition, exact-match, nonempty-output and prediction-diversity gates in each required validation cell. This prevents a degenerate base from creating artificial improvement headroom. The degraded specialist and matched clean continuation isolate the targeted acquisition change from the effect of simply training longer. The replay-aware follow-up preserves the original thresholds while comparing a specified clean replay fraction with no replay."
-      },
-      {
         "type": "flow",
         "title": "Fresh native-v6 acquisition arms",
         "caption": "Proposed design, not outcome-bearing training. The two fine-tunes share a verified base and matched optimization exposure.",
@@ -1197,11 +1479,15 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "lineage",
-        "text": "3. Make isolation a verifiable data property"
+        "text": "Make independence something we can verify"
       },
       {
         "type": "paragraph",
-        "text": "Dataset identities should be tracked across source document, source line, original image, crop, image bytes and normalized text. Independently generated identifiers do not prove independence when the underlying source content is shared. The proposed validation checks cross-pool content hashes and document lineage, while an independent custodian retains held-out manifests. The acquisition arm receives only the permitted aggregate audit and immutable digests, not hidden evaluation rows. A rights-cleared corpus and verified split audit are preconditions for a legitimate run."
+        "text": "Unique filenames do not establish unique information. Trace source documents, text lines, original images, crops, exact image bytes and normalized transcripts. Related source content must remain within its allowed partition. An independent custodian retains the held-out identities and assets, while the training process receives only the authorized aggregate audit and immutable identifiers."
+      },
+      {
+        "type": "paragraph",
+        "text": "This protects both evaluation integrity and data rights. A genuine real-document cohort needs its own admission and usage clearance. Generating a new image from the same source line is not necessarily new independent evidence. The acquisition and evaluation protocols must define which kinds of overlap are permitted before training begins."
       },
       {
         "type": "flow",
@@ -1232,11 +1518,15 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "engineering",
-        "text": "4. Preflight determinism and charge acquisition cost"
+        "text": "Check reproducibility and the full cost of acquisition"
       },
       {
         "type": "paragraph",
-        "text": "PR #47 reports engineering fixtures using invented tensors. Strict CUDA CTC backward raised a determinism error in the archived environment; seeded single-update FP32 fixtures using CPU CTC with the CUDA model matched across 122 state entries. Strict safetensors reload was exact, and a fixed-batch length-aware ONNX fixture matched Torch logits within tolerance and valid-prefix greedy output. These checks establish implementation feasibility on controlled inputs only. Final exports, the training adapter and full-study cost accounting still need verification."
+        "text": "A strict deterministic CUDA CTC backward pass raised an error in the archived training environment. Two seeded single-update fixtures using CPU CTC with a CUDA model matched across all 122 recorded state entries. Strict checkpoint reload was exact; a fixed-batch, length-aware ONNX CPU fixture agreed with Torch logits within tolerance and with both valid-prefix greedy predictions."
+      },
+      {
+        "type": "paragraph",
+        "text": "These are engineering checks using invented inputs, not recognition performance results. Final training, export and the intended runtime path still need parity checks. Account for data preparation, scratch training, both fine-tunes, failed attempts, validation, export, CPU and GPU time and peak memory. A small final parameter update is not cheap if its unreported acquisition required substantial resources."
       },
       {
         "type": "list",
@@ -1251,25 +1541,48 @@ export const researchNotes: FieldNote[] = [
         "type": "heading",
         "level": 2,
         "id": "state",
-        "text": "5. Do not claim a specialist-linking result before acquisition"
+        "text": "What would demonstrate a useful specialist transfer?"
       },
       {
         "type": "paragraph",
-        "text": "The canonical acquisition record remains proposed with verdict pending. Engineering checks and proposed experiments do not prove the linking method works on synthetic degradation or authentic documents. A fair linking test becomes possible only after the base and specialist are admitted, the held-out cohort is independently audited, and cost-equivalent controls are available. This is a case where the most valuable research outcome so far is avoiding an invalid experiment: fresh acquisition costs compute, but an apparently positive result from untraceable historical weights would cost more to interpret and reproduce."
+        "text": "The acquisition study remains proposed with verdict pending. No outcome-bearing training or held-out study data were scored in the recorded preflight. Before running, freeze the corpus, environment, evaluation endpoints, thresholds and resource receipts; obtain the appropriate authorization and complete the independent split audit."
+      },
+      {
+        "type": "paragraph",
+        "text": "The next meaningful linking test would compare the transferred model with the base, the specialist and strong matched alternatives on clean and degraded images, measuring both accuracy and compute. Success requires acquiring the targeted ability without unacceptable regression. This is a case where stopping an invalid historical comparison is genuine progress: it makes a future result interpretable rather than merely impressive."
       }
     ],
     "footnotes": [
       {
         "id": "1",
-        "text": "Native v6 readiness and follow-up registration: https://github.com/0x1d1e/research/pull/37."
+        "text": "Native v6 specialist-acquisition readiness audit and fresh-acquisition engineering preflight, reviewed 1 December 2026. Historical source lineage did not meet admission requirements. The new experiment remains proposed; no linking result is claimed."
+      }
+    ],
+    "keyTakeaways": [
+      "The historical native v6 pair has compatible tensors and vocabulary, but its training lineage does not satisfy the original isolation requirement.",
+      "A new experiment proposes a common base, a degraded specialist and an equally trained clean continuation to isolate the source of any improvement.",
+      "Engineering fixtures demonstrate deterministic update, reload and export feasibility on invented inputs. No outcome-bearing specialist acquisition or linking experiment has run."
+    ],
+    "terms": [
+      {
+        "term": "Weight-space linking",
+        "definition": "Transferring or combining behavior through model parameters rather than running separate specialist models."
       },
       {
-        "id": "2",
-        "text": "Fresh acquisition preflight: https://github.com/0x1d1e/research/pull/47 (draft, inspected 1 December 2026)."
+        "term": "Specialist",
+        "definition": "A model adapted to a narrower data condition, such as degraded images."
       },
       {
-        "id": "3",
-        "text": "Canonical records EXP-2026-0114, EXP-f80cc9f20c0d42738171453537bc7cc1 and EXP-510b010d1b2e4a2c9714f3463740a10c. Restricted research; no acquisition result claimed."
+        "term": "Lineage",
+        "definition": "The traceable ancestry of a checkpoint and its training data."
+      },
+      {
+        "term": "Matched fine-tune control",
+        "definition": "A model receiving comparable additional optimization under a different training condition."
+      },
+      {
+        "term": "Parity check",
+        "definition": "A comparison of the original model's outputs with its exported implementation."
       }
     ]
   }
