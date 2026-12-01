@@ -136,8 +136,7 @@ export const recentNotes: FieldNote[] = [
     "summary": "Measure accepted outcomes, evidence and coordination cost—not agent count.",
     "relatedProjectSlugs": [
       "quintet",
-      "murmur",
-      "albert"
+      "murmur"
     ],
     "blocks": [
       {

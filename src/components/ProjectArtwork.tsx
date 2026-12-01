@@ -237,33 +237,6 @@ export function ProjectArtwork({
         </svg>
       );
 
-    case 'albert':
-      return (
-        <svg viewBox="0 0 360 180" className={`w-full h-auto ${className}`} fill="none" aria-hidden="true">
-          <rect x="16" y="60" width="88" height="52" fill="#F7F7F2" stroke="#17191B" />
-          <text x="26" y="82" fill="#17191B" fontSize="11" fontFamily="IBM Plex Mono, monospace" fontWeight="600">Albert</text>
-          <text x="26" y="98" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">Coordinator</text>
-
-          <line x1="104" y1="86" x2="134" y2="50" stroke={cobalt} strokeWidth="1.2" />
-          <line x1="104" y1="86" x2="134" y2="124" stroke="#656A67" strokeWidth="1.2" />
-
-          <rect x="134" y="24" width="96" height="48" fill="#F7F7F2" stroke={cobalt} />
-          <text x="144" y="44" fill={cobalt} fontSize="10" fontFamily="IBM Plex Mono, monospace">Nora / Vera</text>
-          <text x="144" y="60" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">Read-only</text>
-
-          <rect x="134" y="102" width="96" height="48" fill="#F7F7F2" stroke="#17191B" />
-          <text x="144" y="122" fill="#17191B" fontSize="10" fontFamily="IBM Plex Mono, monospace">Felix</text>
-          <text x="144" y="138" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">Single writer</text>
-
-          <line x1="230" y1="48" x2="258" y2="86" stroke={cobalt} strokeWidth="1.2" />
-          <line x1="230" y1="126" x2="258" y2="86" stroke="#656A67" strokeWidth="1.2" />
-
-          <rect x="258" y="60" width="86" height="52" fill="#F7F7F2" stroke="#17191B" />
-          <text x="268" y="82" fill="#17191B" fontSize="11" fontFamily="IBM Plex Mono, monospace">Iris</text>
-          <text x="268" y="98" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">E2E / Smoke</text>
-        </svg>
-      );
-
     case 'kanade':
       return (
         <svg viewBox="0 0 360 180" className={`w-full h-auto ${className}`} fill="none" aria-hidden="true">

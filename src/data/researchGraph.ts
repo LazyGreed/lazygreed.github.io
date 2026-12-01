@@ -100,8 +100,6 @@ const DOMAIN_PROJECT_RELATION_NOTES: Record<string, string> = {
   'agent-systems:murmur': 'Primary domain: 2,048-byte fail-closed handoff experiments and closed null studies',
   'developer-tooling:murmur': 'Pi stdin isolation and networkless bubblewrap sandbox harness',
   'predictive-memory:pmm': 'Primary domain: Remli-KM selective SSM + 128x64-d episodic ring on Khmer Wikipedia',
-  'agent-systems:albert': 'Primary domain: non-coding coordinator and four native subagent roles',
-  'developer-tooling:albert': 'Pi and Claude Code ./install.sh profiles with two-round recovery caps',
   'systems-engineering:kanade': 'Primary domain: Rust Wayland layer-shell, Vulkan/WGSL runtime, and PAM lock',
   'developer-tooling:kanade': 'kanade <verb|activity|ui|doctor> IPC CLI for niri and Umbriel sessions',
   'ocr:ftc-struct': 'Geometry-first layout, table and order experiments with explicit controls',

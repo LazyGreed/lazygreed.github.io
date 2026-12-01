@@ -422,3 +422,10 @@ export function computePolarPoint(
   };
 }
 
+
+/** Scroll just enough to expose an active command option in its own viewport. */
+export function getCommandScrollTop(scrollTop: number, viewportHeight: number, optionTop: number, optionBottom: number): number {
+  if (optionBottom - optionTop > viewportHeight || optionTop < scrollTop) return Math.max(0, optionTop);
+  if (optionBottom > scrollTop + viewportHeight) return Math.max(0, optionBottom - viewportHeight);
+  return scrollTop;
+}

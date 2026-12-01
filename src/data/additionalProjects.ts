@@ -72,7 +72,7 @@ export const additionalProjects: Project[] = [
       "Coordination overhead"
     ],
     "caseStudy": {
-      "editorialIntro": "Quintet succeeds Albert as a coordination system for coding agents.",
+      "editorialIntro": "Quintet is a native coordination system for coding agents across multiple harnesses.",
       "problemQuestion": "How can a coordinator delegate without losing ownership, context or verification?",
       "motivationHypothesis": "Explicit roles and acceptance criteria make delegated work inspectable; lightweight paths avoid unnecessary ceremony.",
       "architectureDesign": "Coordinator contract, native harness-specific workers, shared skills and selectable workflows.",
@@ -89,10 +89,6 @@ export const additionalProjects: Project[] = [
         {
           "label": "Measuring coordination overhead",
           "url": "/notes/measuring-agent-coordination-overhead"
-        },
-        {
-          "label": "Historical predecessor",
-          "url": "/work/albert"
         }
       ]
     },

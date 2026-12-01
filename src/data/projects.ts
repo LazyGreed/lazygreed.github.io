@@ -344,66 +344,6 @@ export function render(
     },
   },
   {
-    slug: 'albert',
-    index: '05',
-    title: 'Albert (legacy)',
-    category: 'AI Agents / Workflow Engineering',
-    domains: ['agent-systems', 'developer-tooling'],
-    disciplines: ['agents-tooling'],
-    statusLabel: 'Historical predecessor to Quintet',
-    diagramType: 'albert',
-    summary:
-      'Multi-agent engineering crew ("One voice. Four workers. Your repository.") installed into Pi 1.1.0+ and Claude Code native subagents via ./install.sh without daemons, databases, or tmux.',
-    technicalFocus: [
-      'Coordinator + Four Native Workers',
-      'Prerequisite-Aware Blocker Triage',
-      'Two-Round Recovery & Review Cap',
-      'Pi & Claude Code Installer',
-    ],
-    caseStudy: {
-      editorialIntro:
-        'Albert coordinates coding, investigation, review, and smoke checks across native harness subagents in Pi (1.1.0+ with @tintinweb/pi-subagents) and Claude Code. It operates as managed instruction files and agent profiles with zero background daemon, dashboard, database, or tmux session.',
-      problemQuestion:
-        'How can multi-agent coding crews enforce read/write separation, honest check reporting, and bounded retry loops inside existing AI coding harnesses without building a custom orchestrator?',
-      motivationHypothesis:
-        'Most agent handoff failures come from mixing coordination, code edits, and unverified status claims inside one context or running unbounded retry loops. Separating a non-coding coordinator from four single-purpose native subagents keeps human communication concise and preserves independent review.',
-      architectureDesign:
-        'AGENTS.md, agents/*.md, and skills/ define five strict roles: Albert (coordinator: scopes observable acceptance, verifies concrete prerequisites, runs routine Git commands, never edits project code), Nora (read-only investigation for knowledge gaps), Felix (single writer per shared checkout plus focused checks), Vera (independent read-only review of consequential diffs), and Iris (user-facing smoke and E2E acceptance). Workers never re-delegate.',
-      implementationDetails:
-        'install.sh writes harness-native agent frontmatter and managed AGENTS.md/CLAUDE.md blocks for Pi or Claude Code globally or per project, backing up changed files and leaving model/provider settings untouched. Optional flags enable web search/fetch for Nora, Felix, and Vera (--with-web) or Pi Jev integration (--with-jev). Coordinator rules enforce prerequisite classification (knowledge, environment, specification, implementation, capability), a two-round automatic recovery/re-review cap, and explicit NOT RUN labeling for unexecuted checks.',
-      experimentalMethodology:
-        'Installer behavior and interactive TUI previews are checked by bash tests/install-e2e.sh and python3 tests/tui-e2e.py.',
-      resultsObservations:
-        'Treating passing tests, independent review, and live E2E acceptance as distinct signals prevents a clean diff review from masquerading as runtime proof. Separating Nora from Felix stops blind code retries when a prerequisite fact or contract is missing.',
-      limitationsLessons:
-        'Albert relies on harness subagent dispatch and enforces workflow discipline through prompt contracts and installer tests rather than a standalone supervisor process; harnesses without native subagents are not supported by install.sh.',
-      currentStatus:
-        'Maintained on GitHub (LazyGreed/albert) with TUI and CLI installation for Pi 1.1.0+ and Claude Code.',
-      references: [
-        {
-          label: 'GitHub Repository: LazyGreed/albert',
-          url: 'https://github.com/LazyGreed/albert',
-          note: 'AGENTS.md, agents/, skills/, docs/workflow.md, and install.sh',
-        },
-      ],
-      codeExcerpt: {
-        caption: 'Installation targets and role boundaries from README.md and install.sh.',
-        language: 'bash',
-        code: `# Interactive TUI or scripted native profile installation (Pi 1.1.0+ / Claude Code)
-./install.sh --harness pi,claude --scope global
-./install.sh --harness claude --scope project --target /path/to/repo --with-web
-./install.sh --harness pi --scope global --with-jev --dry-run
-
-# Crew boundaries (workers never re-delegate):
-# Albert : coordinator; scopes acceptance & routine Git; never edits project code
-# Nora   : read-only investigation for missing prerequisites or unknowns
-# Felix  : single writer per checkout; implements bounded changes & focused checks
-# Vera   : read-only independent review of consequential diffs
-# Iris   : read-only user-facing smoke & E2E acceptance; never invents passes`,
-      },
-    },
-  },
-  {
     slug: 'kanade',
     index: '06',
     title: 'Kanade',

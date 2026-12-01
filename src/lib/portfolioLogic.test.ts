@@ -16,6 +16,7 @@ import {
   getProjectsForDiscipline,
   RESEARCH_PROCESS_STAGES,
   searchCommandItems,
+  getCommandScrollTop,
 } from './portfolioLogic';
 import { projects } from '../data/projects';
 import { fieldNotes } from '../data/notes';
@@ -28,7 +29,7 @@ import {
 test('filterProjects returns the full project archive for "all" and filters accurately by domain', () => {
   const all = filterProjects(projects, 'all');
   assert.equal(all.length, projects.length);
-  assert.equal(all.length, 15);
+  assert.equal(all.length, 14);
 
   const ocrProjects = filterProjects(projects, 'ocr');
   assert.deepEqual(
@@ -39,7 +40,7 @@ test('filterProjects returns the full project archive for "all" and filters accu
   const agentProjects = filterProjects(projects, 'agent-systems');
   assert.deepEqual(
     agentProjects.map((p) => p.slug),
-    ['murmur', 'albert', 'quintet'],
+    ['murmur', 'quintet'],
   );
 });
 
@@ -249,4 +250,14 @@ test('expanded archive has unique identities, complete graph coverage and valid 
   for (const project of projects) for (const domain of project.domains) assert.ok(researchEdges.some((edge) => edge.toProjectSlug === project.slug && edge.from === domain));
   for (const note of fieldNotes) for (const slug of note.relatedProjectSlugs) assert.ok(projects.some((p) => p.slug === slug), `${note.slug}: ${slug}`);
   assert.equal(fieldNotes[0].slug, 'ftc-struct-geometry-first-document-ocr');
+});
+
+
+test('keyboard command navigation scrolls the active row into its own viewport', () => {
+  assert.equal(getCommandScrollTop(0, 300, 240, 290), 0);
+  assert.equal(getCommandScrollTop(0, 300, 290, 350), 50);
+  assert.equal(getCommandScrollTop(200, 300, 150, 210), 150);
+  assert.equal(getCommandScrollTop(900, 300, 0, 50), 0);
+  assert.equal(getCommandScrollTop(0, 300, 1450, 1510), 1210);
+  assert.equal(getCommandScrollTop(200, 100, 230, 450), 230);
 });

@@ -10,7 +10,7 @@ interface ComponentNode {
 }
 
 const ARCHITECTURE_NODES: Record<
-  'ocr-foundry' | 'albert' | 'kanade' | 'khmer-asr' | 'khmer-tts' | keyof typeof projectFlows,
+  'ocr-foundry' | 'kanade' | 'khmer-asr' | 'khmer-tts' | keyof typeof projectFlows,
   ComponentNode[]
 > = {
   ...projectFlows,
@@ -35,29 +35,6 @@ const ARCHITECTURE_NODES: Record<
       role: 'Benchmark Harness',
       detail:
         'evaluation.py and benchmark (freeze, verify, compare) score ID-matched external transcripts offline against the 103-line, 6-document real_doc_v1 suite and Tesseract 5.5.4 baseline.',
-    },
-  ],
-  albert: [
-    {
-      id: 'intake',
-      label: '01 · Albert Coordinator & Nora',
-      role: 'Scope & Investigation',
-      detail:
-        'Albert scopes observable acceptance, runs prerequisite checks, handles routine Git operations, and never edits code; Nora handles read-only investigation when concrete knowledge or contracts are missing.',
-    },
-    {
-      id: 'dispatch',
-      label: '02 · Felix, Vera & Iris Subagents',
-      role: 'Native Harness Crew',
-      detail:
-        'Felix acts as the single writer per shared checkout and runs focused checks; Vera performs independent read-only diff review; Iris executes user-facing smoke and E2E checks without inventing passes.',
-    },
-    {
-      id: 'verify',
-      label: '03 · ./install.sh & Recovery Cap',
-      role: 'Installer & Guardrails',
-      detail:
-        'Installs managed AGENTS.md/CLAUDE.md blocks and profiles into Pi 1.1.0+ and Claude Code (optional --with-web / --with-jev), enforces a two-round recovery/re-review cap, and marks absent checks NOT RUN.',
     },
   ],
   kanade: [
@@ -126,7 +103,7 @@ const ARCHITECTURE_NODES: Record<
 };
 
 interface ProjectArchitectureDiagramProps {
-  kind: 'ocr-foundry' | 'albert' | 'kanade' | 'khmer-asr' | 'khmer-tts' | keyof typeof projectFlows;
+  kind: 'ocr-foundry' | 'kanade' | 'khmer-asr' | 'khmer-tts' | keyof typeof projectFlows;
   projectTitle: string;
 }
 

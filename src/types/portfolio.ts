@@ -86,7 +86,6 @@ export interface Project {
     | 'ocr-foundry'
     | 'murmur'
     | 'pmm'
-    | 'albert'
     | 'kanade'
     | 'khmer-asr'
     | 'khmer-tts'

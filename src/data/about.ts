@@ -53,7 +53,7 @@ export const aboutData: AboutData = {
       title: 'Independent AI Research & Open-Source Engineering',
       context: 'Open-Source & Exploratory R&D',
       summary:
-        'Building open-source systems and empirical studies across Khmer language tooling, recurrent memory, agent protocols, and Linux systems software. Work includes OCR Foundry / khocr-gen (multiprocess Khmer/English synthetic OCR pipeline with text-disjoint splits and Rust extensions), Khmer Decision Lab (Laya Multilingual intent classification with calibration, frozen-transfer tests, and paired group-bootstrap analysis), Kinetix (Rust LLM gateway with routing/fallback controls and resource-limited WebAssembly plugins), PMM, Murmur, Quintet (formerly Albert), Kanade, and Whisper/YOLOv8 Khmer audio and scene-text annotation pipelines.',
+        'Building open-source systems and empirical studies across Khmer language tooling, recurrent memory, agent protocols, and Linux systems software. Work includes OCR Foundry / khocr-gen (multiprocess Khmer/English synthetic OCR pipeline with text-disjoint splits and Rust extensions), Khmer Decision Lab (Laya Multilingual intent classification with calibration, frozen-transfer tests, and paired group-bootstrap analysis), Kinetix (Rust LLM gateway with routing/fallback controls and resource-limited WebAssembly plugins), PMM, Murmur, Quintet, Kanade, and Whisper/YOLOv8 Khmer audio and scene-text annotation pipelines.',
     },
     // {
     //   period: 'May 2025 - Aug 2025',

@@ -87,7 +87,7 @@ export const fieldNotes: FieldNote[] = [
     statusNote: 'Working Draft',
     summary:
       'Exploring what happens when diagnostic and repair agents are isolated behind strict message budgets instead of sharing a sprawling conversation history.',
-    relatedProjectSlugs: ['murmur', 'albert'],
+    relatedProjectSlugs: ['murmur', 'quintet'],
     blocks: [
       {
         type: 'paragraph',
@@ -136,7 +136,7 @@ export const fieldNotes: FieldNote[] = [
     footnotes: [
       {
         id: '1',
-        text: 'Related experiments: Murmur (github.com/0x1d1e/murmur) and Albert (github.com/LazyGreed/albert).',
+        text: 'Related work: Murmur's bounded-handoff research and Quintet (https://github.com/LazyGreed/quintet).',
       },
     ],
   },
