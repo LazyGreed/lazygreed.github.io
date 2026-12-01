@@ -23,7 +23,7 @@ export const researchDisciplines: Discipline[] = [
     id: 'agents-tooling',
     label: 'Agents & Tooling',
     description:
-      'How AI agents cooperate, exchange useful evidence and verify each other's work.',
+      "How AI agents cooperate, exchange useful evidence and verify each other's work.",
   },
   {
     id: 'systems-engineering',
