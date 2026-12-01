@@ -60,6 +60,15 @@ export function HomePage() {
                   <p className="article-prose mt-4 text-base sm:text-lg leading-[1.6] text-[#17191B]">
                     {fintechOcr.summary}
                   </p>
+                <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-[#DCDDD5] pt-4">
+                  {fintechOcr.highlights.slice(0, 2).map((item) => (
+                    <div key={item.label} className="min-w-0 border-l-2 border-[#485BFF] pl-3">
+                      <dt className="text-xs leading-snug text-[#656A67]">{item.label}</dt>
+                      <dd className="mt-1 font-sans font-semibold text-xl sm:text-2xl tracking-tight text-[#17191B] [overflow-wrap:anywhere]">{item.value}</dd>
+                      <dd className="mt-1 text-xs leading-relaxed text-[#656A67]">{item.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
                 </div>
 
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[#DCDDD5] pt-4">
@@ -121,6 +130,16 @@ export function HomePage() {
                 <p className="article-prose mt-3 text-base leading-[1.6] text-[#17191B] max-w-[54ch]">
                   {featuredSecond.summary}
                 </p>
+                <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-[#DCDDD5] pt-4">
+                  {featuredSecond.highlights.slice(1, 3).map((item) => (
+                    <div key={item.label} className="min-w-0 border-l-2 border-[#485BFF] pl-3">
+                      <dt className="text-xs leading-snug text-[#656A67]">{item.label}</dt>
+                      <dd className="mt-1 font-sans font-semibold text-xl sm:text-2xl tracking-tight text-[#17191B] [overflow-wrap:anywhere]">{item.value}</dd>
+                      <dd className="mt-1 text-xs leading-relaxed text-[#656A67]">{item.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-4 font-mono text-xs text-[#656A67]">{featuredSecond.statusLabel}</p>
               </Link>
             </article>
 
@@ -157,6 +176,16 @@ export function HomePage() {
                 <p className="article-prose mt-3 text-base leading-[1.6] text-[#17191B] max-w-[54ch]">
                   {featuredThird.summary}
                 </p>
+                <dl className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 border-t border-[#DCDDD5] pt-4">
+                  {featuredThird.highlights.filter((_, index) => index === 0 || index === 2).map((item) => (
+                    <div key={item.label} className="min-w-0 border-l-2 border-[#485BFF] pl-3">
+                      <dt className="text-xs leading-snug text-[#656A67]">{item.label}</dt>
+                      <dd className="mt-1 font-sans font-semibold text-xl sm:text-2xl tracking-tight text-[#17191B] [overflow-wrap:anywhere]">{item.value}</dd>
+                      <dd className="mt-1 text-xs leading-relaxed text-[#656A67]">{item.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <p className="mt-4 font-mono text-xs text-[#656A67]">{featuredThird.statusLabel}</p>
               </Link>
             </article>
           </div>
@@ -171,7 +200,8 @@ export function HomePage() {
                   <span className="pt-1 font-mono text-xs text-[#485BFF]">{project.index}</span>
                   <div className="min-w-0 flex-1">
                     <h4 className="font-sans text-lg font-semibold text-[#17191B] group-hover:text-[#485BFF]">{project.title}</h4>
-                    <p className="article-prose mt-1 text-sm leading-relaxed text-[#656A67]">{project.statusLabel}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-[#17191B]">{project.tagline}</p>
+                    <p className="mt-1 text-xs leading-relaxed text-[#656A67]">{project.statusLabel}</p>
                   </div>
                   <ArrowUpRight className="mt-1 h-4 w-4 shrink-0 text-[#656A67] group-hover:text-[#485BFF]" aria-hidden="true" />
                 </Link>
@@ -270,7 +300,7 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-7 space-y-5">
-              <div className="space-y-4 text-base sm:text-lg leading-[1.7] text-[#17191B] max-w-[60ch]">
+              <div className="article-prose space-y-4 text-base sm:text-lg leading-[1.7] text-[#17191B] max-w-[60ch]">
                 <p>
                   I&apos;m a machine learning engineer working on practical AI and the research behind it.
                 </p>

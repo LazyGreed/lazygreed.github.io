@@ -73,8 +73,8 @@
 }
 
 
-/* Justify editorial prose on reading-width screens, not narrow controls/cards. */
+/* Justify long-form prose on reading-width screens; preserve readable narrow layouts. */
 .article-prose { text-align: start; overflow-wrap: anywhere; }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .article-prose { text-align: justify; text-justify: inter-word; hyphens: auto; text-align-last: start; }
 }

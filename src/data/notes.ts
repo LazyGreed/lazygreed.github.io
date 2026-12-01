@@ -37,7 +37,7 @@ const foundationalNotes: FieldNote[] = [
       {
         "type": "diagram",
         "diagramKind": "ocr-pipeline",
-        "figureNumber": "FIG. N1.1",
+        "figureNumber": "FIG. N01.1",
         "caption": "Illustrative text-line envelopes: Khmer marks need vertical space around the base consonant."
       },
       {
@@ -161,7 +161,7 @@ const foundationalNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "T ≈ floor(W / s);   T ≥ U + R",
-        "caption": "For a CTC target of U tokens containing R adjacent repeated-token pairs, enough time steps must remain to express repetitions separated by blanks. Padding and exact layer geometry can change the realized T."
+        "caption": "W is the input image width, s is the effective horizontal stride, and T is the number of resulting time steps. U counts target tokens, and R counts adjacent repeated-token pairs, which require an intervening blank. Padding and layer geometry can change T."
       },
       {
         "type": "flow",
@@ -304,7 +304,7 @@ const foundationalNotes: FieldNote[] = [
       {
         "type": "diagram",
         "diagramKind": "agent-handoff",
-        "figureNumber": "FIG. N2.1",
+        "figureNumber": "FIG. N02.1",
         "caption": "Conceptual separation between observation-heavy diagnosis and a fixer with limited information. The experimental control receives only source."
       },
       {
@@ -352,19 +352,19 @@ const foundationalNotes: FieldNote[] = [
         ],
         "rows": [
           [
-            "Retry-controlled resolved blocks",
+            "Resolved cases, retries controlled",
             "10/12",
             "9/12",
             "10/12"
           ],
           [
-            "Hard-stratum first attempt",
+            "Hard cases, first attempt",
             "8/12",
             "7/12",
             "7/12"
           ],
           [
-            "Hard-stratum source best of three",
+            "Hard cases, code only, best of three",
             "10/12",
             "—",
             "—"
@@ -551,12 +551,12 @@ const foundationalNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "e_t = x_t − f(h_{t−1});   g_t = σ(W[x_t; e_t; h_{t−1}])",
-        "caption": "Illustrative residual-gated update, not a claim that this exact equation is PMM's adopted architecture."
+        "caption": "At step t, x is the input, h is the preceding state, f predicts the input, e is the prediction error, W contains learned weights, and σ maps the resulting gate to a number between zero and one. This is an illustrative update, not the exact PMM implementation."
       },
       {
         "type": "diagram",
         "diagramKind": "memory-recurrence",
-        "figureNumber": "FIG. N3.1",
+        "figureNumber": "FIG. N03.1",
         "caption": "Conceptual recurrent read/write feedback. A persistent memory should be evaluated against a same-budget recurrence without the added memory interface."
       },
       {
@@ -576,7 +576,7 @@ const foundationalNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "bpb = −(1/N) Σ log₂ p(b_t | b_<t)",
-        "caption": "N is the number of scored reference bytes under the fixed normalization and evaluation policy."
+        "caption": "N is the number of reference bytes, b_t is the actual next byte, and p(b_t | b_<t) is its probability given previous bytes. The sum averages negative log base-two probabilities; lower bits per byte means better prediction."
       },
       {
         "type": "heading",
@@ -831,7 +831,7 @@ const foundationalNotes: FieldNote[] = [
       {
         "type": "diagram",
         "diagramKind": "script-complexity",
-        "figureNumber": "FIG. N4.1",
+        "figureNumber": "FIG. N04.1",
         "caption": "Conceptual shared text interface across visual recognition, speech recognition and speech synthesis."
       },
       {
@@ -904,7 +904,7 @@ const foundationalNotes: FieldNote[] = [
         "type": "table",
         "caption": "Reported small internal listening check; one rater, not a general population estimate.",
         "headers": [
-          "Arm",
+          "Method",
           "Observation"
         ],
         "rows": [

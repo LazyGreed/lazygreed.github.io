@@ -42,27 +42,27 @@ export const recentNotes: FieldNote[] = [
         ],
         "rows": [
           [
-            "H1 · Layout",
+            "Page layout",
             "≤1.2M parameters",
-            "Within 2 mAP points of incumbent"
+            "Within 2 mAP points of reference model"
           ],
           [
-            "H2 · Table",
+            "Table structure",
             "≤0.8M parameters",
             "Within 1 TEDS-Struct point"
           ],
           [
-            "H4 · Order",
+            "Reading order",
             "≤0.25M parameters",
             "Beat XY-cut"
           ],
           [
-            "H0 · Geometry",
+            "Geometry alone",
             "Parameter-free",
             "Measure a geometric baseline"
           ],
           [
-            "H5 · Audit",
+            "Model diagnosis",
             "Read-only",
             "Diagnose failure without editing weights"
           ]
@@ -91,7 +91,7 @@ export const recentNotes: FieldNote[] = [
             "detail": "Resolve spatial reading sequence."
           }
         ],
-        "figureNumber": "FIG. N05.2"
+        "figureNumber": "FIG. N05.1"
       },
       {
         "type": "heading",
@@ -110,7 +110,7 @@ export const recentNotes: FieldNote[] = [
       {
         "type": "diagram",
         "diagramKind": "ocr-pipeline",
-        "figureNumber": "FIG. N5.1",
+        "figureNumber": "FIG. N05.2",
         "caption": "Illustrative comparison of text-line geometry. Khmer stacked marks require complete crops before recognition."
       },
       {
@@ -239,8 +239,8 @@ export const recentNotes: FieldNote[] = [
         "caption": "Development diagnostics isolate different stages; these values are not the held-out mAP scores.",
         "headers": [
           "Diagnostic",
-          "Compact arm",
-          "Incumbent"
+          "Compact model",
+          "reference model"
         ],
         "rows": [
           [
@@ -351,7 +351,7 @@ export const recentNotes: FieldNote[] = [
             "16.5"
           ],
           [
-            "Upstream incumbent",
+            "Upstream reference",
             "422.4"
           ]
         ]
@@ -650,12 +650,12 @@ export const recentNotes: FieldNote[] = [
       },
       {
         "type": "table",
-        "caption": "Offline replay means across 18 trials per model or condition; these are not live-provider results.",
+        "caption": "Offline replay means across 18 trials per method; these are not live-provider results.",
         "headers": [
           "Metric",
-          "Original V2",
-          "Improved V2",
-          "Improved V3"
+          "Original workflow (V2)",
+          "Revised workflow (V2)",
+          "Proposed workflow (V3)"
         ],
         "rows": [
           [
@@ -665,7 +665,7 @@ export const recentNotes: FieldNote[] = [
             "18/18"
           ],
           [
-            "Installed rule bytes",
+            "Workflow instruction bytes",
             "23,848",
             "17,671",
             "24,018"
@@ -698,8 +698,8 @@ export const recentNotes: FieldNote[] = [
       },
       {
         "type": "chart",
-        "title": "Three-arm replay: coordination and execution costs",
-        "caption": "18 accepted scripted trials per model or condition. Panels have distinct units; replay time and estimated dollars are not live provider measurements.",
+        "title": "Three workflow variants: coordination and execution costs",
+        "caption": "18 accepted scripted trials per method. Panels have distinct units; replay time and estimated dollars are not live provider measurements.",
         "panels": [
           {
             "title": "Coordinator turns",
@@ -708,15 +708,15 @@ export const recentNotes: FieldNote[] = [
             "precision": 2,
             "rows": [
               {
-                "label": "Original V2",
+                "label": "Original workflow (V2)",
                 "value": 3.17
               },
               {
-                "label": "Improved V2",
+                "label": "Revised workflow (V2)",
                 "value": 3.17
               },
               {
-                "label": "Improved V3",
+                "label": "Proposed workflow (V3)",
                 "value": 1.67,
                 "highlight": true
               }
@@ -729,15 +729,15 @@ export const recentNotes: FieldNote[] = [
             "precision": 2,
             "rows": [
               {
-                "label": "Original V2",
+                "label": "Original workflow (V2)",
                 "value": 28.5
               },
               {
-                "label": "Improved V2",
+                "label": "Revised workflow (V2)",
                 "value": 25.5
               },
               {
-                "label": "Improved V3",
+                "label": "Proposed workflow (V3)",
                 "value": 11,
                 "highlight": true
               }
@@ -750,15 +750,15 @@ export const recentNotes: FieldNote[] = [
             "precision": 2,
             "rows": [
               {
-                "label": "Original V2",
+                "label": "Original workflow (V2)",
                 "value": 1.14
               },
               {
-                "label": "Improved V2",
+                "label": "Revised workflow (V2)",
                 "value": 1.42
               },
               {
-                "label": "Improved V3",
+                "label": "Proposed workflow (V3)",
                 "value": 5.06,
                 "highlight": true
               }
@@ -786,9 +786,9 @@ export const recentNotes: FieldNote[] = [
         "caption": "Routine-case coordinator-facing protocol counts.",
         "headers": [
           "Scenario",
-          "Original V2",
-          "Improved V2",
-          "Improved V3"
+          "Original workflow (V2)",
+          "Revised workflow (V2)",
+          "Proposed workflow (V3)"
         ],
         "rows": [
           [
@@ -829,15 +829,15 @@ export const recentNotes: FieldNote[] = [
             "precision": 0,
             "rows": [
               {
-                "label": "Original V2",
+                "label": "Original workflow (V2)",
                 "value": 9
               },
               {
-                "label": "Improved V2",
+                "label": "Revised workflow (V2)",
                 "value": 6
               },
               {
-                "label": "Improved V3",
+                "label": "Proposed workflow (V3)",
                 "value": 5,
                 "highlight": true
               }
@@ -850,15 +850,15 @@ export const recentNotes: FieldNote[] = [
             "precision": 0,
             "rows": [
               {
-                "label": "Original V2",
+                "label": "Original workflow (V2)",
                 "value": 25
               },
               {
-                "label": "Improved V2",
+                "label": "Revised workflow (V2)",
                 "value": 24
               },
               {
-                "label": "Improved V3",
+                "label": "Proposed workflow (V3)",
                 "value": 9,
                 "highlight": true
               }
@@ -966,7 +966,7 @@ export const recentNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "T₂(T₁(x)) = A₂ A₁ x + A₂ b₁ + b₂",
-        "caption": "Composition of two affine maps; ordering and transformed bias are part of the contract."
+        "caption": "T₁ and T₂ are two affine transformations of input x. Each has a matrix A and an offset b. Applying the second after the first multiplies the matrices and also transforms the first offset, so the order generally matters."
       },
       {
         "type": "heading",
@@ -1056,7 +1056,7 @@ export const recentNotes: FieldNote[] = [
         "type": "table",
         "caption": "Author-disjoint development split, teacher-forced English byte prediction; lower is better.",
         "headers": [
-          "Arm",
+          "Method",
           "Bits per byte"
         ],
         "rows": [
@@ -1072,7 +1072,7 @@ export const recentNotes: FieldNote[] = [
       },
       {
         "type": "chart",
-        "title": "A language instrument against its matched control",
+        "title": "English byte prediction versus a statistical baseline",
         "caption": "Author-disjoint development split, teacher-forced English byte prediction. Lower is better. Broad language competence is unproven.",
         "panels": [
           {
@@ -1451,7 +1451,7 @@ export const recentNotes: FieldNote[] = [
       {
         "type": "diagram",
         "diagramKind": "ocr-pipeline",
-        "figureNumber": "FIG. N9.1",
+        "figureNumber": "FIG. N09.1",
         "caption": "Illustrative comparison of text-line geometry. Khmer stacked marks require complete crops before recognition."
       },
       {

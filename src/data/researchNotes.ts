@@ -35,7 +35,7 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "UᵀU = I",
-        "caption": "Orthonormal basis condition; this is the geometric invariant, not a complete definition of the implemented GGF recurrence."
+        "caption": "The columns of U are basis vectors, Uᵀ is the transpose, and I is the identity matrix. The equation means unit-length vectors with zero mutual inner products. It describes the geometric constraint, not the full recurrent update."
       },
       {
         "type": "heading",
@@ -99,7 +99,7 @@ export const researchNotes: FieldNote[] = [
         "type": "table",
         "caption": "Held-out synthetic recall accuracy from the registered filler-gap replication.",
         "headers": [
-          "Arm",
+          "Method",
           "Mean",
           "Minimum"
         ],
@@ -259,7 +259,7 @@ export const researchNotes: FieldNote[] = [
         "type": "table",
         "caption": "Means in the mechanism-discrimination study; distinct from the original replication.",
         "headers": [
-          "Arm",
+          "Method",
           "Accuracy"
         ],
         "rows": [
@@ -366,17 +366,17 @@ export const researchNotes: FieldNote[] = [
         "rows": [
           [
             "Noninferior retracted write",
-            "E2.3b, C−A +0.0287",
+            "Retracted update − geodesic reference: +0.0287",
             "Met"
           ],
           [
-            "Capacity at P=24",
+            "Memory capacity at 24 associations",
             "Four of ten runs completed",
             "Not met"
           ],
           [
             "Cheaper retraction",
-            "E3.1 unresolved; E3.1b accuracy loss",
+            "Cost unresolved; cheaper variant loses accuracy",
             "Not met"
           ],
           [
@@ -393,7 +393,7 @@ export const researchNotes: FieldNote[] = [
       },
       {
         "type": "chart",
-        "title": "E5 program-level stopping gate",
+        "title": "Five-condition scaling decision",
         "caption": "One of five registered scaling conditions met. Not-met conditions include unmeasured or inconclusive outcomes, not five independent falsifications.",
         "panels": [
           {
@@ -562,20 +562,20 @@ export const researchNotes: FieldNote[] = [
         ],
         "rows": [
           [
-            "PHX-00",
+            "Initial study",
             "Composition ceiling at 128 B; fact gains follow direct coverage"
           ],
           [
-            "PHX-01, 128 B",
+            "Packing study, 128 B",
             "Depth-2 rank coding 32.51% vs packed replay 16.39%"
           ],
           [
-            "PHX-01, 512 B",
+            "Packing study, 512 B",
             "Both score 27.05% at depth 8"
           ],
           [
-            "PHXPORT",
-            "Rank replay leads all three teaching arms on both outcomes across 12 comparisons"
+            "Receiver portability study",
+            "Rank replay leads all three teaching methods on both outcomes across 12 comparisons"
           ]
         ]
       },
@@ -769,7 +769,7 @@ export const researchNotes: FieldNote[] = [
         "type": "table",
         "caption": "Reported full-stream time for exact and two-way middle trace variants.",
         "headers": [
-          "Arm",
+          "Method",
           "Median time",
           "False accepts"
         ],
@@ -780,7 +780,7 @@ export const researchNotes: FieldNote[] = [
             "No bypass"
           ],
           [
-            "Two-way middle",
+            "Two-way guarded cache",
             "192.9 ms",
             "97 / 1,272"
           ]
@@ -802,7 +802,7 @@ export const researchNotes: FieldNote[] = [
                 "value": 39.1
               },
               {
-                "label": "Two-way middle",
+                "label": "Two-way guarded cache",
                 "value": 192.9,
                 "highlight": true
               }
@@ -1432,13 +1432,13 @@ export const researchNotes: FieldNote[] = [
         "type": "table",
         "caption": "Proposed fresh acquisition contrast; no outcome-bearing training yet.",
         "headers": [
-          "Arm",
+          "Method",
           "Purpose"
         ],
         "rows": [
           [
-            "Native v6 base",
-            "Common terminal starting checkpoint"
+            "Original compact v6 model",
+            "Shared trained starting model"
           ],
           [
             "Degraded specialist",
@@ -1449,8 +1449,8 @@ export const researchNotes: FieldNote[] = [
             "Control for additional optimization"
           ],
           [
-            "Replay variants",
-            "Compare 25% clean replay vs zero replay in follow-up"
+            "Replay comparisons",
+            "Compare using 25% clean replay data with none in a follow-up"
           ]
         ]
       },

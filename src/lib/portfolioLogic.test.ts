@@ -19,6 +19,7 @@ import {
   getCommandScrollTop,
 } from './portfolioLogic';
 import { projects } from '../data/projects';
+import { projectFlows } from '../data/projectFlows';
 import { fieldNotes } from '../data/notes';
 import {
   researchDisciplines,
@@ -304,5 +305,29 @@ test('research figures have complete coverage, unique numbers and valid zero-bas
         assert.ok(figure.steps.every((step) => step.label.trim() && step.detail.trim()), note.slug);
       }
     }
+  }
+});
+
+
+test('public-facing project and article content explains purpose, evidence and terminology', () => {
+  for (const project of projects) {
+    assert.ok(project.tagline.trim(), project.slug);
+    assert.equal(project.highlights.length, 3, project.slug);
+    assert.ok(project.highlights.every((item) => item.value.trim() && item.label.trim() && item.detail.trim()), project.slug);
+    assert.ok(projectFlows[project.diagramType].length >= 3, project.slug);
+    for (const reference of project.caseStudy.references) {
+      if (reference.url?.startsWith('/notes/')) assert.ok(fieldNotes.some((note) => reference.url === `/notes/${note.slug}`), project.slug);
+      if (reference.url?.startsWith('/work/')) assert.ok(projects.some((item) => reference.url === `/work/${item.slug}`), project.slug);
+    }
+  }
+  for (const note of fieldNotes) {
+    assert.equal(note.keyTakeaways?.length, 3, note.slug);
+    assert.ok(note.terms && note.terms.length >= 3, note.slug);
+    assert.equal(new Set(note.terms?.map((term) => term.term)).size, note.terms?.length, note.slug);
+    assert.ok(note.terms?.every((term) => term.term.trim() && term.definition.trim()), note.slug);
+    const figures = note.blocks.filter((block) => block.type === 'diagram' || block.type === 'chart' || block.type === 'flow');
+    assert.deepEqual(figures.map((figure) => figure.figureNumber), figures.map((_, i) => `FIG. ${note.index.replace('-', '')}.${i + 1}`), note.slug);
+    for (const block of note.blocks) if (block.type === 'math') assert.ok(block.formula.trim() && block.caption?.trim(), note.slug);
+    for (const reference of note.footnotes) if (reference.url) assert.ok(reference.url.startsWith('https://'), note.slug);
   }
 });

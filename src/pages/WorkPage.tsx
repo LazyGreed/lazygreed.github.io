@@ -109,6 +109,7 @@ export function WorkPage() {
                       </Link>
                     </h2>
 
+                    <p className="mt-3 font-serif italic text-xl leading-snug text-[#3548D5]">{project.tagline}</p>
                     <p className="article-prose mt-4 text-base sm:text-lg leading-[1.6] text-[#17191B] max-w-[56ch]">
                       {project.summary}
                     </p>
