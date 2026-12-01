@@ -53,8 +53,8 @@ test('filterProjects returns the full project archive for "all" and filters accu
 test('filterNotes filters notes by category or returns all', () => {
   assert.equal(filterNotes(fieldNotes, 'all').length, fieldNotes.length);
   const agentNotes = filterNotes(fieldNotes, 'Agent Systems');
-  assert.equal(agentNotes.length, 2);
-  assert.deepEqual(agentNotes.map((note) => note.index), ['N-02', 'N-06']);
+  assert.equal(agentNotes.length, 4);
+  assert.deepEqual(agentNotes.map((note) => note.index), ["N-02","N-06","N-18","N-19"]);
   assert.ok(agentNotes.some((note) => note.slug === 'investigating-bounded-communication-between-ai-agents'));
   assert.ok(agentNotes.some((note) => note.slug === 'measuring-agent-coordination-overhead'));
 });
@@ -251,12 +251,12 @@ test('expanded archive has unique identities, complete graph coverage and valid 
   assert.equal(projects.length, new Set(projects.map((p) => p.slug)).size);
   assert.equal(projects.length, new Set(projects.map((p) => p.index)).size);
   assert.deepEqual(projects.flatMap((p) => p.featuredRank ? [p.featuredRank] : []).sort(), [1, 2, 3]);
-  assert.equal(fieldNotes.length, 16);
+  assert.equal(fieldNotes.length, 27);
   assert.equal(fieldNotes.length, new Set(fieldNotes.map((n) => n.slug)).size);
   assert.equal(fieldNotes.length, new Set(fieldNotes.map((n) => n.index)).size);
   for (const project of projects) for (const domain of project.domains) assert.ok(researchEdges.some((edge) => edge.toProjectSlug === project.slug && edge.from === domain));
   for (const note of fieldNotes) for (const slug of note.relatedProjectSlugs) assert.ok(projects.some((p) => p.slug === slug), `${note.slug}: ${slug}`);
-  assert.deepEqual(fieldNotes.map((note) => note.index), Array.from({ length: 16 }, (_, i) => `N-${String(i + 1).padStart(2, '0')}`));
+  assert.deepEqual(fieldNotes.map((note) => note.index), Array.from({ length: 27 }, (_, i) => `N-${String(i + 1).padStart(2, '0')}`));
 });
 
 
@@ -357,7 +357,7 @@ test('every research equation renders semantic MathML rather than unformatted te
     if (/Σ/.test(block.formula)) assert.match(html, /<m(?:under|underover)>/, note.slug);
     if (/²|ᵀ/.test(block.formula)) assert.match(html, /<msup>/, note.slug);
   }
-  assert.equal(count, 17);
+  assert.equal(count, 20);
 });
 
 

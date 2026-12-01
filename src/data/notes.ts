@@ -1,6 +1,7 @@
 import type { FieldNote } from '../types/portfolio';
 import { recentNotes } from './recentNotes';
 import { researchNotes } from './researchNotes';
+import { extendedResearchNotes } from './extendedResearchNotes';
 
 const foundationalNotes: FieldNote[] = [
   {
@@ -1450,4 +1451,5 @@ export const fieldNotes: FieldNote[] = [
   ...foundationalNotes,
   ...recentNotes,
   ...researchNotes,
+  ...extendedResearchNotes,
 ].sort((a, b) => Number(a.index.slice(2)) - Number(b.index.slice(2)));
