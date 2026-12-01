@@ -190,7 +190,7 @@ export function NoteArticlePage() {
                       return (
                         <p
                           key={idx}
-                          className="my-5 text-[17px] sm:text-[18px] leading-[1.7] text-[#17191B]"
+                          className="my-5 text-[17px] sm:text-[18px] leading-[1.7] text-[#17191B] text-left md:text-justify md:hyphens-auto [overflow-wrap:anywhere]"
                         >
                           {block.text}
                         </p>
