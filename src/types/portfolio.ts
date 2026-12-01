@@ -154,7 +154,7 @@ export interface ResearchFlowBlock {
 /** A small, declarative MathML tree. Text leaves are escaped by React. */
 export type MathTag =
   | 'mi' | 'mn' | 'mo' | 'mtext' | 'mrow' | 'mfrac'
-  | 'msub' | 'msup' | 'munder' | 'munderover'
+  | 'msub' | 'msup' | 'munder' | 'munderover' | 'mover'
   | 'mspace' | 'mtable' | 'mtr' | 'mtd';
 
 export type MathExpression = [MathTag, ...(MathExpression | string)[]];

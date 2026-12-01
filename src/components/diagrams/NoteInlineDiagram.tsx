@@ -1,4 +1,5 @@
 import { TechnicalFigure } from '../TechnicalFigure';
+import { InlineMath } from '../MathFormula';
 
 interface NoteInlineDiagramProps {
   kind: 'ocr-pipeline' | 'agent-handoff' | 'memory-recurrence' | 'script-complexity';
@@ -61,22 +62,35 @@ export function NoteInlineDiagram({
       )}
 
       {kind === 'memory-recurrence' && (
-        <svg viewBox="0 0 560 150" className="w-full h-auto" role="img" aria-label="Recurrent predictive memory state feedback loop">
-          <rect x="30" y="54" width="90" height="44" fill="#F7F7F2" stroke="#17191B" />
-          <text x="46" y="80" fill="#17191B" fontSize="11.5" fontFamily="IBM Plex Mono, monospace">x_t Input</text>
-          <line x1="120" y1="76" x2="178" y2="76" stroke="#17191B" strokeWidth="1.2" />
-
-          <rect x="178" y="44" width="136" height="64" fill="#F7F7F2" stroke="#485BFF" strokeWidth="1.4" />
-          <text x="194" y="68" fill="#485BFF" fontSize="10" fontFamily="IBM Plex Mono, monospace">RESIDUAL GATE</text>
-          <text x="194" y="88" fill="#17191B" fontSize="12" fontFamily="IBM Plex Mono, monospace">e_t = x_t - x̂_t</text>
-
-          <line x1="314" y1="76" x2="376" y2="76" stroke="#485BFF" strokeWidth="1.4" />
-          <rect x="376" y="54" width="150" height="44" fill="#F7F7F2" stroke="#17191B" />
-          <text x="392" y="80" fill="#17191B" fontSize="11.5" fontFamily="IBM Plex Mono, monospace">State h_t</text>
-
-          <path d="M 451 54 L 451 22 L 246 22 L 246 44" fill="none" stroke="#656A67" strokeDasharray="3 3" />
-          <text x="302" y="16" fill="#656A67" fontSize="9.5" fontFamily="IBM Plex Mono, monospace">PRIOR STATE f_pred(h_{'{t-1}'})</text>
-        </svg>
+        <div className="memory-figure" role="group" aria-label="Recurrent predictive memory state feedback loop">
+          <div className="memory-flow">
+            <div className="memory-stage">
+              <span className="memory-stage-label">Input</span>
+              <InlineMath expression={['msub', ['mi', 'x'], ['mi', 't']]} formula="x_t" />
+            </div>
+            <span className="memory-arrow" aria-hidden="true">→</span>
+            <div className="memory-stage memory-stage-gate">
+              <span className="memory-stage-label">Prediction residual</span>
+              <InlineMath
+                expression={['mrow', ['msub', ['mi', 'e'], ['mi', 't']], ['mo', '='], ['msub', ['mi', 'x'], ['mi', 't']], ['mo', '−'], ['msub', ['mover', ['mi', 'x'], ['mo', '^']], ['mi', 't']]]}
+                formula="e_t = x_t − predicted x_t"
+              />
+            </div>
+            <span className="memory-arrow" aria-hidden="true">→</span>
+            <div className="memory-stage">
+              <span className="memory-stage-label">Updated state</span>
+              <InlineMath expression={['msub', ['mi', 'h'], ['mi', 't']]} formula="h_t" />
+            </div>
+          </div>
+          <div className="memory-feedback">
+            <span className="memory-feedback-arrow" aria-hidden="true">↶</span>
+            <span className="memory-stage-label">Prediction from previous state</span>
+            <InlineMath
+              expression={['mrow', ['msub', ['mover', ['mi', 'x'], ['mo', '^']], ['mi', 't']], ['mo', '='], ['mi', 'f'], ['mo', '('], ['msub', ['mi', 'h'], ['mrow', ['mi', 't'], ['mo', '−'], ['mn', '1']]], ['mo', ')']]}
+              formula="Predicted x_t = f(h_{t-1})"
+            />
+          </div>
+        </div>
       )}
 
       {kind === 'script-complexity' && (

@@ -91,11 +91,85 @@
   overscroll-behavior-x: contain;
 }
 .math-scroll math {
-  display: block;
+  /* Retain the browser's native block-math layout. */
   width: max-content;
   min-width: min(100%, 12rem);
   margin-inline: auto;
   font-family: math, "Cambria Math", "STIX Two Math", serif;
   font-size: clamp(1.125rem, 2.5vw, 1.5rem);
   font-weight: normal;
+}
+
+/* Formula labels inside figures stay native HTML MathML, not SVG text. */
+.math-inline {
+  font-family: math, "Cambria Math", "STIX Two Math", serif;
+  font-weight: normal;
+  color: currentColor;
+}
+.memory-figure {
+  container-type: inline-size;
+  min-width: 0;
+}
+.memory-flow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.5rem;
+}
+.memory-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  padding: 1rem 0.625rem;
+  border: 1px solid #17191B;
+  background: #F7F7F2;
+  text-align: center;
+}
+.memory-stage-gate {
+  border-color: #485BFF;
+  background: #EFEFE8;
+}
+.memory-stage-label {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: #656A67;
+}
+.memory-stage .math-inline,
+.memory-feedback .math-inline {
+  font-size: 1.25rem;
+}
+.memory-arrow {
+  align-self: center;
+  justify-self: center;
+  transform: rotate(90deg);
+  color: #485BFF;
+  font-size: 1.375rem;
+  line-height: 1;
+}
+.memory-feedback {
+  margin-top: 1rem;
+  padding: 0.75rem 0.5rem;
+  border: 1px dashed #656A67;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  text-align: center;
+}
+.memory-feedback-arrow {
+  color: #485BFF;
+  font-size: 1.5rem;
+}
+@container (min-width: 34rem) {
+  .memory-flow {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.6fr) auto minmax(0, 1fr);
+  }
+  .memory-arrow {
+    transform: none;
+  }
 }

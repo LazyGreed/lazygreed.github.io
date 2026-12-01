@@ -197,8 +197,8 @@ export function ProjectArtwork({
                   stroke={highlight ? cobalt : '#17191B'}
                   strokeWidth={highlight ? 1.5 : 1.1}
                 />
-                <text x={x + 14} y="102" fill={highlight ? cobalt : '#17191B'} fontSize="11.5" fontFamily="IBM Plex Mono, monospace">
-                  S_{step}
+                <text x={x + 29} y="102" textAnchor="middle" fill={highlight ? cobalt : '#17191B'} fontSize="15" fontFamily="math, Cambria Math, serif">
+                  <tspan fontStyle="italic">S</tspan><tspan baselineShift="sub" fontSize="70%">{step}</tspan>
                 </text>
                 <text x={x + 9} y="118" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">
                   State
@@ -206,8 +206,8 @@ export function ProjectArtwork({
 
                 {/* Input stride arrow */}
                 <line x1={x + 29} y1="168" x2={x + 29} y2="132" stroke="#656A67" strokeWidth="1" />
-                <text x={x + 12} y="186" fill="#656A67" fontSize="9.5" fontFamily="IBM Plex Mono, monospace">
-                  c_{step}
+                <text x={x + 29} y="186" textAnchor="middle" fill="#656A67" fontSize="13" fontFamily="math, Cambria Math, serif">
+                  <tspan fontStyle="italic">c</tspan><tspan baselineShift="sub" fontSize="70%">{step}</tspan>
                 </text>
 
                 {/* Read-before-write ring arc */}

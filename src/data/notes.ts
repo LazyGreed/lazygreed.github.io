@@ -859,7 +859,7 @@ const foundationalNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "bpb = −(1/N) Σ log₂ p(b_t | b_<t)",
-        "caption": "N is the number of reference bytes, b_t is the actual next byte, and p(b_t | b_<t) is its probability given previous bytes. The sum averages negative log base-two probabilities; lower bits per byte means better prediction.",
+        "caption": "N is the number of reference bytes. The indexed byte is the actual next byte; its probability is conditioned on all preceding bytes. The sum averages negative log base-two probabilities; lower bits per byte means better prediction.",
         "expression": [
           "mrow",
           [

@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { MathFormula } from '../components/MathFormula';
+import { MathFormula, InlineMath } from '../components/MathFormula';
+import { NoteInlineDiagram } from '../components/diagrams/NoteInlineDiagram';
+import { ProjectArtwork } from '../components/ProjectArtwork';
 import {
   computeLandscapeSelectionState,
   computePmmTrajectory,
@@ -356,4 +358,32 @@ test('every research equation renders semantic MathML rather than unformatted te
     if (/²|ᵀ/.test(block.formula)) assert.match(html, /<msup>/, note.slug);
   }
   assert.equal(count, 17);
+});
+
+
+test('memory figure renders mathematical labels inside the figure itself', () => {
+  const html = renderToStaticMarkup(createElement(NoteInlineDiagram, {
+    kind: 'memory-recurrence',
+    figureNumber: 'FIG. N03.1',
+    caption: 'Conceptual feedback loop',
+  }));
+  assert.match(html, /<figure[\s>]/);
+  assert.equal((html.match(/<math\b/g) ?? []).length, 4);
+  assert.match(html, /<msub><mi>x<\/mi><mi>t<\/mi><\/msub>/);
+  assert.match(html, /<mover[^>]*><mi>x<\/mi><mo>\^<\/mo><\/mover>/);
+  assert.match(html, /<msub><mi>h<\/mi><mrow><mi>t<\/mi><mo>−<\/mo><mn>1<\/mn><\/mrow><\/msub>/);
+  const visualMarkup = html.replace(/<annotation\b[^>]*>[\s\S]*?<\/annotation>/g, '');
+  assert.doesNotMatch(visualMarkup, /(?:x|h|e)_t|h_\{/);
+  assert.doesNotMatch(visualMarkup, /<svg\b/);
+});
+
+test('inline formulas use inline MathML, and PMM SVG labels use real subscripts', () => {
+  const inline = renderToStaticMarkup(createElement(InlineMath, {
+    expression: ['msub', ['mi', 'g'], ['mi', 't']],
+    formula: 'g_t',
+  }));
+  assert.match(inline, /<math[^>]*display="inline"/);
+  const artwork = renderToStaticMarkup(createElement(ProjectArtwork, { type: 'pmm' }));
+  assert.equal((artwork.match(/baseline-shift="sub"/g) ?? []).length, 8);
+  assert.doesNotMatch(artwork, /S_\d|c_\d/);
 });
