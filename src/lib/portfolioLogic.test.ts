@@ -261,3 +261,17 @@ test('keyboard command navigation scrolls the active row into its own viewport',
   assert.equal(getCommandScrollTop(0, 300, 1450, 1510), 1210);
   assert.equal(getCommandScrollTop(200, 100, 230, 450), 230);
 });
+
+
+test('field notes are substantial articles with stable, unique section anchors and references', () => {
+  for (const note of fieldNotes) {
+    const toc = extractTableOfContents(note.blocks);
+    assert.ok(toc.length >= 4, note.slug);
+    assert.equal(new Set(toc.map((entry) => entry.id)).size, toc.length, note.slug);
+    assert.ok(estimateReadingMinutes(note.blocks) >= 3, note.slug);
+    assert.ok(note.footnotes.length >= 1, note.slug);
+    for (const block of note.blocks) if (block.type === 'table') {
+      assert.ok(block.rows.every((row) => row.length === block.headers.length), note.slug);
+    }
+  }
+});
