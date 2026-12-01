@@ -96,6 +96,8 @@ export interface Project {
     | 'eidavyr'
     | 'agyva'
     | 'khmer-decision-lab';
+  tagline: string;
+  highlights: { value: string; label: string; detail: string }[];
   technicalFocus: string[];
   caseStudy: ProjectCaseStudy;
 }
