@@ -80,7 +80,7 @@ export function SiteHeader({ onOpenCommandMenu }: SiteHeaderProps) {
                     className={`relative py-1 text-sm font-medium transition-colors duration-150 whitespace-nowrap shrink-0 ${
                       active
                         ? 'text-[#17191B]'
-                        : 'text-[#737775] hover:text-[#17191B]'
+                        : 'text-[#656A67] hover:text-[#17191B]'
                     }`}
                   >
                     {item.label}
@@ -103,11 +103,11 @@ export function SiteHeader({ onOpenCommandMenu }: SiteHeaderProps) {
                 type="button"
                 onClick={onOpenCommandMenu}
                 aria-label="Open command menu (Control or Command K)"
-                className="hidden md:inline-flex items-center gap-2 border border-[#DCDDD5] bg-[#F7F7F2] px-3 py-1.5 font-mono text-xs text-[#737775] transition-colors duration-150 hover:border-[#17191B] hover:text-[#17191B] whitespace-nowrap shrink-0 cursor-pointer"
+                className="hidden md:inline-flex items-center gap-2 border border-[#DCDDD5] bg-[#F7F7F2] px-3 py-1.5 font-mono text-xs text-[#656A67] transition-colors duration-150 hover:border-[#17191B] hover:text-[#17191B] whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Search className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Jump</span>
-                <kbd className="text-[10px] text-[#737775]">⌘K</kbd>
+                <kbd className="text-xs text-[#656A67]">⌘K</kbd>
               </button>
 
               <button

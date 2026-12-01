@@ -41,10 +41,10 @@ export function HeroStatement() {
           transition={{ duration: 0.45, delay: 0.05, ease: LINE_EASE }}
           className="flex flex-wrap items-center justify-between gap-4 border-b border-[#DCDDD5] pb-4"
         >
-          <p className="font-mono text-[11px] sm:text-xs tracking-[0.12em] text-[#737775] uppercase">
-            INDEPENDENT ENGINEERING / AI RESEARCH / 2026
+          <p className="font-mono text-xs sm:text-xs tracking-[0.12em] text-[#656A67] uppercase">
+            MACHINE LEARNING ENGINEER / AI RESEARCH / 2026
           </p>
-          <nav aria-label="Homepage section index" className="hidden sm:flex items-center gap-5 font-mono text-[11px] text-[#737775]">
+          <nav aria-label="Homepage section index" className="hidden lg:flex flex-wrap items-center gap-4 font-mono text-xs text-[#656A67]">
             <a href="#selected-work" className="hover:text-[#485BFF] transition-colors">01 Work</a>
             <a href="#research-landscape" className="hover:text-[#485BFF] transition-colors">02 Landscape</a>
             <a href="#field-notes" className="hover:text-[#485BFF] transition-colors">03 Notes</a>
@@ -55,7 +55,7 @@ export function HeroStatement() {
         {/* Monumental Statement + Negative Space Diagram */}
         <div className="mt-10 md:mt-14 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 lg:items-end gap-8">
           <div className="lg:col-span-8">
-            <h1 className="font-sans font-bold tracking-[-0.045em] text-[#17191B] text-[clamp(3.15rem,8.4vw,8.1rem)] leading-[0.91] select-text">
+            <h1 className="font-sans font-bold tracking-[-0.045em] text-[#17191B] text-[clamp(2.5rem,8.4vw,8.1rem)] leading-[0.91] select-text">
               <span className="block overflow-hidden pb-[0.06em]">
                 <motion.span
                   className="block"
@@ -113,13 +113,14 @@ export function HeroStatement() {
           className="mt-10 md:mt-14 grid grid-cols-1 gap-6 md:grid-cols-12 md:items-end"
         >
           <p className="md:col-span-7 lg:col-span-6 text-base sm:text-lg md:text-[19px] leading-[1.6] text-[#17191B] max-w-[60ch]">
-            Exploring intelligent systems, language technologies, and experimental software through research and engineering.
+            Machine learning engineer building efficient models, Khmer language technologies, document intelligence, and AI-agent systems. Research grounded in experiments, not promises.
           </p>
 
-          <div className="md:col-span-5 lg:col-span-6 flex md:justify-end">
+          <div className="md:col-span-5 lg:col-span-6 flex flex-wrap items-center gap-x-5 gap-y-3 md:justify-end">
+            <a href="#field-notes" className="inline-flex min-h-[44px] items-center font-mono text-xs uppercase text-[#17191B] underline decoration-[#485BFF] underline-offset-4 hover:text-[#485BFF]">Research notes</a>
             <a
               href="#selected-work"
-              className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#737775] transition-colors hover:text-[#485BFF]"
+              className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#656A67] transition-colors hover:text-[#485BFF]"
             >
               <span>Selected Work</span>
               <ArrowDown

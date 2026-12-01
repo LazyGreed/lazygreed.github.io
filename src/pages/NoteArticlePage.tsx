@@ -36,14 +36,14 @@ function CodeBlock({
   return (
     <figure className="my-8 border border-[#DCDDD5] bg-[#EFEFE8]/55">
       <div className="flex items-center justify-between border-b border-[#DCDDD5] px-4 py-2">
-        <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#737775]">
+        <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#656A67]">
           {language}
         </span>
         <button
           type="button"
           onClick={handleCopy}
           aria-label="Copy code snippet"
-          className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#737775] hover:text-[#17191B] cursor-pointer"
+          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#656A67] hover:text-[#17191B] cursor-pointer"
         >
           {copied ? (
             <>
@@ -62,7 +62,7 @@ function CodeBlock({
         <code>{code}</code>
       </pre>
       {caption && (
-        <figcaption className="border-t border-[#DCDDD5] px-4 py-2.5 font-serif italic text-xs text-[#737775]">
+        <figcaption className="border-t border-[#DCDDD5] px-4 py-2.5 font-serif italic text-xs text-[#656A67]">
           {caption}
         </figcaption>
       )}
@@ -105,13 +105,13 @@ export function NoteArticlePage() {
           <div className="border-b border-[#DCDDD5] pb-5 flex flex-wrap items-center justify-between gap-4">
             <Link
               to="/notes"
-              className="inline-flex items-center gap-2 font-mono text-xs text-[#737775] hover:text-[#485BFF] transition-colors"
+              className="inline-flex items-center gap-2 font-mono text-xs text-[#656A67] hover:text-[#485BFF] transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back to Field Notes</span>
             </Link>
 
-            <div className="flex items-center gap-3 font-mono text-xs text-[#737775] tabular-nums">
+            <div className="flex flex-wrap items-center gap-3 font-mono text-xs text-[#656A67] tabular-nums">
               <span>{note.index}</span>
               <span aria-hidden="true">·</span>
               <span>{note.dateLabel || note.statusNote}</span>
@@ -128,7 +128,7 @@ export function NoteArticlePage() {
             <h1 className="editorial-headline mt-4 max-w-[18ch] font-sans text-4xl font-bold tracking-[-0.035em] text-[#17191B] sm:text-5xl lg:text-6xl leading-[1.0]">
               {note.title}
             </h1>
-            <p className="mt-6 max-w-[65ch] text-lg sm:text-xl leading-[1.6] text-[#737775]">
+            <p className="mt-6 max-w-[65ch] text-lg sm:text-xl leading-[1.6] text-[#656A67]">
               {note.summary}
             </p>
           </header>
@@ -139,7 +139,7 @@ export function NoteArticlePage() {
               <div className="lg:sticky lg:top-24 space-y-8">
                 {toc.length > 0 && (
                   <nav aria-label="Article table of contents" className="border-t border-[#DCDDD5] pt-4">
-                    <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#737775] mb-3">
+                    <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67] mb-3">
                       Contents
                     </span>
                     <ul className="space-y-2">
@@ -147,7 +147,7 @@ export function NoteArticlePage() {
                         <li key={entry.id}>
                           <a
                             href={`#${entry.id}`}
-                            className={`block text-xs leading-snug text-[#737775] hover:text-[#485BFF] transition-colors ${
+                            className={`block text-xs leading-snug text-[#656A67] hover:text-[#485BFF] transition-colors ${
                               entry.level === 3 ? 'pl-3' : ''
                             }`}
                           >
@@ -161,7 +161,7 @@ export function NoteArticlePage() {
 
                 {relatedProjects.length > 0 && (
                   <div className="border-t border-[#DCDDD5] pt-4">
-                    <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#737775] mb-3">
+                    <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67] mb-3">
                       Connected Work
                     </span>
                     <ul className="space-y-2.5">
@@ -172,7 +172,7 @@ export function NoteArticlePage() {
                             className="group inline-flex items-center gap-1.5 font-sans text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
                           >
                             <span>{proj.title}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5 text-[#737775] group-hover:text-[#485BFF]" aria-hidden="true" />
+                            <ArrowUpRight className="h-3.5 w-3.5 text-[#656A67] group-hover:text-[#485BFF]" aria-hidden="true" />
                           </Link>
                         </li>
                       ))}
@@ -253,7 +253,7 @@ export function NoteArticlePage() {
                             {block.formula}
                           </div>
                           {block.caption && (
-                            <figcaption className="mt-2 font-serif italic text-xs text-[#737775]">
+                            <figcaption className="mt-2 font-serif italic text-xs text-[#656A67]">
                               {block.caption}
                             </figcaption>
                           )}
@@ -279,7 +279,7 @@ export function NoteArticlePage() {
                                 {block.headers.map((h) => (
                                   <th
                                     key={h}
-                                    className="px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.06em] text-[#737775]"
+                                    className="px-4 py-2.5 font-mono text-xs uppercase tracking-[0.06em] text-[#656A67]"
                                   >
                                     {h}
                                   </th>
@@ -302,7 +302,7 @@ export function NoteArticlePage() {
                             </tbody>
                           </table>
                           {block.caption && (
-                            <figcaption className="border-t border-[#DCDDD5] px-4 py-2.5 font-serif italic text-xs text-[#737775]">
+                            <figcaption className="border-t border-[#DCDDD5] px-4 py-2.5 font-serif italic text-xs text-[#656A67]">
                               {block.caption}
                             </figcaption>
                           )}
@@ -324,14 +324,14 @@ export function NoteArticlePage() {
                 {/* Footnotes */}
                 {note.footnotes.length > 0 && (
                   <section className="mt-14 border-t border-[#DCDDD5] pt-6">
-                    <h2 className="font-mono text-xs uppercase tracking-[0.1em] text-[#737775]">
+                    <h2 className="font-mono text-xs uppercase tracking-[0.1em] text-[#656A67]">
                       Notes &amp; References
                     </h2>
                     <ol className="mt-4 space-y-2.5">
                       {note.footnotes.map((fn) => (
                         <li
                           key={fn.id}
-                          className="flex items-baseline gap-3 text-sm leading-relaxed text-[#737775]"
+                          className="flex items-baseline gap-3 text-sm leading-relaxed text-[#656A67]"
                         >
                           <span className="font-mono text-xs text-[#485BFF]">[{fn.id}]</span>
                           <span>{fn.text}</span>

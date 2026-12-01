@@ -48,13 +48,13 @@ export function CaseStudyPage() {
           <div className="border-b border-[#DCDDD5] pb-5 flex flex-wrap items-center justify-between gap-4">
             <Link
               to="/work"
-              className="inline-flex items-center gap-2 font-mono text-xs text-[#737775] hover:text-[#485BFF] transition-colors"
+              className="inline-flex items-center gap-2 font-mono text-xs text-[#656A67] hover:text-[#485BFF] transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Back to Work Archive</span>
             </Link>
 
-            <span className="font-mono text-xs text-[#737775]">
+            <span className="font-mono text-xs text-[#656A67]">
               CASE STUDY {project.index} / {project.statusLabel.toUpperCase()}
             </span>
           </div>
@@ -72,7 +72,7 @@ export function CaseStudyPage() {
             </p>
 
             <div className="mt-8 flex flex-wrap items-center justify-between gap-6">
-              <div className="flex flex-wrap gap-x-4 gap-y-2 font-mono text-xs text-[#737775]">
+              <div className="flex flex-wrap gap-x-4 gap-y-2 font-mono text-xs text-[#656A67]">
                 {project.technicalFocus.map((focus, i) => (
                   <span key={focus}>
                     {focus}
@@ -102,11 +102,9 @@ export function CaseStudyPage() {
             {project.diagramType === 'fintech-ocr' && <FintechOcrDiagram />}
             {project.diagramType === 'murmur' && <MurmurDiagram />}
             {project.diagramType === 'pmm' && <PmmDiagram />}
-            {(project.diagramType === 'ocr-foundry' ||
-              project.diagramType === 'albert' ||
-              project.diagramType === 'kanade' ||
-              project.diagramType === 'khmer-asr' ||
-              project.diagramType === 'khmer-tts') && (
+            {(project.diagramType !== 'fintech-ocr' &&
+              project.diagramType !== 'murmur' &&
+              project.diagramType !== 'pmm') && (
               <ProjectArchitectureDiagram
                 kind={project.diagramType}
                 projectTitle={project.title}
@@ -121,21 +119,21 @@ export function CaseStudyPage() {
                 aria-label="Case study sections"
                 className="sticky top-24 border-t border-[#DCDDD5] pt-4 space-y-2.5"
               >
-                <span className="block font-mono text-[11px] uppercase tracking-[0.1em] text-[#737775] mb-3">
+                <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67] mb-3">
                   Sections
                 </span>
                 {sections.map((sec) => (
                   <a
                     key={sec.id}
                     href={`#${sec.id}`}
-                    className="block font-mono text-xs text-[#737775] hover:text-[#485BFF] transition-colors"
+                    className="block font-mono text-xs text-[#656A67] hover:text-[#485BFF] transition-colors"
                   >
                     {sec.num} · {sec.title}
                   </a>
                 ))}
                 <a
                   href="#references"
-                  className="block font-mono text-xs text-[#737775] hover:text-[#485BFF] transition-colors"
+                  className="block font-mono text-xs text-[#656A67] hover:text-[#485BFF] transition-colors"
                 >
                   10 · References
                 </a>
@@ -163,14 +161,14 @@ export function CaseStudyPage() {
 
                       {sec.id === 'implementation' && caseStudy.codeExcerpt && (
                         <figure className="mt-6 border border-[#DCDDD5] bg-[#EFEFE8]/55">
-                          <div className="flex items-center justify-between border-b border-[#DCDDD5] px-4 py-2 font-mono text-[11px] text-[#737775]">
+                          <div className="flex items-center justify-between border-b border-[#DCDDD5] px-4 py-2 font-mono text-xs text-[#656A67]">
                             <span>EXCERPT · {caseStudy.codeExcerpt.language.toUpperCase()}</span>
                             <span>CONCEPTUAL INTERFACE</span>
                           </div>
                           <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#17191B]">
                             <code>{caseStudy.codeExcerpt.code}</code>
                           </pre>
-                          <figcaption className="border-t border-[#DCDDD5] px-4 py-2.5 font-serif italic text-xs text-[#737775]">
+                          <figcaption className="border-t border-[#DCDDD5] px-4 py-2.5 font-serif italic text-xs text-[#656A67]">
                             {caseStudy.codeExcerpt.caption}
                           </figcaption>
                         </figure>
@@ -221,7 +219,7 @@ export function CaseStudyPage() {
                               </span>
                             )}
                             {ref.note && (
-                              <span className="mt-0.5 block font-mono text-xs text-[#737775]">
+                              <span className="mt-0.5 block font-mono text-xs text-[#656A67]">
                                 {ref.note}
                               </span>
                             )}
@@ -243,7 +241,7 @@ export function CaseStudyPage() {
             <div>
               {prevProject && (
                 <Link to={`/work/${prevProject.slug}`} className="group block">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#737775]">
+                  <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#656A67]">
                     ← Previous Project
                   </span>
                   <span className="mt-1.5 block font-sans text-xl font-semibold text-[#17191B] group-hover:text-[#485BFF] transition-colors">
@@ -255,7 +253,7 @@ export function CaseStudyPage() {
             <div className="sm:text-right">
               {nextProject && (
                 <Link to={`/work/${nextProject.slug}`} className="group block">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#737775]">
+                  <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#656A67]">
                     Next Project →
                   </span>
                   <span className="mt-1.5 block font-sans text-xl font-semibold text-[#17191B] group-hover:text-[#485BFF] transition-colors">

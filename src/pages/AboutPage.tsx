@@ -9,7 +9,7 @@ export function AboutPage() {
     <>
       <SeoHead
         title="About"
-        description="Background, research interests, engineering practice, and contact details."
+        description="Machine learning engineering, research interests, evidence-led principles, and contact details."
         path="/about"
       />
 
@@ -17,8 +17,8 @@ export function AboutPage() {
         <EditorialContainer>
           {/* Monumental Intro */}
           <header className="border-b border-[#DCDDD5] pb-12 md:pb-16">
-            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#737775]">
-              04 / ABOUT &amp; PRACTICE
+            <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#656A67]">
+              04 / ABOUT &amp; RESEARCH
             </p>
             <h1 className="editorial-headline mt-5 max-w-[16ch] font-sans text-4xl font-bold tracking-[-0.04em] text-[#17191B] sm:text-6xl lg:text-7xl leading-[0.96]">
               {aboutData.headline}
@@ -32,7 +32,7 @@ export function AboutPage() {
           <section className="py-14 md:py-20 border-b border-[#DCDDD5]">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#737775]">
+                <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#656A67]">
                   What I Explore
                 </h2>
                 <p className="mt-3 font-serif italic text-2xl text-[#17191B]">
@@ -49,7 +49,7 @@ export function AboutPage() {
                     <h3 className="mt-2 font-sans text-lg font-semibold text-[#17191B]">
                       {area.title}
                     </h3>
-                    <p className="mt-2 text-sm sm:text-base leading-[1.6] text-[#737775]">
+                    <p className="mt-2 text-sm sm:text-base leading-[1.6] text-[#656A67]">
                       {area.description}
                     </p>
                   </div>
@@ -62,10 +62,10 @@ export function AboutPage() {
           <section id="background" className="scroll-mt-24 py-14 md:py-20 border-b border-[#DCDDD5]">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#737775]">
+                <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#656A67]">
                   Background &amp; Experience
                 </h2>
-                <p className="mt-3 text-sm leading-[1.6] text-[#737775]">
+                <p className="mt-3 text-sm leading-[1.6] text-[#656A67]">
                   {aboutData.backgroundIntro}
                 </p>
                 {/*<a
@@ -82,7 +82,7 @@ export function AboutPage() {
               <div className="lg:col-span-8 divide-y divide-[#DCDDD5] border-t border-b border-[#DCDDD5]">
                 {aboutData.experience.map((entry) => (
                   <div key={entry.title} className="py-6 grid grid-cols-1 gap-3 sm:grid-cols-12">
-                    <div className="sm:col-span-3 font-mono text-xs text-[#737775]">
+                    <div className="sm:col-span-3 font-mono text-xs text-[#656A67]">
                       {entry.period}
                     </div>
                     <div className="sm:col-span-9">
@@ -92,7 +92,7 @@ export function AboutPage() {
                       <p className="mt-0.5 font-mono text-xs text-[#485BFF]">
                         {entry.context}
                       </p>
-                      <p className="mt-2.5 text-sm sm:text-base leading-[1.6] text-[#737775]">
+                      <p className="mt-2.5 text-sm sm:text-base leading-[1.6] text-[#656A67]">
                         {entry.summary}
                       </p>
                     </div>
@@ -106,21 +106,21 @@ export function AboutPage() {
           <section className="py-14 md:py-20 border-b border-[#DCDDD5]">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#737775]">
-                  Tools &amp; Practice
+                <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#656A67]">
+                  Research Principles
                 </h2>
-                <p className="mt-3 text-sm leading-[1.6] text-[#737775]">
-                  Core languages, modeling primitives, and systems layers used in day-to-day research and engineering.
+                <p className="mt-3 text-sm leading-[1.6] text-[#656A67]">
+                  How I decide what to build, what to measure, and when a result is strong enough to ship.
                 </p>
               </div>
 
-              <div className="lg:col-span-8 grid grid-cols-1 gap-8 sm:grid-cols-3">
-                {aboutData.practiceGroups.map((group) => (
+              <div className="lg:col-span-8 grid grid-cols-1 gap-8 md:grid-cols-3">
+                {aboutData.researchPrinciples.map((group) => (
                   <div key={group.label} className="border-t border-[#DCDDD5] pt-4">
                     <h3 className="font-mono text-xs uppercase tracking-[0.08em] text-[#17191B]">
                       {group.label}
                     </h3>
-                    <ul className="mt-3 space-y-2 text-sm text-[#737775]">
+                    <ul className="mt-3 space-y-2 text-sm text-[#656A67]">
                       {group.items.map((item) => (
                         <li key={item}>{item}</li>
                       ))}
@@ -135,7 +135,7 @@ export function AboutPage() {
           <section className="pt-14 md:pt-20">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
-                <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#737775]">
+                <h2 className="font-mono text-xs uppercase tracking-[0.12em] text-[#656A67]">
                   Direct Channels
                 </h2>
               </div>

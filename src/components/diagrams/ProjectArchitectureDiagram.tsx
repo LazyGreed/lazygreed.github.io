@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { TechnicalFigure } from '../TechnicalFigure';
+import { projectFlows } from '../../data/projectFlows';
 
 interface ComponentNode {
   id: string;
@@ -9,9 +10,10 @@ interface ComponentNode {
 }
 
 const ARCHITECTURE_NODES: Record<
-  'ocr-foundry' | 'albert' | 'kanade' | 'khmer-asr' | 'khmer-tts',
+  'ocr-foundry' | 'albert' | 'kanade' | 'khmer-asr' | 'khmer-tts' | keyof typeof projectFlows,
   ComponentNode[]
 > = {
+  ...projectFlows,
   'ocr-foundry': [
     {
       id: 'synth',
@@ -124,7 +126,7 @@ const ARCHITECTURE_NODES: Record<
 };
 
 interface ProjectArchitectureDiagramProps {
-  kind: 'ocr-foundry' | 'albert' | 'kanade' | 'khmer-asr' | 'khmer-tts';
+  kind: 'ocr-foundry' | 'albert' | 'kanade' | 'khmer-asr' | 'khmer-tts' | keyof typeof projectFlows;
   projectTitle: string;
 }
 
@@ -158,8 +160,8 @@ export function ProjectArchitectureDiagram({
               }`}
             >
               <span
-                className={`block font-mono text-[10px] uppercase tracking-[0.08em] ${
-                  active ? 'text-[#F7F7F2]/80' : 'text-[#737775]'
+                className={`block font-mono text-xs uppercase tracking-[0.08em] ${
+                  active ? 'text-[#F7F7F2]/80' : 'text-[#656A67]'
                 }`}
               >
                 {node.role}
@@ -173,7 +175,7 @@ export function ProjectArchitectureDiagram({
       </div>
 
       <div className="mt-4 border border-[#DCDDD5] bg-[#EFEFE8]/50 p-4">
-        <span className="font-mono text-[10px] uppercase tracking-[0.08em] text-[#485BFF]">
+        <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#3548D5]">
           Module Boundary · {selected.role}
         </span>
         <p className="mt-2 text-sm leading-[1.6] text-[#17191B]">

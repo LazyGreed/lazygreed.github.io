@@ -75,7 +75,7 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
     >
       <div className="w-full max-w-xl border border-[#17191B] bg-[#F7F7F2]">
         <div className="flex items-center gap-3 border-b border-[#DCDDD5] px-4 py-3">
-          <Search className="h-4 w-4 text-[#737775] shrink-0" aria-hidden="true" />
+          <Search className="h-4 w-4 text-[#656A67] shrink-0" aria-hidden="true" />
           <label htmlFor="command-menu-input" className="sr-only">
             Search pages, projects, and field notes
           </label>
@@ -86,13 +86,13 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Jump to page, project, or field note..."
-            className="w-full bg-transparent text-sm text-[#17191B] placeholder:text-[#737775] focus:outline-none"
+            className="w-full bg-transparent text-sm text-[#17191B] placeholder:text-[#656A67] focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close command menu"
-            className="inline-flex h-8 w-8 items-center justify-center text-[#737775] hover:text-[#17191B] cursor-pointer"
+            className="inline-flex h-8 w-8 items-center justify-center text-[#656A67] hover:text-[#17191B] cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -100,7 +100,7 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
 
         <div className="max-h-[55vh] overflow-y-auto divide-y divide-[#DCDDD5]">
           {results.length === 0 ? (
-            <div className="px-4 py-8 text-center font-mono text-xs text-[#737775]">
+            <div className="px-4 py-8 text-center font-mono text-xs text-[#656A67]">
               No matching pages, projects, or notes for “{query}”.
             </div>
           ) : (
@@ -121,20 +121,20 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-[11px] uppercase tracking-[0.08em] text-[#485BFF]">
+                      <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#485BFF]">
                         {item.group}
                       </span>
                       <span className="text-sm font-medium text-[#17191B] truncate">
                         {item.label}
                       </span>
                     </div>
-                    <div className="mt-0.5 font-mono text-xs text-[#737775] truncate">
+                    <div className="mt-0.5 font-mono text-xs text-[#656A67] truncate">
                       {item.meta}
                     </div>
                   </div>
                   <ArrowRight
                     className={`h-4 w-4 shrink-0 transition-transform ${
-                      active ? 'translate-x-0.5 text-[#485BFF]' : 'text-[#737775]'
+                      active ? 'translate-x-0.5 text-[#485BFF]' : 'text-[#656A67]'
                     }`}
                     aria-hidden="true"
                   />
@@ -144,7 +144,7 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
           )}
         </div>
 
-        <div className="flex items-center justify-between border-t border-[#DCDDD5] px-4 py-2 font-mono text-[11px] text-[#737775]">
+        <div className="flex items-center justify-between border-t border-[#DCDDD5] px-4 py-2 font-mono text-xs text-[#656A67]">
           <span>↑↓ Navigate · Enter Open · Esc Close</span>
           <span className="tabular-nums">{results.length} entries</span>
         </div>
