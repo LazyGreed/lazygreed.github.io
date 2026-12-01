@@ -136,7 +136,7 @@ export const fieldNotes: FieldNote[] = [
     footnotes: [
       {
         id: '1',
-        text: 'Related work: Murmur's bounded-handoff research and Quintet (https://github.com/LazyGreed/quintet).',
+        text: "Related work: Murmur's bounded-handoff research and Quintet (https://github.com/LazyGreed/quintet).",
       },
     ],
   },
