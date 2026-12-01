@@ -1,5 +1,6 @@
 import type { FieldNote } from '../types/portfolio';
 import { recentNotes } from './recentNotes';
+import { researchNotes } from './researchNotes';
 
 const foundationalNotes: FieldNote[] = [
   {
@@ -561,4 +562,4 @@ const foundationalNotes: FieldNote[] = [
   }
 ];
 
-export const fieldNotes: FieldNote[] = [...recentNotes, ...foundationalNotes];
+export const fieldNotes: FieldNote[] = [recentNotes[0], ...researchNotes, ...recentNotes.slice(1), ...foundationalNotes];

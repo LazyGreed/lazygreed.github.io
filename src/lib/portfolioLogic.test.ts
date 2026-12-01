@@ -244,7 +244,7 @@ test('expanded archive has unique identities, complete graph coverage and valid 
   assert.equal(projects.length, new Set(projects.map((p) => p.slug)).size);
   assert.equal(projects.length, new Set(projects.map((p) => p.index)).size);
   assert.deepEqual(projects.flatMap((p) => p.featuredRank ? [p.featuredRank] : []).sort(), [1, 2, 3]);
-  assert.equal(fieldNotes.length, 9);
+  assert.equal(fieldNotes.length, 16);
   assert.equal(fieldNotes.length, new Set(fieldNotes.map((n) => n.slug)).size);
   assert.equal(fieldNotes.length, new Set(fieldNotes.map((n) => n.index)).size);
   for (const project of projects) for (const domain of project.domains) assert.ok(researchEdges.some((edge) => edge.toProjectSlug === project.slug && edge.from === domain));
