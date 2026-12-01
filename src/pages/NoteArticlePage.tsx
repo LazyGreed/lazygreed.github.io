@@ -11,6 +11,7 @@ import { SeoHead } from '../components/SeoHead';
 import { EditorialContainer } from '../components/EditorialContainer';
 import { NoteInlineDiagram } from '../components/diagrams/NoteInlineDiagram';
 import { ResearchChartFigure, ResearchFlowFigure } from '../components/diagrams/ResearchNoteFigure';
+import { MathFormula } from '../components/MathFormula';
 import { NotFoundPage } from './NotFoundPage';
 
 function CodeBlock({
@@ -276,11 +277,9 @@ export function NoteArticlePage() {
 
                     case 'math':
                       return (
-                        <figure key={idx} className="my-8 border border-[#DCDDD5] bg-[#EFEFE8]/55 p-5 sm:p-7">
+                        <figure key={idx} className="my-8 min-w-0 border border-[#DCDDD5] bg-[#EFEFE8]/55 p-5 sm:p-7">
                           <p className="mb-4 font-mono text-xs uppercase tracking-[0.08em] text-[#3548D5]">Mathematical explanation</p>
-                          <div className="font-sans text-lg sm:text-xl leading-relaxed font-medium tabular-nums text-[#17191B] [overflow-wrap:anywhere]">
-                            {block.formula}
-                          </div>
+                          <MathFormula expression={block.expression} formula={block.formula} />
                           {block.caption && (
                             <figcaption className="article-prose mt-4 text-sm leading-relaxed text-[#656A67]">
                               {block.caption}

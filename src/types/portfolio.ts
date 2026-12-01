@@ -151,6 +151,14 @@ export interface ResearchFlowBlock {
   steps: { label: string; detail: string }[];
 }
 
+/** A small, declarative MathML tree. Text leaves are escaped by React. */
+export type MathTag =
+  | 'mi' | 'mn' | 'mo' | 'mtext' | 'mrow' | 'mfrac'
+  | 'msub' | 'msup' | 'munder' | 'munderover'
+  | 'mspace' | 'mtable' | 'mtr' | 'mtd';
+
+export type MathExpression = [MathTag, ...(MathExpression | string)[]];
+
 export type NoteBlock =
   | ResearchChartBlock
   | ResearchFlowBlock
@@ -158,7 +166,7 @@ export type NoteBlock =
   | { type: 'heading'; level: 2 | 3; id: string; text: string }
   | { type: 'list'; ordered?: boolean; items: string[] }
   | { type: 'code'; language: string; caption?: string; code: string }
-  | { type: 'math'; formula: string; caption?: string }
+  | { type: 'math'; formula: string; expression: MathExpression; caption?: string }
   | { type: 'pullquote'; quote: string; attribution?: string }
   | { type: 'table'; caption?: string; headers: string[]; rows: string[][] }
   | {

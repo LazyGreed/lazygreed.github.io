@@ -155,7 +155,61 @@ export const recentNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "Layout gain = (0.5316 − 0.2899) × 100 = 24.17 pp",
-        "caption": "Percentage points measure the absolute difference between fractional scores, not a relative percentage increase."
+        "caption": "Percentage points measure the absolute difference between fractional scores, not a relative percentage increase.",
+        "expression": [
+          "mrow",
+          [
+            "mtext",
+            "Layout gain"
+          ],
+          [
+            "mo",
+            "="
+          ],
+          [
+            "mrow",
+            [
+              "mo",
+              "("
+            ],
+            [
+              "mn",
+              "0.5316"
+            ],
+            [
+              "mo",
+              "−"
+            ],
+            [
+              "mn",
+              "0.2899"
+            ],
+            [
+              "mo",
+              ")"
+            ]
+          ],
+          [
+            "mo",
+            "×"
+          ],
+          [
+            "mn",
+            "100"
+          ],
+          [
+            "mo",
+            "="
+          ],
+          [
+            "mn",
+            "24.17"
+          ],
+          [
+            "mtext",
+            " pp"
+          ]
+        ]
       },
       {
         "type": "paragraph",
@@ -228,7 +282,104 @@ export const recentNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "IoU(A, B) = area(A ∩ B) / area(A ∪ B)",
-        "caption": "A is a predicted region and B is its reference region. An IoU of 1 means identical areas; 0 means no overlap."
+        "caption": "A is a predicted region and B is its reference region. An IoU of 1 means identical areas; 0 means no overlap.",
+        "expression": [
+          "mrow",
+          [
+            "mi",
+            "IoU"
+          ],
+          [
+            "mrow",
+            [
+              "mo",
+              "("
+            ],
+            [
+              "mi",
+              "A"
+            ],
+            [
+              "mo",
+              ","
+            ],
+            [
+              "mi",
+              "B"
+            ],
+            [
+              "mo",
+              ")"
+            ]
+          ],
+          [
+            "mo",
+            "="
+          ],
+          [
+            "mfrac",
+            [
+              "mrow",
+              [
+                "mi",
+                "area"
+              ],
+              [
+                "mrow",
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "A"
+                ],
+                [
+                  "mo",
+                  "∩"
+                ],
+                [
+                  "mi",
+                  "B"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ]
+            ],
+            [
+              "mrow",
+              [
+                "mi",
+                "area"
+              ],
+              [
+                "mrow",
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "A"
+                ],
+                [
+                  "mo",
+                  "∪"
+                ],
+                [
+                  "mi",
+                  "B"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ]
+            ]
+          ]
+        ]
       },
       {
         "type": "paragraph",
@@ -332,7 +483,41 @@ export const recentNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "Speed ratio = 422.4 / 16.5 ≈ 25.6×",
-        "caption": "Ratio derived from rounded published timing values; the report quotes approximately 25.5× using its recorded measurements."
+        "caption": "Ratio derived from rounded published timing values; the report quotes approximately 25.5× using its recorded measurements.",
+        "expression": [
+          "mrow",
+          [
+            "mtext",
+            "Speed ratio"
+          ],
+          [
+            "mo",
+            "="
+          ],
+          [
+            "mfrac",
+            [
+              "mn",
+              "422.4"
+            ],
+            [
+              "mn",
+              "16.5"
+            ]
+          ],
+          [
+            "mo",
+            "≈"
+          ],
+          [
+            "mn",
+            "25.6"
+          ],
+          [
+            "mo",
+            "×"
+          ]
+        ]
       },
       {
         "type": "paragraph",
@@ -646,7 +831,44 @@ export const recentNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "Reduction in coordinator calls = (28.50 − 11.00) / 28.50 ≈ 61.4%",
-        "caption": "Relative reduction in the replayed coordinator-facing calls, not total tokens, end-to-end latency or billed cost."
+        "caption": "Relative reduction in the replayed coordinator-facing calls, not total tokens, end-to-end latency or billed cost.",
+        "expression": [
+          "mrow",
+          [
+            "mfrac",
+            [
+              "mrow",
+              [
+                "mn",
+                "28.50"
+              ],
+              [
+                "mo",
+                "−"
+              ],
+              [
+                "mn",
+                "11.00"
+              ]
+            ],
+            [
+              "mn",
+              "28.50"
+            ]
+          ],
+          [
+            "mo",
+            "≈"
+          ],
+          [
+            "mn",
+            "61.4"
+          ],
+          [
+            "mo",
+            "%"
+          ]
+        ]
       },
       {
         "type": "table",
@@ -966,7 +1188,129 @@ export const recentNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "T₂(T₁(x)) = A₂ A₁ x + A₂ b₁ + b₂",
-        "caption": "T₁ and T₂ are two affine transformations of input x. Each has a matrix A and an offset b. Applying the second after the first multiplies the matrices and also transforms the first offset, so the order generally matters."
+        "caption": "T₁ and T₂ are two affine transformations of input x. Each has a matrix A and an offset b. Applying the second after the first multiplies the matrices and also transforms the first offset, so the order generally matters.",
+        "expression": [
+          "mrow",
+          [
+            "msub",
+            [
+              "mi",
+              "T"
+            ],
+            [
+              "mn",
+              "2"
+            ]
+          ],
+          [
+            "mrow",
+            [
+              "mo",
+              "("
+            ],
+            [
+              "msub",
+              [
+                "mi",
+                "T"
+              ],
+              [
+                "mn",
+                "1"
+              ]
+            ],
+            [
+              "mrow",
+              [
+                "mo",
+                "("
+              ],
+              [
+                "mi",
+                "x"
+              ],
+              [
+                "mo",
+                ")"
+              ]
+            ],
+            [
+              "mo",
+              ")"
+            ]
+          ],
+          [
+            "mo",
+            "="
+          ],
+          [
+            "msub",
+            [
+              "mi",
+              "A"
+            ],
+            [
+              "mn",
+              "2"
+            ]
+          ],
+          [
+            "msub",
+            [
+              "mi",
+              "A"
+            ],
+            [
+              "mn",
+              "1"
+            ]
+          ],
+          [
+            "mi",
+            "x"
+          ],
+          [
+            "mo",
+            "+"
+          ],
+          [
+            "msub",
+            [
+              "mi",
+              "A"
+            ],
+            [
+              "mn",
+              "2"
+            ]
+          ],
+          [
+            "msub",
+            [
+              "mi",
+              "b"
+            ],
+            [
+              "mn",
+              "1"
+            ]
+          ],
+          [
+            "mo",
+            "+"
+          ],
+          [
+            "msub",
+            [
+              "mi",
+              "b"
+            ],
+            [
+              "mn",
+              "2"
+            ]
+          ]
+        ]
       },
       {
         "type": "heading",

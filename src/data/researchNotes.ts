@@ -35,7 +35,33 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "UᵀU = I",
-        "caption": "The columns of U are basis vectors, Uᵀ is the transpose, and I is the identity matrix. The equation means unit-length vectors with zero mutual inner products. It describes the geometric constraint, not the full recurrent update."
+        "caption": "The columns of U are basis vectors, Uᵀ is the transpose, and I is the identity matrix. The equation means unit-length vectors with zero mutual inner products. It describes the geometric constraint, not the full recurrent update.",
+        "expression": [
+          "mrow",
+          [
+            "msup",
+            [
+              "mi",
+              "U"
+            ],
+            [
+              "mi",
+              "T"
+            ]
+          ],
+          [
+            "mi",
+            "U"
+          ],
+          [
+            "mo",
+            "="
+          ],
+          [
+            "mi",
+            "I"
+          ]
+        ]
       },
       {
         "type": "heading",
@@ -89,7 +115,29 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "Recall accuracy = correct retrieved values / graded queries",
-        "caption": "Each query asks for a value associated with a key. Accuracy measures retrieval on the held-out synthetic condition, not open-ended language understanding."
+        "caption": "Each query asks for a value associated with a key. Accuracy measures retrieval on the held-out synthetic condition, not open-ended language understanding.",
+        "expression": [
+          "mrow",
+          [
+            "mtext",
+            "Recall accuracy"
+          ],
+          [
+            "mo",
+            "="
+          ],
+          [
+            "mfrac",
+            [
+              "mtext",
+              "correct retrieved values"
+            ],
+            [
+              "mtext",
+              "graded queries"
+            ]
+          ]
+        ]
       },
       {
         "type": "paragraph",
@@ -353,7 +401,29 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "Passed scaling conditions = 1 / 5",
-        "caption": "A program-level resource decision: conditions that were unmeasured or inconclusive are not the same as demonstrated failures."
+        "caption": "A program-level resource decision: conditions that were unmeasured or inconclusive are not the same as demonstrated failures.",
+        "expression": [
+          "mrow",
+          [
+            "mtext",
+            "Passed scaling conditions"
+          ],
+          [
+            "mo",
+            "="
+          ],
+          [
+            "mfrac",
+            [
+              "mn",
+              "1"
+            ],
+            [
+              "mn",
+              "5"
+            ]
+          ]
+        ]
       },
       {
         "type": "table",
@@ -621,7 +691,144 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "D_KL(P ∥ Q) = Σₓ P(x) log₂(P(x) / Q(x)) ≥ 0",
-        "caption": "For discrete distributions, KL measures the discrepancy between reference P and prediction Q. A requested improvement larger than the baseline's nonnegative loss cannot be attained."
+        "caption": "For discrete distributions, KL measures the discrepancy between reference P and prediction Q. A requested improvement larger than the baseline's nonnegative loss cannot be attained.",
+        "expression": [
+          "mrow",
+          [
+            "msub",
+            [
+              "mi",
+              "D"
+            ],
+            [
+              "mi",
+              "KL"
+            ]
+          ],
+          [
+            "mrow",
+            [
+              "mo",
+              "("
+            ],
+            [
+              "mi",
+              "P"
+            ],
+            [
+              "mo",
+              "∥"
+            ],
+            [
+              "mi",
+              "Q"
+            ],
+            [
+              "mo",
+              ")"
+            ]
+          ],
+          [
+            "mo",
+            "="
+          ],
+          [
+            "munder",
+            [
+              "mo",
+              "∑"
+            ],
+            [
+              "mi",
+              "x"
+            ]
+          ],
+          [
+            "mi",
+            "P"
+          ],
+          [
+            "mrow",
+            [
+              "mo",
+              "("
+            ],
+            [
+              "mi",
+              "x"
+            ],
+            [
+              "mo",
+              ")"
+            ]
+          ],
+          [
+            "msub",
+            [
+              "mi",
+              "log"
+            ],
+            [
+              "mn",
+              "2"
+            ]
+          ],
+          [
+            "mfrac",
+            [
+              "mrow",
+              [
+                "mi",
+                "P"
+              ],
+              [
+                "mrow",
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "x"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ]
+            ],
+            [
+              "mrow",
+              [
+                "mi",
+                "Q"
+              ],
+              [
+                "mrow",
+                [
+                  "mo",
+                  "("
+                ],
+                [
+                  "mi",
+                  "x"
+                ],
+                [
+                  "mo",
+                  ")"
+                ]
+              ]
+            ]
+          ],
+          [
+            "mo",
+            "≥"
+          ],
+          [
+            "mn",
+            "0"
+          ]
+        ]
       },
       {
         "type": "heading",
@@ -841,7 +1048,29 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "Density = correctly recovered facts / allocated bytes",
-        "caption": "Count all allocated storage, including tables, model weights and unused reserved capacity. The result depends on the stated recovery tolerance and workload."
+        "caption": "Count all allocated storage, including tables, model weights and unused reserved capacity. The result depends on the stated recovery tolerance and workload.",
+        "expression": [
+          "mrow",
+          [
+            "mtext",
+            "Density"
+          ],
+          [
+            "mo",
+            "="
+          ],
+          [
+            "mfrac",
+            [
+              "mtext",
+              "correctly recovered facts"
+            ],
+            [
+              "mtext",
+              "allocated bytes"
+            ]
+          ]
+        ]
       },
       {
         "type": "paragraph",
@@ -990,7 +1219,66 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "F1 = 2 × precision × recall / (precision + recall)",
-        "caption": "Macro F1 averages the score separately across classes. This avoids treating performance on the most common class as the only measure of quality."
+        "caption": "Macro F1 averages the score separately across classes. This avoids treating performance on the most common class as the only measure of quality.",
+        "expression": [
+          "mrow",
+          [
+            "msub",
+            [
+              "mi",
+              "F"
+            ],
+            [
+              "mn",
+              "1"
+            ]
+          ],
+          [
+            "mo",
+            "="
+          ],
+          [
+            "mfrac",
+            [
+              "mrow",
+              [
+                "mn",
+                "2"
+              ],
+              [
+                "mo",
+                "×"
+              ],
+              [
+                "mtext",
+                "precision"
+              ],
+              [
+                "mo",
+                "×"
+              ],
+              [
+                "mtext",
+                "recall"
+              ]
+            ],
+            [
+              "mrow",
+              [
+                "mtext",
+                "precision"
+              ],
+              [
+                "mo",
+                "+"
+              ],
+              [
+                "mtext",
+                "recall"
+              ]
+            ]
+          ]
+        ]
       },
       {
         "type": "paragraph",
@@ -1279,7 +1567,29 @@ export const researchNotes: FieldNote[] = [
       {
         "type": "math",
         "formula": "Decoder overhead = candidate median latency / normalized greedy median latency",
-        "caption": "The old development grid required a ratio of at most 1.25. Faster decoding does not by itself establish better transcription."
+        "caption": "The old development grid required a ratio of at most 1.25. Faster decoding does not by itself establish better transcription.",
+        "expression": [
+          "mrow",
+          [
+            "mtext",
+            "Decoder overhead"
+          ],
+          [
+            "mo",
+            "="
+          ],
+          [
+            "mfrac",
+            [
+              "mtext",
+              "candidate median latency"
+            ],
+            [
+              "mtext",
+              "normalized greedy median latency"
+            ]
+          ]
+        ]
       },
       {
         "type": "flow",

@@ -78,3 +78,24 @@
 @media (min-width: 1024px) {
   .article-prose { text-align: justify; text-justify: inter-word; hyphens: auto; text-align-last: start; }
 }
+
+/* Native MathML display: center typeset equations; scroll only the equation on narrow screens. */
+.math-scroll {
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding-block: 0.75rem;
+  padding-inline: 0.125rem;
+  text-align: center;
+  color: #17191B;
+  overscroll-behavior-x: contain;
+}
+.math-scroll math {
+  display: block;
+  width: max-content;
+  min-width: min(100%, 12rem);
+  margin-inline: auto;
+  font-family: math, "Cambria Math", "STIX Two Math", serif;
+  font-size: clamp(1.125rem, 2.5vw, 1.5rem);
+  font-weight: normal;
+}

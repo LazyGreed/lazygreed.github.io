@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { MathFormula } from '../components/MathFormula';
 import {
   computeLandscapeSelectionState,
   computePmmTrajectory,
@@ -331,4 +334,26 @@ test('public-facing project and article content explains purpose, evidence and t
     for (const block of note.blocks) if (block.type === 'math') assert.ok(block.formula.trim() && block.caption?.trim(), note.slug);
     for (const reference of note.footnotes) if (reference.url) assert.ok(reference.url.startsWith('https://'), note.slug);
   }
+});
+
+
+test('every research equation renders semantic MathML rather than unformatted text', () => {
+  let count = 0;
+  for (const note of fieldNotes) for (const block of note.blocks) {
+    if (block.type !== 'math') continue;
+    count += 1;
+    const html = renderToStaticMarkup(createElement(MathFormula, {
+      expression: block.expression,
+      formula: block.formula,
+    }));
+    assert.match(html, /<math[^>]*display="block"/, note.slug);
+    assert.match(html, /<semantics>/, note.slug);
+    assert.match(html, /<annotation encoding="text\/plain">/, note.slug);
+    assert.match(html, /<(?:mrow|mtable)>/, note.slug);
+    assert.doesNotMatch(html, /\[object Object\]/, note.slug);
+    if (/\/|floor/.test(block.formula)) assert.match(html, /<mfrac>/, note.slug);
+    if (/Σ/.test(block.formula)) assert.match(html, /<m(?:under|underover)>/, note.slug);
+    if (/²|ᵀ/.test(block.formula)) assert.match(html, /<msup>/, note.slug);
+  }
+  assert.equal(count, 17);
 });
