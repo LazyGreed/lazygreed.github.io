@@ -1,6 +1,5 @@
 import type { FieldNote } from '../types/portfolio';
 
-/** Additional research and engineering articles; restricted evidence requires publication clearance. */
 export const extendedResearchNotes: FieldNote[] = [
   {
     "slug": "glyphfold-color-preserving-ocr",

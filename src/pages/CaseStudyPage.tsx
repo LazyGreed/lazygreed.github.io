@@ -58,7 +58,6 @@ export function CaseStudyPage() {
 
       <article className="pt-10 pb-20 md:pt-16 md:pb-28">
         <EditorialContainer>
-          {/* Breadcrumb */}
           <div className="border-b border-[#DCDDD5] pb-5 flex flex-wrap items-center justify-between gap-4">
             <Link
               to="/work"
@@ -73,7 +72,6 @@ export function CaseStudyPage() {
             </span>
           </div>
 
-          {/* Case Study Header */}
           <header className="mt-10 md:mt-14 border-b border-[#DCDDD5] pb-12">
             <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#485BFF]">
               {project.category}
@@ -111,7 +109,7 @@ export function CaseStudyPage() {
                 <a
                   href={project.repositoryUrl}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 border border-[#17191B] px-4 py-2 font-mono text-xs text-[#17191B] hover:border-[#485BFF] hover:text-[#485BFF] transition-colors whitespace-nowrap shrink-0"
                 >
                   <span>{project.repositoryNote || 'View Repository'}</span>
@@ -121,12 +119,10 @@ export function CaseStudyPage() {
             </div>
           </header>
 
-          {/* Interactive Technical Diagram */}
           <div className="mt-12">
             <ProjectArchitectureDiagram key={project.slug} kind={project.diagramType} projectTitle={project.title} />
           </div>
 
-          {/* 10-Section Case Study Grid with Sticky Side Index */}
           <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12">
             <aside className="hidden lg:block lg:col-span-3">
               <nav
@@ -149,7 +145,7 @@ export function CaseStudyPage() {
                   href="#references"
                   className="block font-mono text-xs text-[#656A67] hover:text-[#485BFF] transition-colors"
                 >
-                  10 · Explore further
+                  10 · Sources &amp; links
                 </a>
               </nav>
             </aside>
@@ -194,13 +190,12 @@ export function CaseStudyPage() {
                 </section>
               ))}
 
-              {/* 10. References & Repository */}
               <section id="references" className="scroll-mt-24 border-t border-[#DCDDD5] pt-6">
                 <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
                   <div className="xl:col-span-4">
                     <span className="font-mono text-xs text-[#485BFF]">10</span>
                     <h2 className="mt-1 font-sans text-xl font-semibold tracking-[-0.02em] text-[#17191B]">
-                      Explore further
+                      Sources &amp; links
                     </h2>
                   </div>
                   <div className="xl:col-span-8">
@@ -222,7 +217,7 @@ export function CaseStudyPage() {
                                 <a
                                   href={ref.url}
                                   target="_blank"
-                                  rel="noreferrer"
+                                  rel="noopener noreferrer"
                                   className="group inline-flex items-center gap-1.5 font-sans text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
                                 >
                                   <span>{ref.label}</span>
@@ -266,7 +261,6 @@ export function CaseStudyPage() {
             </section>
           )}
 
-          {/* Next / Previous Project Navigation */}
           <nav
             aria-label="Adjacent case studies"
             className="mt-20 border-t border-[#DCDDD5] pt-8 grid grid-cols-1 gap-6 sm:grid-cols-2"

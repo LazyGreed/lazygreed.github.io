@@ -23,10 +23,8 @@ export function HomePage() {
     <>
       <SeoHead path="/" />
 
-      {/* Section 01 — Monumental Hero */}
       <HeroStatement />
 
-      {/* Section 02 — Selected Work (Asymmetric Editorial Showcase) */}
       <section id="selected-work" className="scroll-mt-20 py-16 md:py-28">
         <EditorialContainer>
           <SectionHeading
@@ -35,7 +33,6 @@ export function HomePage() {
             actionTo="/work"
           />
 
-          {/* Featured #1: FinTech OCR (Dominant asymmetric feature block) */}
           <article
             onMouseEnter={() => setHoveredSlug(fintechOcr.slug)}
             onMouseLeave={() => setHoveredSlug(null)}
@@ -94,9 +91,7 @@ export function HomePage() {
             </Link>
           </article>
 
-          {/* Featured #2 & #3: FTC-Struct & Quintet (Uniform, horizontally aligned pair) */}
           <div className="mt-12 md:mt-14 grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-10 lg:items-stretch">
-            {/* Second featured project */}
             <article
               onMouseEnter={() => setHoveredSlug(featuredSecond.slug)}
               onMouseLeave={() => setHoveredSlug(null)}
@@ -143,7 +138,6 @@ export function HomePage() {
               </Link>
             </article>
 
-            {/* Third featured project */}
             <article
               onMouseEnter={() => setHoveredSlug(featuredThird.slug)}
               onMouseLeave={() => setHoveredSlug(null)}
@@ -191,8 +185,8 @@ export function HomePage() {
           </div>
           <div className="mt-12 md:mt-16 border-t border-[#DCDDD5] pt-6">
             <div className="flex flex-wrap items-baseline justify-between gap-4">
-              <h3 className="font-sans text-2xl font-bold tracking-[-0.025em] text-[#17191B]">Explore all the systems.</h3>
-              <Link to="/work" className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs text-[#17191B] underline decoration-[#485BFF] underline-offset-4 hover:text-[#485BFF]">Explore the full archive <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
+              <h3 className="font-sans text-2xl font-bold tracking-[-0.025em] text-[#17191B]">All systems in the archive.</h3>
+              <Link to="/work" className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs text-[#17191B] underline decoration-[#485BFF] underline-offset-4 hover:text-[#485BFF]">Browse all projects <ArrowUpRight className="h-4 w-4" aria-hidden="true" /></Link>
             </div>
             <div className="mt-4 grid grid-cols-1 gap-x-8 md:grid-cols-2">
               {projects.filter((project) => !project.featuredRank).map((project) => (
@@ -211,7 +205,6 @@ export function HomePage() {
         </EditorialContainer>
       </section>
 
-      {/* Section 03 — Research Landscape */}
       <section id="research-landscape" className="scroll-mt-20 py-16 md:py-28 border-t border-[#DCDDD5]">
         <EditorialContainer>
           <SectionHeading label="02 / RESEARCH LANDSCAPE" />
@@ -220,7 +213,7 @@ export function HomePage() {
               Where ideas become systems.
             </h3>
             <p className="article-prose lg:col-span-6 text-base leading-[1.6] text-[#656A67] max-w-[60ch]">
-              Explore how my projects connect: reading documents, learning and memory, speech, AI agents and the systems that make these ideas usable. Select a topic or a project to discover its purpose.
+              Trace how my projects connect across document reading, memory, speech, AI agents, and local systems. Select a topic or project to inspect its role.
             </p>
           </div>
 
@@ -228,7 +221,6 @@ export function HomePage() {
         </EditorialContainer>
       </section>
 
-      {/* Section 04 — Selected Notes */}
       <section id="field-notes" className="scroll-mt-20 py-16 md:py-28 border-t border-[#DCDDD5]">
         <EditorialContainer>
           <SectionHeading
@@ -275,7 +267,6 @@ export function HomePage() {
         </EditorialContainer>
       </section>
 
-      {/* Section 05 — About Preview */}
       <section
         id="about-preview"
         className="scroll-mt-20 py-14 md:py-20 border-t border-[#DCDDD5]"

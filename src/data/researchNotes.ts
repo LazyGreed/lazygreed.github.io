@@ -1,6 +1,5 @@
 import type { FieldNote } from '../types/portfolio';
 
-// Curated internal research articles; external publication requires clearance.
 export const researchNotes: FieldNote[] = [
   {
     "slug": "ggf-filler-separated-recall",

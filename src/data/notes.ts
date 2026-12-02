@@ -465,8 +465,8 @@ const foundationalNotes: FieldNote[] = [
           [
             "Hard cases, code only, best of three",
             "10/12",
-            "—",
-            "—"
+            "N/A",
+            "N/A"
           ]
         ]
       },

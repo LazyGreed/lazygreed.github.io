@@ -30,7 +30,6 @@ export function SiteHeader({ onOpenCommandMenu }: SiteHeaderProps) {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Close mobile menu when route changes
   useEffect(() => {
     setMobileOpen(false);
   }, [location.pathname]);
@@ -57,7 +56,6 @@ export function SiteHeader({ onOpenCommandMenu }: SiteHeaderProps) {
               scrolled ? 'py-3' : 'py-4 md:py-5'
             }`}
           >
-            {/* Zone 1: Single-line typographic wordmark */}
             <Link
               to="/"
               className="font-sans text-sm font-semibold tracking-[-0.02em] text-[#17191B] transition-colors duration-150 hover:text-[#485BFF] whitespace-nowrap shrink-0"
@@ -65,7 +63,6 @@ export function SiteHeader({ onOpenCommandMenu }: SiteHeaderProps) {
               {siteConfig.wordmark}
             </Link>
 
-            {/* Zone 2: Desktop primary navigation */}
             <nav
               aria-label="Primary navigation"
               className="hidden md:flex items-center gap-7"
@@ -97,7 +94,6 @@ export function SiteHeader({ onOpenCommandMenu }: SiteHeaderProps) {
               })}
             </nav>
 
-            {/* Zone 3: Single primary utility trigger (Command Jump on desktop / Menu on mobile) */}
             <div className="flex items-center gap-2 shrink-0">
               <button
                 type="button"

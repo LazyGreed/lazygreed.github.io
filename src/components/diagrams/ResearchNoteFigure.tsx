@@ -110,7 +110,7 @@ function Step({ step, index, emphasized = false }: {
 }) {
   return (
     <div className={`min-w-0 h-full border p-3 sm:p-4 ${emphasized ? 'border-[#485BFF] bg-[#485BFF]/5' : 'border-[#DCDDD5] bg-[#EFEFE8]/55'}`}>
-      <span aria-hidden="true" className="font-mono text-xs font-medium text-[#485BFF]">{String(index + 1).padStart(2, '0')}</span>
+      <span aria-hidden="true" className="font-mono text-xs font-medium text-[#3548D5]">{String(index + 1).padStart(2, '0')}</span>
       <div className="mt-1 font-sans text-sm font-semibold text-[#17191B] [overflow-wrap:anywhere]">{step.label}</div>
       <p className="mt-1.5 text-xs leading-relaxed text-[#656A67] [overflow-wrap:anywhere]">{step.detail}</p>
     </div>

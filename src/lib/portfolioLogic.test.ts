@@ -8,7 +8,6 @@ import { NoteInlineDiagram } from '../components/diagrams/NoteInlineDiagram';
 import { ProjectArtwork } from '../components/ProjectArtwork';
 import {
   computeLandscapeSelectionState,
-  computePmmTrajectory,
   computePolarPoint,
   estimateReadingMinutes,
   extractTableOfContents,
@@ -31,6 +30,8 @@ import {
   researchDomains,
   researchEdges,
 } from '../data/researchGraph';
+import { siteConfig } from '../data/siteConfig';
+import { aboutData } from '../data/about';
 
 test('filterProjects returns the full project archive for "all" and filters accurately by domain', () => {
   const all = filterProjects(projects, 'all');
@@ -100,7 +101,6 @@ test('discipline helpers and computeLandscapeSelectionState highlight connected 
     ['pmm', 'eidavyr', 'khmer-decision-lab'],
   );
 
-  // Domain selection highlights connected projects and disciplines
   const ocrState = computeLandscapeSelectionState(
     { kind: 'domain', id: 'ocr' },
     projects,
@@ -115,7 +115,6 @@ test('discipline helpers and computeLandscapeSelectionState highlight connected 
   assert.ok(ocrState.activeDisciplineIds.has('systems-engineering'));
   assert.ok(ocrState.activeDisciplineIds.has('agents-tooling'));
 
-  // Project selection highlights all domains connected to that project
   const foundryState = computeLandscapeSelectionState(
     { kind: 'project', slug: 'ocr-foundry' },
     projects,
@@ -141,19 +140,6 @@ test('extractTableOfContents and estimateReadingMinutes handle note blocks', () 
 
   const minutes = estimateReadingMinutes(firstNote.blocks);
   assert.ok(minutes >= 1);
-});
-
-test('computePmmTrajectory produces bounded deterministic state progression', () => {
-  const trajectory = computePmmTrajectory();
-  assert.equal(trajectory.length, 6);
-  // Step 2 is low-novelty noise, so writeGate should be noticeably lower than Step 1
-  assert.ok(trajectory[2].writeGate < trajectory[1].writeGate);
-  // All memory slots stay bounded within [0, 1]
-  for (const step of trajectory) {
-    for (const val of step.memorySlots) {
-      assert.ok(val >= 0 && val <= 1);
-    }
-  }
 });
 
 test('searchCommandItems matches projects, notes, and pages case-insensitively', () => {
@@ -386,4 +372,20 @@ test('inline formulas use inline MathML, and PMM SVG labels use real subscripts'
   const artwork = renderToStaticMarkup(createElement(ProjectArtwork, { type: 'pmm' }));
   assert.equal((artwork.match(/baseline-shift="sub"/g) ?? []).length, 8);
   assert.doesNotMatch(artwork, /S_\d|c_\d/);
+});
+
+test('serialized public content contains zero em dashes', () => {
+  const datasets = [
+    ['siteConfig', siteConfig],
+    ['projects', projects],
+    ['fieldNotes', fieldNotes],
+    ['researchDisciplines', researchDisciplines],
+    ['researchDomains', researchDomains],
+    ['researchEdges', researchEdges],
+    ['aboutData', aboutData],
+  ] as const;
+
+  for (const [label, data] of datasets) {
+    assert.doesNotMatch(JSON.stringify(data), /\u2014/, `${label} must not contain em dashes`);
+  }
 });

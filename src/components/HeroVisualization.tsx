@@ -35,6 +35,7 @@ function describeClockwiseArc(
 export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
   const prefersReducedMotion = useReducedMotion();
   const [activeId, setActiveId] = useState<ResearchStageId>('question');
+  const [focusedId, setFocusedId] = useState<ResearchStageId | null>(null);
   const [smooth, setSmooth] = useState({ x: 0, y: 0 });
   const targetRef = useRef(pointerOffset);
   const currentRef = useRef({ x: 0, y: 0 });
@@ -82,7 +83,7 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
 
   const nodePositions = LOOP_STAGES.map((stage) => {
     const pos = computePolarPoint(CENTER_X, CENTER_Y, LOOP_RADIUS, stage.angleDeg!);
-    // Label placement offset radially outward so labels sit cleanly outside the circle
+    // Offset labels radially outward so they clear the loop circle.
     const labelPos = computePolarPoint(CENTER_X, CENTER_Y, LOOP_RADIUS + 26, stage.angleDeg!);
     const isRight = Math.cos((stage.angleDeg! * Math.PI) / 180) > 0.25;
     const isLeft = Math.cos((stage.angleDeg! * Math.PI) / 180) < -0.25;
@@ -120,7 +121,6 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
       className="w-full max-w-[460px] select-none"
     >
       <div className="border border-[#DCDDD5] bg-[#F7F7F2]">
-        {/* Top diagram caption bar */}
         <div className="flex items-center justify-between border-b border-[#DCDDD5] px-3.5 py-2">
           <span className="font-mono text-xs tracking-[0.1em] text-[#656A67] uppercase">
             RESEARCH PROCESS / ITERATION 01
@@ -130,7 +130,6 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
           </span>
         </div>
 
-        {/* Minimalist Scientific Loop Diagram */}
         <div className="p-2 sm:p-3">
           <svg
             viewBox="0 0 460 330"
@@ -163,7 +162,6 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
               </marker>
             </defs>
 
-            {/* Subtle background geometric construction lines & guides */}
             <g transform={`translate(${guideShiftX}, ${guideShiftY})`} pointerEvents="none">
               <line
                 x1="44"
@@ -200,7 +198,6 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
               />
             </g>
 
-            {/* Radial spokes from central INSIGHT to each stage */}
             <g pointerEvents="none">
               {nodePositions.map(({ stage, pos }) => {
                 const isSpokeActive =
@@ -221,7 +218,6 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
                 );
               })}
 
-              {/* Iterative clockwise arcs between the 5 stages */}
               {LOOP_STAGES.map((stage, idx) => {
                 const nextStage = LOOP_STAGES[(idx + 1) % LOOP_STAGES.length];
                 const startAngle = stage.angleDeg! + 13;
@@ -252,7 +248,6 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
               })}
             </g>
 
-            {/* Central INSIGHT node */}
             <g
               transform={`translate(${CENTER_X}, ${CENTER_Y})`}
               role="button"
@@ -262,11 +257,18 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
               aria-label={`INSIGHT: ${INSIGHT_STAGE.description}`}
               onClick={() => setActiveId('insight')}
               onMouseEnter={() => setActiveId('insight')}
-              onFocus={() => setActiveId('insight')}
+              onFocus={() => {
+                setActiveId('insight');
+                setFocusedId('insight');
+              }}
+              onBlur={() => setFocusedId(null)}
               onKeyDown={(e) => handleStageKeyDown(e, 'insight')}
-              className="cursor-pointer focus:outline-none"
+              className="cursor-pointer"
             >
               <circle r="30" fill="#F7F7F2" fillOpacity="0" />
+              {focusedId === 'insight' && (
+                <circle r="31" fill="none" stroke="#485BFF" strokeWidth="2" pointerEvents="none" />
+              )}
               <circle
                 r="27"
                 fill="#F7F7F2"
@@ -287,9 +289,9 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
               </text>
             </g>
 
-            {/* Five iterative stage nodes */}
             {nodePositions.map(({ stage, pos, labelPos, textAnchor }) => {
               const isActive = activeId === stage.id;
+              const isFocused = focusedId === stage.id;
               const isTop = stage.id === 'question';
               const labelY = isTop ? labelPos.y + 4 : labelPos.y + 3;
 
@@ -303,14 +305,28 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
                   aria-label={`${stage.step} ${stage.label}: ${stage.description}`}
                   onClick={() => setActiveId(stage.id)}
                   onMouseEnter={() => setActiveId(stage.id)}
-                  onFocus={() => setActiveId(stage.id)}
+                  onFocus={() => {
+                    setActiveId(stage.id);
+                    setFocusedId(stage.id);
+                  }}
+                  onBlur={() => setFocusedId(null)}
                   onKeyDown={(e) => handleStageKeyDown(e, stage.id)}
-                  className="cursor-pointer focus:outline-none"
+                  className="cursor-pointer"
                 >
-                  {/* Generous invisible touch/pointer hit target */}
                   <circle cx={pos.x} cy={pos.y} r="24" fill="#F7F7F2" fillOpacity="0" />
 
-                  {/* Outer active focus ring */}
+                  {isFocused && (
+                    <circle
+                      cx={pos.x}
+                      cy={pos.y}
+                      r="13"
+                      fill="none"
+                      stroke="#485BFF"
+                      strokeWidth="2"
+                      pointerEvents="none"
+                    />
+                  )}
+
                   {isActive && (
                     <circle
                       cx={pos.x}
@@ -323,7 +339,6 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
                     />
                   )}
 
-                  {/* Node point */}
                   <circle
                     cx={pos.x}
                     cy={pos.y}
@@ -334,7 +349,6 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
                     style={{ transition: 'fill 180ms ease, stroke 180ms ease' }}
                   />
 
-                  {/* Stage label */}
                   <text
                     x={labelPos.x}
                     y={labelY}
@@ -354,7 +368,6 @@ export function HeroVisualization({ pointerOffset }: HeroVisualizationProps) {
           </svg>
         </div>
 
-        {/* Fixed-height concise explanation readout (zero layout shift) */}
         <div
           aria-live="polite"
           className="border-t border-[#DCDDD5] px-3.5 py-2.5 min-h-[58px] flex flex-col justify-center"

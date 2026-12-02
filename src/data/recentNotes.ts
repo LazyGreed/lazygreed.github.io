@@ -1776,7 +1776,7 @@ export const recentNotes: FieldNote[] = [
     "blocks": [
       {
         "type": "paragraph",
-        "text": "Suppose you upload a scanned form, wait for processing and receive text that contains a few mistakes. You need to know whether the job completed, find the wrong words, correct them and download an output that preserves your work. None of those needs is fully captured by a model's recognition score. I built document-AI tooling around this complete journey: FinTech OCR performs machine-learning recognition and structure analysis, while KhmerOCR Portal provides the browser-facing workflow. The connection between them turns a research model into an inspectable engineering system."
+        "text": "Suppose you upload a scanned form, wait for processing and receive text that contains a few mistakes. You need to know whether the job completed, find the wrong words, correct them and download an output that preserves your work. None of those needs is fully captured by a model's recognition score. I built document-AI tooling around this complete workflow: FinTech OCR performs machine-learning recognition and structure analysis, while KhmerOCR Portal provides the browser-facing workflow. The connection between them turns a research model into an inspectable engineering system."
       },
       {
         "type": "heading",

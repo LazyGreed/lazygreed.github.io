@@ -24,9 +24,7 @@ export function ProjectArtwork({
           fill="none"
           aria-hidden="true"
         >
-          {/* Document sheet frame */}
           <rect x="24" y="20" width="380" height="280" fill="#F7F7F2" stroke="#DCDDD5" strokeWidth="1.2" />
-          {/* Header block bounding box */}
           <rect
             x="48"
             y="44"
@@ -43,7 +41,6 @@ export function ProjectArtwork({
             text region
           </text>
 
-          {/* Stacked Khmer glyph envelope illustration */}
           <rect x="48" y="96" width="318" height="58" stroke={accent} strokeWidth="1" strokeOpacity="0.65" />
           <line x1="48" y1="114" x2="366" y2="114" stroke="#DCDDD5" strokeWidth="1" strokeDasharray="2 3" />
           <line x1="48" y1="138" x2="366" y2="138" stroke="#DCDDD5" strokeWidth="1" strokeDasharray="2 3" />
@@ -54,7 +51,6 @@ export function ProjectArtwork({
             320PX /8 CTC STRIDE · SAFETENSORS / ONNX
           </text>
 
-          {/* Layout & table blocks */}
           <rect x="48" y="186" width="150" height="86" stroke="#DCDDD5" strokeWidth="1" />
           <rect x="214" y="186" width="152" height="86" stroke="#DCDDD5" strokeWidth="1" />
           <line x1="60" y1="210" x2="180" y2="210" stroke="#17191B" strokeOpacity="0.25" strokeWidth="4" />
@@ -66,7 +62,6 @@ export function ProjectArtwork({
           <line x1="226" y1="226" x2="332" y2="226" stroke="#17191B" strokeOpacity="0.18" strokeWidth="4" />
           <text x="226" y="262" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">SLANet / XY-cut</text>
 
-          {/* Reading order connection vector */}
           <path
             d="M 198 225 L 214 225"
             stroke={cobalt}
@@ -77,7 +72,6 @@ export function ProjectArtwork({
           <circle cx="222" cy="194" r="7" fill={cobalt} />
           <text x="219" y="198" fill="#F7F7F2" fontSize="9" fontFamily="IBM Plex Mono, monospace">2</text>
 
-          {/* Right side pipeline stack */}
           <g transform="translate(432, 34)">
             <rect x="0" y="0" width="184" height="44" fill="#F7F7F2" stroke="#DCDDD5" />
             <text x="12" y="18" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">01 · PAGE IMAGE</text>
@@ -107,7 +101,6 @@ export function ProjectArtwork({
     case 'ocr-foundry':
       return (
         <svg viewBox="0 0 360 180" className={`w-full h-auto ${className}`} fill="none" aria-hidden="true">
-          {/* Synthetic crop block */}
           <rect x="16" y="32" width="96" height="116" fill="#F7F7F2" stroke="#17191B" strokeWidth="1.1" />
           <text x="24" y="50" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">RENDER TEXT</text>
           <rect x="24" y="62" width="80" height="36" fill="#EFEFE8" stroke={cobalt} strokeDasharray="3 2" />
@@ -115,10 +108,8 @@ export function ProjectArtwork({
           <text x="24" y="116" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">preserve glyphs</text>
           <text x="24" y="132" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">reference text</text>
 
-          {/* Wire */}
           <line x1="112" y1="90" x2="130" y2="90" stroke={cobalt} strokeWidth="1.25" />
 
-          {/* Augmentation & provenance */}
           <rect x="130" y="32" width="102" height="116" fill="#F7F7F2" stroke={cobalt} strokeWidth="1.25" />
           <text x="138" y="50" fill={cobalt} fontSize="8" fontFamily="IBM Plex Mono, monospace">28 TRANSFORMS</text>
           <line x1="138" y1="58" x2="224" y2="58" stroke="#DCDDD5" />
@@ -127,10 +118,8 @@ export function ProjectArtwork({
           <text x="138" y="114" fill="#17191B" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">images + labels</text>
           <text x="138" y="132" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">source record</text>
 
-          {/* Wire */}
           <line x1="232" y1="90" x2="250" y2="90" stroke={cobalt} strokeWidth="1.25" />
 
-          {/* Offline eval */}
           <rect x="250" y="32" width="94" height="116" fill="#F7F7F2" stroke="#17191B" strokeWidth="1.1" />
           <text x="258" y="50" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">EVALUATE</text>
           <rect x="258" y="66" width="78" height="22" fill="#EFEFE8" stroke="#DCDDD5" />
@@ -144,7 +133,6 @@ export function ProjectArtwork({
     case 'murmur':
       return (
         <svg viewBox="0 0 420 220" className={`w-full h-auto ${className}`} fill="none" aria-hidden="true">
-          {/* Debugger node */}
           <rect x="18" y="36" width="128" height="122" fill="#F7F7F2" stroke="#17191B" strokeWidth="1.2" />
           <text x="28" y="56" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">BUG + EVIDENCE</text>
           <text x="28" y="76" fill="#17191B" fontSize="13.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">Diagnoser</text>
@@ -153,14 +141,12 @@ export function ProjectArtwork({
           <text x="28" y="126" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">limited evidence</text>
           <text x="28" y="144" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">validate message</text>
 
-          {/* Bounded channel */}
           <line x1="146" y1="97" x2="274" y2="97" stroke={cobalt} strokeWidth="1.5" strokeDasharray="4 3" />
           <rect x="166" y="70" width="88" height="54" fill="#F7F7F2" stroke={cobalt} strokeWidth="1.25" />
           <text x="176" y="90" fill={cobalt} fontSize="8.5" fontFamily="IBM Plex Mono, monospace">&lt;= 2,048 B</text>
           <text x="176" y="105" fill="#17191B" fontSize="9.5" fontFamily="IBM Plex Mono, monospace">5-field message</text>
           <text x="176" y="118" fill="#656A67" fontSize="8" fontFamily="IBM Plex Mono, monospace">strict limit</text>
 
-          {/* Fixer node */}
           <rect x="274" y="36" width="128" height="122" fill="#F7F7F2" stroke={accent} strokeWidth="1.2" />
           <text x="284" y="56" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">ISOLATED REPAIR</text>
           <text x="284" y="76" fill="#17191B" fontSize="13.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">Fixer</text>
@@ -169,7 +155,6 @@ export function ProjectArtwork({
           <text x="284" y="126" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">hidden tests</text>
           <text x="284" y="144" fontSize="9" fill={cobalt} fontFamily="IBM Plex Mono, monospace">10/12 vs 9/12</text>
 
-          {/* Verification return path */}
           <path d="M 338 158 L 338 190 L 82 190 L 82 158" stroke="#656A67" strokeWidth="1" strokeDasharray="2 3" />
           <text x="138" y="184" fill="#656A67" fontSize="9" fontFamily="IBM Plex Mono, monospace">INDEPENDENT REPAIR TESTS</text>
         </svg>
@@ -181,13 +166,11 @@ export function ProjectArtwork({
           <text x="36" y="20" fill="#656A67" fontSize="8.5" fontFamily="IBM Plex Mono, monospace">
             TOKEN SEQUENCE · FIXED-SIZE MEMORY STATE
           </text>
-          {/* Stride steps */}
           {[0, 1, 2, 3].map((step) => {
             const x = 36 + step * 94;
             const highlight = step === 2 || (isActive && step === 3);
             return (
               <g key={step}>
-                {/* State cell */}
                 <rect
                   x={x}
                   y="74"
@@ -204,13 +187,11 @@ export function ProjectArtwork({
                   State
                 </text>
 
-                {/* Input stride arrow */}
                 <line x1={x + 29} y1="168" x2={x + 29} y2="132" stroke="#656A67" strokeWidth="1" />
                 <text x={x + 29} y="186" textAnchor="middle" fill="#656A67" fontSize="13" fontFamily="math, Cambria Math, serif">
                   <tspan fontStyle="italic">c</tspan><tspan baselineShift="sub" fontSize="70%">{step}</tspan>
                 </text>
 
-                {/* Read-before-write ring arc */}
                 <path
                   d={`M ${x + 29} 74 C ${x + 29} 44, ${x + 56} 44, ${x + 56} 74`}
                   stroke={highlight ? cobalt : '#DCDDD5'}
@@ -220,7 +201,6 @@ export function ProjectArtwork({
                   {step === 0 ? 'retain' : 'update'}
                 </text>
 
-                {/* Horizontal SSM recurrence */}
                 {step < 3 && (
                   <line
                     x1={x + 58}
@@ -245,13 +225,11 @@ export function ProjectArtwork({
             WAYLAND LAYER-SHELL · VULKAN / WGSL (DAMAGE-ONLY)
           </text>
 
-          {/* Top-center morphing Island */}
           <rect x="74" y="46" width="212" height="32" rx="16" fill="#EFEFE8" stroke={cobalt} strokeWidth="1.3" />
           <text x="90" y="66" fill="#17191B" fontSize="9.5" fontFamily="IBM Plex Mono, monospace">
             ISLAND: Rest | Split | Peek | Exp
           </text>
 
-          {/* Lower subsystem cards */}
           <rect x="36" y="92" width="90" height="54" fill="#F7F7F2" stroke="#17191B" />
           <text x="44" y="110" fill={cobalt} fontSize="8.5" fontFamily="IBM Plex Mono, monospace">ADAPTIVE UI</text>
           <text x="44" y="128" fill="#17191B" fontSize="9.5" fontFamily="Instrument Sans, sans-serif" fontWeight="600">Media &amp; Dock</text>
@@ -269,7 +247,6 @@ export function ProjectArtwork({
     case 'khmer-asr':
       return (
         <svg viewBox="0 0 360 180" className={`w-full h-auto ${className}`} fill="none" aria-hidden="true">
-          {/* Acoustic waveform bars */}
           {[28, 52, 78, 46, 92, 64, 38, 72, 86, 42, 60].map((h, idx) => (
             <rect
               key={idx}

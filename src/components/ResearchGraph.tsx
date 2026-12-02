@@ -164,10 +164,8 @@ export function ResearchGraph() {
 
   return (
     <div className="mt-8">
-      {/* Responsive Hierarchy Controls + Mode Switcher */}
       <div className="border-b border-[#DCDDD5] pb-5 space-y-4">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-          {/* Primary Disciplines Row */}
           <div className="min-w-0">
             <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67] mb-2">
               Primary Categories
@@ -205,7 +203,6 @@ export function ResearchGraph() {
             </div>
           </div>
 
-          {/* Diagram / Index List Toggle */}
           <div
             className="flex items-center gap-1 self-start md:self-end border border-[#DCDDD5] p-0.5 shrink-0"
             role="group"
@@ -215,7 +212,7 @@ export function ResearchGraph() {
               type="button"
               aria-pressed={viewMode === 'diagram'}
               onClick={() => setViewMode('diagram')}
-              className={`px-2.5 py-1 font-mono text-xs uppercase tracking-[0.06em] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
+              className={`min-h-[44px] px-2.5 py-1 font-mono text-xs uppercase tracking-[0.06em] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
                 viewMode === 'diagram'
                   ? 'bg-[#17191B] text-[#F7F7F2]'
                   : 'text-[#656A67] hover:text-[#17191B]'
@@ -227,7 +224,7 @@ export function ResearchGraph() {
               type="button"
               aria-pressed={viewMode === 'list'}
               onClick={() => setViewMode('list')}
-              className={`px-2.5 py-1 font-mono text-xs uppercase tracking-[0.06em] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
+              className={`min-h-[44px] px-2.5 py-1 font-mono text-xs uppercase tracking-[0.06em] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
                 viewMode === 'list'
                   ? 'bg-[#17191B] text-[#F7F7F2]'
                   : 'text-[#656A67] hover:text-[#17191B]'
@@ -238,7 +235,6 @@ export function ResearchGraph() {
           </div>
         </div>
 
-        {/* Specific Domains Horizontally Scrollable Compact Selector */}
         <div>
           <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67] mb-2">
             Specific Research Domains
@@ -275,7 +271,6 @@ export function ResearchGraph() {
         </div>
       </div>
 
-      {/* Main Content Area: Synchronized Diagram or Index List + Content-Driven Detail Panel */}
       <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
         <div className="min-w-0 lg:col-span-8">
           {viewMode === 'list' ? (
@@ -294,7 +289,7 @@ export function ResearchGraph() {
                     <div
                       key={disc.id}
                       className={`p-4 sm:p-5 transition-opacity duration-200 ${
-                        isDiscHighlighted ? 'opacity-100' : 'opacity-45'
+                        isDiscHighlighted ? 'opacity-100' : 'opacity-70'
                       }`}
                     >
                       <div className="flex flex-wrap items-baseline justify-between gap-2 pb-3 border-b border-[#DCDDD5]/70">
@@ -329,7 +324,7 @@ export function ResearchGraph() {
                             <div
                               key={domain.id}
                               className={`py-3 first:pt-1 last:pb-0 grid grid-cols-1 gap-3 md:grid-cols-12 transition-opacity duration-200 ${
-                                isDomainActive ? 'opacity-100' : 'opacity-45'
+                                isDomainActive ? 'opacity-100' : 'opacity-70'
                               }`}
                             >
                               <div className="md:col-span-5">
@@ -392,7 +387,7 @@ export function ResearchGraph() {
                                           <a
                                             href={project.repositoryUrl}
                                             target="_blank"
-                                            rel="noreferrer"
+                                            rel="noopener noreferrer"
                                             className="font-mono text-xs text-[#656A67] hover:text-[#17191B]"
                                           >
                                             GitHub
@@ -400,7 +395,7 @@ export function ResearchGraph() {
                                         )}
                                         <Link
                                           to={`/work/${project.slug}`}
-                                          className="inline-flex items-center gap-1 font-mono text-xs text-[#485BFF] hover:underline"
+                                          className="inline-flex items-center gap-1 font-mono text-xs text-[#3548D5] hover:underline"
                                         >
                                           <span>Case study</span>
                                           <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
@@ -421,7 +416,6 @@ export function ResearchGraph() {
             </div>
           ) : (
             <>
-              {/* Desktop & Tablet 3-Column SVG Diagram */}
               <div className="hidden md:block overflow-x-auto border border-[#DCDDD5] bg-[#F7F7F2] diagram-grid-bg p-4 sm:p-5" tabIndex={0} role="region" aria-label="Scrollable research diagram; use Index List for a text alternative">
                 <svg
                   viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
@@ -429,7 +423,6 @@ export function ResearchGraph() {
                   role="img"
                   aria-label={statusSummary}
                 >
-                  {/* Subtle vertical architectural guide lines */}
                   <g pointerEvents="none">
                     <line x1="204" y1="48" x2="204" y2={SVG_HEIGHT - 22} stroke="#DCDDD5" strokeWidth="0.75" />
                     <line x1="300" y1="48" x2="300" y2={SVG_HEIGHT - 22} stroke="#DCDDD5" strokeWidth="0.75" />
@@ -437,7 +430,6 @@ export function ResearchGraph() {
                     <line x1="590" y1="48" x2="590" y2={SVG_HEIGHT - 22} stroke="#DCDDD5" strokeWidth="0.75" />
                     <line x1="24" y1="44" x2="776" y2="44" stroke="#DCDDD5" strokeWidth="1" />
 
-                    {/* Column headers */}
                     <text
                       x="24"
                       y="30"
@@ -470,7 +462,7 @@ export function ResearchGraph() {
                     </text>
                   </g>
 
-                  {/* Left Corridor Curves: Domain -> Project (Never cross boxes) */}
+                  {/* Corridor Bezier curves avoid crossing node boxes. */}
                   <g pointerEvents="none">
                     {researchEdges.map((edge) => {
                       const dPos = DOMAIN_POSITIONS[edge.from];
@@ -505,7 +497,6 @@ export function ResearchGraph() {
                     })}
                   </g>
 
-                  {/* Right Corridor Curves: Project -> Discipline (Never cross boxes) */}
                   <g pointerEvents="none">
                     {orderedProjects.flatMap((project) =>
                       project.disciplines.map((discId) => {
@@ -542,7 +533,6 @@ export function ResearchGraph() {
                     )}
                   </g>
 
-                  {/* Column 1 Nodes: Specific Research Domains */}
                   {researchDomains.map((domain) => {
                     const pos = DOMAIN_POSITIONS[domain.id];
                     const isPrimary =
@@ -554,14 +544,14 @@ export function ResearchGraph() {
                       <g
                         key={domain.id}
                         transform={`translate(${pos.x}, ${pos.y - DOMAIN_BOX_H / 2})`}
-                        className="cursor-pointer outline-none"
+                        className="cursor-pointer"
                         role="button"
                         tabIndex={0}
                         aria-pressed={isPrimary}
                         aria-label={`Select domain ${domain.label}`}
                         pointerEvents="all"
                         style={{
-                          opacity: isActive ? 1 : 0.35,
+                          opacity: isActive || isFocused ? 1 : 0.4,
                           transition: 'opacity 180ms ease',
                         }}
                         onMouseEnter={() => setHoveredKey(`domain:${domain.id}`)}
@@ -584,7 +574,7 @@ export function ResearchGraph() {
                             height={DOMAIN_BOX_H + 6}
                             fill="none"
                             stroke="#485BFF"
-                            strokeWidth="1.5"
+                            strokeWidth="2"
                             pointerEvents="none"
                           />
                         )}
@@ -621,7 +611,6 @@ export function ResearchGraph() {
                     );
                   })}
 
-                  {/* Column 2 Nodes: Project Implementations */}
                   {orderedProjects.map((project) => {
                     const pos = PROJECT_POSITIONS[project.slug];
                     if (!pos) return null;
@@ -634,14 +623,14 @@ export function ResearchGraph() {
                       <g
                         key={project.slug}
                         transform={`translate(${pos.x}, ${pos.y - PROJECT_BOX_H / 2})`}
-                        className="cursor-pointer outline-none"
+                        className="cursor-pointer"
                         role="button"
                         tabIndex={0}
                         aria-pressed={isPrimary}
                         aria-label={`Select project ${project.title}`}
                         pointerEvents="all"
                         style={{
-                          opacity: isActive ? 1 : 0.35,
+                          opacity: isActive || isFocused ? 1 : 0.4,
                           transition: 'opacity 180ms ease',
                         }}
                         onMouseEnter={() => setHoveredKey(`project:${project.slug}`)}
@@ -664,7 +653,7 @@ export function ResearchGraph() {
                             height={PROJECT_BOX_H + 6}
                             fill="none"
                             stroke="#485BFF"
-                            strokeWidth="1.5"
+                            strokeWidth="2"
                             pointerEvents="none"
                           />
                         )}
@@ -720,7 +709,6 @@ export function ResearchGraph() {
                     );
                   })}
 
-                  {/* Column 3 Nodes: Primary Disciplines */}
                   {researchDisciplines.map((disc) => {
                     const pos = DISCIPLINE_POSITIONS[disc.id];
                     const isPrimary =
@@ -733,14 +721,14 @@ export function ResearchGraph() {
                       <g
                         key={disc.id}
                         transform={`translate(${pos.x}, ${pos.y - DISCIPLINE_BOX_H / 2})`}
-                        className="cursor-pointer outline-none"
+                        className="cursor-pointer"
                         role="button"
                         tabIndex={0}
                         aria-pressed={isPrimary}
                         aria-label={`Select discipline ${disc.label}`}
                         pointerEvents="all"
                         style={{
-                          opacity: isActive ? 1 : 0.35,
+                          opacity: isActive || isFocused ? 1 : 0.4,
                           transition: 'opacity 180ms ease',
                         }}
                         onMouseEnter={() => setHoveredKey(`discipline:${disc.id}`)}
@@ -763,7 +751,7 @@ export function ResearchGraph() {
                             height={DISCIPLINE_BOX_H + 6}
                             fill="none"
                             stroke="#485BFF"
-                            strokeWidth="1.5"
+                            strokeWidth="2"
                             pointerEvents="none"
                           />
                         )}
@@ -813,7 +801,6 @@ export function ResearchGraph() {
                 </svg>
               </div>
 
-              {/* Mobile Accessible Interactive Node Map (Zero horizontal overlap or label clipping) */}
               <div className="md:hidden border border-[#DCDDD5] bg-[#F7F7F2] p-4 space-y-5">
                 <div>
                   <span className="block font-mono text-xs uppercase tracking-[0.08em] text-[#656A67] mb-2">
@@ -829,12 +816,12 @@ export function ResearchGraph() {
                           key={domain.id}
                           type="button"
                           onClick={() => setSelection({ kind: 'domain', id: domain.id })}
-                          className={`border px-2.5 py-2 text-left font-mono text-xs leading-snug transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
+                          className={`min-h-[44px] border px-2.5 py-2 text-left font-mono text-xs leading-snug transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
                             isPrimary
                               ? 'border-[#485BFF] bg-[#485BFF] text-[#F7F7F2]'
                               : isActive
                                 ? 'border-[#485BFF] bg-[#EFEFE8]/60 text-[#17191B]'
-                                : 'border-[#DCDDD5] bg-[#F7F7F2] text-[#656A67] opacity-45'
+                                : 'border-[#DCDDD5] bg-[#F7F7F2] text-[#656A67] opacity-70'
                           }`}
                         >
                           {domain.shortLabel}
@@ -860,12 +847,12 @@ export function ResearchGraph() {
                           onClick={() =>
                             setSelection({ kind: 'project', slug: project.slug })
                           }
-                          className={`border px-3 py-2 text-left transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
+                          className={`min-h-[44px] border px-3 py-2 text-left transition-all cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#485BFF] ${
                             isPrimary
                               ? 'border-[#485BFF] bg-[#485BFF] text-[#F7F7F2]'
                               : isActive
                                 ? 'border-[#17191B] bg-[#17191B] text-[#F7F7F2]'
-                                : 'border-[#DCDDD5] bg-[#F7F7F2] text-[#656A67] opacity-45'
+                                : 'border-[#DCDDD5] bg-[#F7F7F2] text-[#656A67] opacity-70'
                           }`}
                         >
                           <span className="block font-mono text-xs opacity-80">
@@ -884,7 +871,6 @@ export function ResearchGraph() {
           )}
         </div>
 
-        {/* Content-Driven Right Inspector Panel */}
         <aside
           aria-live="polite"
           className="lg:col-span-4 border border-[#DCDDD5] bg-[#F7F7F2] p-5 sm:p-6"
@@ -967,7 +953,7 @@ export function ResearchGraph() {
                           <a
                             href={project.repositoryUrl}
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 font-mono text-xs text-[#656A67] hover:text-[#17191B]"
                           >
                             <span>{project.repositoryNote || 'GitHub'}</span>
@@ -1018,7 +1004,7 @@ export function ResearchGraph() {
                   <a
                     href={selectedProjectObj.repositoryUrl}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 border border-[#DCDDD5] px-3 py-2 font-mono text-xs text-[#17191B] hover:border-[#17191B] transition-colors"
                   >
                     <span>{selectedProjectObj.repositoryNote || 'GitHub'}</span>
@@ -1154,7 +1140,7 @@ export function ResearchGraph() {
                           <a
                             href={project.repositoryUrl}
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                             className="inline-flex items-center gap-1 font-mono text-xs text-[#656A67] hover:text-[#17191B]"
                           >
                             <span>{project.repositoryNote || 'GitHub'}</span>

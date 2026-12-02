@@ -45,7 +45,7 @@ function CodeBlock({
           type="button"
           onClick={handleCopy}
           aria-label="Copy code snippet"
-          className="inline-flex items-center gap-1.5 font-mono text-xs text-[#656A67] hover:text-[#17191B] cursor-pointer"
+          className="inline-flex min-h-[44px] items-center gap-1.5 px-2 font-mono text-xs text-[#656A67] hover:text-[#17191B] cursor-pointer"
         >
           {copied ? (
             <>
@@ -103,7 +103,6 @@ export function NoteArticlePage() {
 
       <article className="pt-10 pb-20 md:pt-16 md:pb-28">
         <EditorialContainer>
-          {/* Breadcrumb */}
           <div className="border-b border-[#DCDDD5] pb-5 flex flex-wrap items-center justify-between gap-4">
             <Link
               to="/notes"
@@ -122,7 +121,6 @@ export function NoteArticlePage() {
             </div>
           </div>
 
-          {/* Article Header */}
           <header className="mt-10 md:mt-14 border-b border-[#DCDDD5] pb-10">
             <p className="font-mono text-xs uppercase tracking-[0.1em] text-[#485BFF]">
               {note.category}
@@ -135,7 +133,6 @@ export function NoteArticlePage() {
             </p>
           </header>
 
-          {/* Reading Layout + Sticky TOC */}
           <div className="mt-12 grid grid-cols-1 gap-12 lg:grid-cols-12">
             <aside className="lg:col-span-3">
               <div className="lg:sticky lg:top-24 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto lg:pr-3 space-y-8">
@@ -355,7 +352,6 @@ export function NoteArticlePage() {
                   }
                 })}
 
-                {/* Footnotes */}
                 {note.footnotes.length > 0 && (
                   <section className="mt-14 border-t border-[#DCDDD5] pt-6">
                     <h2 className="font-mono text-xs uppercase tracking-[0.1em] text-[#656A67]">
@@ -372,7 +368,7 @@ export function NoteArticlePage() {
                           <div className="min-w-0">
                             <p className="article-prose">{fn.text}</p>
                             {fn.url && (
-                              <a href={fn.url} target="_blank" rel="noreferrer" className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-[#3548D5] underline underline-offset-2">
+                              <a href={fn.url} target="_blank" rel="noopener noreferrer" className="mt-1 inline-flex items-center gap-1 text-sm font-medium text-[#3548D5] underline underline-offset-2">
                                 View public source <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                               </a>
                             )}

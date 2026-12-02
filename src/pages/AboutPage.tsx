@@ -15,7 +15,6 @@ export function AboutPage() {
 
       <article className="pt-12 pb-20 md:pt-20 md:pb-28">
         <EditorialContainer>
-          {/* Monumental Intro */}
           <header className="border-b border-[#DCDDD5] pb-12 md:pb-16">
             <p className="font-mono text-xs uppercase tracking-[0.12em] text-[#656A67]">
               04 / ABOUT &amp; RESEARCH
@@ -28,7 +27,6 @@ export function AboutPage() {
             </p>
           </header>
 
-          {/* What I explore */}
           <section className="py-14 md:py-20 border-b border-[#DCDDD5]">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
@@ -58,7 +56,6 @@ export function AboutPage() {
             </div>
           </section>
 
-          {/* Selected Experience and Background (Editable Structure) */}
           <section id="background" className="scroll-mt-24 py-14 md:py-20 border-b border-[#DCDDD5]">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
@@ -68,15 +65,6 @@ export function AboutPage() {
                 <p className="article-prose mt-3 text-sm leading-[1.6] text-[#656A67]">
                   {aboutData.backgroundIntro}
                 </p>
-                {/*<a
-                  href="/Kosal_Seng_Resume.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-5 inline-flex min-h-[44px] items-center gap-1.5 border border-[#17191B] px-4 py-2.5 font-mono text-xs text-[#17191B] hover:border-[#485BFF] hover:text-[#485BFF] transition-colors"
-                >
-                  <span>Résumé (PDF)</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>*/}
               </div>
 
               <div className="lg:col-span-8 divide-y divide-[#DCDDD5] border-t border-b border-[#DCDDD5]">
@@ -102,7 +90,6 @@ export function AboutPage() {
             </div>
           </section>
 
-          {/* Tools and Capabilities */}
           <section className="py-14 md:py-20 border-b border-[#DCDDD5]">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
@@ -131,7 +118,6 @@ export function AboutPage() {
             </div>
           </section>
 
-          {/* Direct Contact */}
           <section className="pt-14 md:pt-20">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
               <div className="lg:col-span-4">
@@ -151,7 +137,7 @@ export function AboutPage() {
                   <a
                     href={siteConfig.links.telegram.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 font-sans text-base font-semibold text-[#17191B] hover:text-[#485BFF]"
                   >
                     <span>Telegram ({siteConfig.links.telegram.handle})</span>
@@ -162,7 +148,7 @@ export function AboutPage() {
                   <a
                     href={siteConfig.links.x.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 font-sans text-base font-semibold text-[#17191B] hover:text-[#485BFF]"
                   >
                     <span>X ({siteConfig.links.x.handle})</span>
@@ -172,7 +158,7 @@ export function AboutPage() {
                 <a
                   href={siteConfig.links.githubPrimary}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 font-sans text-base font-semibold text-[#17191B] hover:text-[#485BFF]"
                 >
                   <span>GitHub (0x1d1e)</span>
@@ -182,7 +168,7 @@ export function AboutPage() {
                   <a
                     href={siteConfig.links.githubSecondary}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 font-sans text-base font-semibold text-[#17191B] hover:text-[#485BFF]"
                   >
                     <span>GitHub (LazyGreed)</span>

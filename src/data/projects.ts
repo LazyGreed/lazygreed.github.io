@@ -150,7 +150,7 @@ const foundationalProjects: Project[] = [
       ]
     },
     "repositoryUrl": "https://github.com/0x1d1e/ocr-foundry",
-    "repositoryNote": "Explore public source"
+    "repositoryNote": "View source on GitHub"
   },
   {
     "slug": "murmur",
@@ -344,7 +344,7 @@ const foundationalProjects: Project[] = [
       ]
     },
     "repositoryUrl": "https://github.com/0x1d1e/kanade",
-    "repositoryNote": "Explore public source"
+    "repositoryNote": "View source on GitHub"
   },
   {
     "slug": "khmer-asr",

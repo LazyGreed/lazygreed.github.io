@@ -34,7 +34,6 @@ export function HeroStatement() {
       className="relative border-b border-[#DCDDD5] pt-10 pb-14 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24"
     >
       <EditorialContainer>
-        {/* Top metadata row */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
@@ -52,7 +51,6 @@ export function HeroStatement() {
           </nav>
         </motion.div>
 
-        {/* Monumental Statement + Negative Space Diagram */}
         <div className="mt-10 md:mt-14 lg:mt-16 grid grid-cols-1 lg:grid-cols-12 lg:items-end gap-8">
           <div className="lg:col-span-8">
             <h1 className="font-sans font-bold tracking-[-0.045em] text-[#17191B] text-[clamp(2.5rem,8.4vw,8.1rem)] leading-[0.91] select-text">
@@ -105,7 +103,6 @@ export function HeroStatement() {
           </motion.div>
         </div>
 
-        {/* Supporting introduction and scroll cue */}
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
@@ -120,7 +117,7 @@ export function HeroStatement() {
             <a href="#field-notes" className="inline-flex min-h-[44px] items-center font-mono text-xs uppercase text-[#17191B] underline decoration-[#485BFF] underline-offset-4 hover:text-[#485BFF]">Research notes</a>
             <a
               href="#selected-work"
-              className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#656A67] transition-colors hover:text-[#485BFF]"
+              className="group inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#656A67] transition-colors hover:text-[#485BFF]"
             >
               <span>Selected Work</span>
               <ArrowDown

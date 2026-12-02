@@ -13,13 +13,10 @@ export function SiteFooter() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
     } catch {
-      // Fallback: focus remains on mailto link cleanly without window.alert
+      // Keep focus on the mailto link if clipboard access is denied.
       setCopied(false);
     }
   };
-
-  const isInternalResume =
-    siteConfig.links.resumeUrl && siteConfig.links.resumeUrl.startsWith('/');
 
   return (
     <footer className="mt-24 md:mt-36 border-t border-[#DCDDD5] bg-[#F7F7F2]">
@@ -54,7 +51,7 @@ export function SiteFooter() {
                     type="button"
                     onClick={handleCopyEmail}
                     aria-label="Copy email address"
-                    className="inline-flex items-center gap-1.5 border border-[#DCDDD5] px-2.5 py-1 font-mono text-xs text-[#656A67] transition-colors hover:border-[#17191B] hover:text-[#17191B] cursor-pointer"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 border border-[#DCDDD5] px-3 font-mono text-xs text-[#656A67] transition-colors hover:border-[#17191B] hover:text-[#17191B] cursor-pointer"
                   >
                     {copied ? (
                       <>
@@ -81,7 +78,7 @@ export function SiteFooter() {
                       <a
                         href={siteConfig.links.telegram.url}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="group inline-flex items-center gap-1 text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
                       >
                         <span>Telegram: {siteConfig.links.telegram.handle}</span>
@@ -92,7 +89,7 @@ export function SiteFooter() {
                       <a
                         href={siteConfig.links.x.url}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="group inline-flex items-center gap-1 text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
                       >
                         <span>X: {siteConfig.links.x.handle}</span>
@@ -112,7 +109,7 @@ export function SiteFooter() {
                     <a
                       href={siteConfig.links.githubPrimary}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="noopener noreferrer"
                       className="group inline-flex items-center gap-1 text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
                     >
                       <span>GitHub (0x1d1e)</span>
@@ -122,7 +119,7 @@ export function SiteFooter() {
                       <a
                         href={siteConfig.links.githubSecondary}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="group inline-flex items-center gap-1 text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
                       >
                         <span>GitHub (LazyGreed)</span>
@@ -134,14 +131,14 @@ export function SiteFooter() {
 
                 <div>
                   <span className="block font-mono text-xs uppercase tracking-[0.1em] text-[#656A67]">
-                    Profile & CV
+                    Profile
                   </span>
                   <div className="mt-2 flex flex-col gap-1.5">
                     {siteConfig.links.linkedin ? (
                       <a
                         href={siteConfig.links.linkedin}
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="group inline-flex items-center gap-1 text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
                       >
                         <span>LinkedIn</span>
@@ -155,26 +152,6 @@ export function SiteFooter() {
                         <span>Research Profile</span>
                       </Link>
                     )}
-
-                    {siteConfig.links.resumeUrl &&
-                      (isInternalResume ? (
-                        <Link
-                          to={siteConfig.links.resumeUrl}
-                          className="inline-flex items-center gap-1 text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
-                        >
-                          <span>Résumé & Background</span>
-                        </Link>
-                      ) : (
-                        <a
-                          href={siteConfig.links.resumeUrl}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="group inline-flex items-center gap-1 text-sm font-medium text-[#17191B] hover:text-[#485BFF]"
-                        >
-                          <span>Résumé</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 text-[#656A67] group-hover:text-[#485BFF]" aria-hidden="true" />
-                        </a>
-                      ))}
                   </div>
                 </div>
               </div>
@@ -187,10 +164,10 @@ export function SiteFooter() {
             {siteConfig.colophon}
           </p>
           <div className="flex items-center gap-5 font-mono text-xs text-[#656A67]">
-            <Link to="/" className="hover:text-[#17191B]">Index</Link>
-            <Link to="/work" className="hover:text-[#17191B]">Work</Link>
-            <Link to="/notes" className="hover:text-[#17191B]">Notes</Link>
-            <Link to="/about" className="hover:text-[#17191B]">About</Link>
+            <Link to="/" className="inline-flex min-h-[44px] items-center hover:text-[#17191B]">Index</Link>
+            <Link to="/work" className="inline-flex min-h-[44px] items-center hover:text-[#17191B]">Work</Link>
+            <Link to="/notes" className="inline-flex min-h-[44px] items-center hover:text-[#17191B]">Notes</Link>
+            <Link to="/about" className="inline-flex min-h-[44px] items-center hover:text-[#17191B]">About</Link>
           </div>
         </div>
       </EditorialContainer>

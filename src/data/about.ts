@@ -3,7 +3,6 @@ import type { AboutData } from '../types/portfolio';
 export const aboutData: AboutData = {
   "headline": "Building AI that earns its place in the real world.",
   "intro": "I am a machine learning engineer working at the Fintech Center of Cambodia’s Financial Services Authority. I build systems that help computers understand Khmer documents, investigate how smaller models learn and remember, and develop AI-agent workflows that can be checked rather than simply trusted. My work connects the research question, the experiment, the model and the application that people eventually use.",
-  "previewCopy": "I build practical machine-learning systems and investigate the ideas behind them. My focus is making AI useful on ordinary hardware, supporting Khmer and other underrepresented languages, and measuring what actually works.",
   "explorationAreas": [
     {
       "title": "Teaching computers to read documents",

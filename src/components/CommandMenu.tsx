@@ -15,6 +15,7 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
   const activeOptionRef = useRef<HTMLButtonElement>(null);
 
@@ -60,6 +61,25 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
       if (e.key === 'Escape') {
         e.preventDefault();
         onClose();
+      } else if (e.key === 'Tab' && dialogRef.current) {
+        const focusable = Array.from(
+          dialogRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]):not([tabindex="-1"]), input:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        if (focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const currentIndex = focusable.indexOf(document.activeElement as HTMLElement);
+        if (e.shiftKey) {
+          if (currentIndex <= 0) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (currentIndex === -1 || currentIndex === focusable.length - 1) {
+          e.preventDefault();
+          first.focus();
+        }
       } else if (e.key === 'ArrowDown' && e.target === inputRef.current) {
         e.preventDefault();
         setSelectedIndex((prev) => (results.length > 0 ? (prev + 1) % results.length : 0));
@@ -84,6 +104,7 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label="Command navigation menu"
@@ -117,7 +138,7 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
             type="button"
             onClick={onClose}
             aria-label="Close command menu"
-            className="inline-flex h-8 w-8 items-center justify-center text-[#656A67] hover:text-[#17191B] cursor-pointer"
+            className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center text-[#656A67] hover:text-[#17191B] cursor-pointer"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -152,7 +173,7 @@ export function CommandMenu({ isOpen, onClose }: CommandMenuProps) {
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#485BFF]">
+                      <span className="font-mono text-xs uppercase tracking-[0.08em] text-[#3548D5]">
                         {item.group}
                       </span>
                       <span className="text-sm font-medium text-[#17191B] truncate">

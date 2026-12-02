@@ -21,7 +21,6 @@ export function NoteInlineDiagram({
     >
       {kind === 'ocr-pipeline' && (
         <svg viewBox="0 0 560 170" className="w-full h-auto" role="img" aria-label="Comparison of Latin vs Khmer vertical bounding envelopes">
-          {/* Latin box */}
           <rect x="24" y="34" width="220" height="96" fill="#EFEFE8" stroke="#DCDDD5" />
           <text x="36" y="54" fill="#656A67" fontSize="10" fontFamily="IBM Plex Mono, monospace">LATIN ENVELOPE</text>
           <rect x="44" y="74" width="168" height="28" fill="none" stroke="#17191B" strokeWidth="1.2" />
@@ -29,7 +28,6 @@ export function NoteInlineDiagram({
             Reading order sample
           </text>
 
-          {/* Khmer stacked box */}
           <rect x="276" y="34" width="260" height="96" fill="#EFEFE8" stroke="#DCDDD5" />
           <text x="288" y="54" fill="#485BFF" fontSize="10" fontFamily="IBM Plex Mono, monospace">KHMER · STACKED MARKS</text>
           <rect x="294" y="64" width="222" height="48" fill="none" stroke="#485BFF" strokeWidth="1.4" />

@@ -2,10 +2,7 @@ import { createElement } from 'react';
 import type { ReactElement } from 'react';
 import type { MathExpression } from '../types/portfolio';
 
-/**
- * Native MathML: React creates elements in the MathML namespace beneath <math>.
- * Use explicit nodes, never raw HTML or a runtime parser of arbitrary text.
- */
+// Build explicit MathML elements instead of injecting raw HTML or parsing text.
 function renderExpression(expression: MathExpression, key: number): ReactElement {
   const [tag, ...children] = expression;
   const props = tag === 'mspace' ? { key, width: '1em' } : tag === 'mover' ? { key, accent: 'true' } : { key };

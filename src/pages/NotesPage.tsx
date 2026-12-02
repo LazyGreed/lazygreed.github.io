@@ -40,7 +40,6 @@ export function NotesPage() {
             </p>
           </div>
 
-          {/* Category filter */}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-b border-[#DCDDD5] pb-6">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter notes by category">
               <button
@@ -80,48 +79,65 @@ export function NotesPage() {
             </span>
           </div>
 
-          {/* Publication-style Index */}
-          <div className="divide-y divide-[#DCDDD5]">
-            {visibleNotes.map((note) => {
-              const minutes = estimateReadingMinutes(note.blocks);
-              return (
-                <article key={note.slug} className="py-8 md:py-11">
-                  <Link
-                    to={`/notes/${note.slug}`}
-                    className="group grid grid-cols-1 gap-4 md:grid-cols-12 md:items-baseline"
-                  >
-                    <div className="md:col-span-3 space-y-1 font-mono text-xs text-[#656A67]">
-                      <div className="flex items-center gap-2">
-                        <span className="text-[#485BFF] font-medium">{note.index}</span>
-                        <span aria-hidden="true">·</span>
-                        <span>{note.dateLabel || note.statusNote}</span>
+          {visibleNotes.length === 0 ? (
+            <div className="border-b border-[#DCDDD5] py-14 text-center">
+              <p className="font-sans text-lg font-semibold text-[#17191B]">
+                No field notes match “{categoryFilter}”.
+              </p>
+              <p className="mt-2 text-sm text-[#656A67]">
+                This category filter currently has no entries. Reset to view all {fieldNotes.length} notes.
+              </p>
+              <button
+                type="button"
+                onClick={() => setCategoryFilter('all')}
+                className="mt-5 inline-flex min-h-[44px] items-center border border-[#17191B] px-4 py-2 font-mono text-xs text-[#17191B] hover:border-[#485BFF] hover:text-[#485BFF] transition-colors cursor-pointer"
+              >
+                Show all notes
+              </button>
+            </div>
+          ) : (
+            <div className="divide-y divide-[#DCDDD5]">
+              {visibleNotes.map((note) => {
+                const minutes = estimateReadingMinutes(note.blocks);
+                return (
+                  <article key={note.slug} className="py-8 md:py-11">
+                    <Link
+                      to={`/notes/${note.slug}`}
+                      className="group grid grid-cols-1 gap-4 md:grid-cols-12 md:items-baseline"
+                    >
+                      <div className="md:col-span-3 space-y-1 font-mono text-xs text-[#656A67]">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[#485BFF] font-medium">{note.index}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{note.dateLabel || note.statusNote}</span>
+                        </div>
+                        <div className="tabular-nums">{minutes} min read</div>
                       </div>
-                      <div className="tabular-nums">{minutes} min read</div>
-                    </div>
 
-                    <div className="md:col-span-6">
-                      <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#17191B] group-hover:text-[#485BFF] transition-colors">
-                        {note.title}
-                      </h2>
-                      <p className="article-prose mt-3 text-base leading-[1.6] text-[#656A67]">
-                        {note.summary}
-                      </p>
-                    </div>
+                      <div className="md:col-span-6">
+                        <h2 className="font-sans text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#17191B] group-hover:text-[#485BFF] transition-colors">
+                          {note.title}
+                        </h2>
+                        <p className="article-prose mt-3 text-base leading-[1.6] text-[#656A67]">
+                          {note.summary}
+                        </p>
+                      </div>
 
-                    <div className="md:col-span-3 flex items-center justify-between md:justify-end gap-3">
-                      <span className="font-mono text-xs text-[#656A67]">
-                        {note.category}
-                      </span>
-                      <ArrowUpRight
-                        className="h-4 w-4 shrink-0 text-[#656A67] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#485BFF]"
-                        aria-hidden="true"
-                      />
-                    </div>
-                  </Link>
-                </article>
-              );
-            })}
-          </div>
+                      <div className="md:col-span-3 flex items-center justify-between md:justify-end gap-3">
+                        <span className="font-mono text-xs text-[#656A67]">
+                          {note.category}
+                        </span>
+                        <ArrowUpRight
+                          className="h-4 w-4 shrink-0 text-[#656A67] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[#485BFF]"
+                          aria-hidden="true"
+                        />
+                      </div>
+                    </Link>
+                  </article>
+                );
+              })}
+            </div>
+          )}
         </EditorialContainer>
       </section>
     </>

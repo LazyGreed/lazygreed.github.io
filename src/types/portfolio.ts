@@ -20,28 +20,16 @@ export interface Discipline {
 }
 
 export interface SiteConfig {
-  /** Author or studio name displayed in colophon, bio, and metadata. */
-  name: string;
-  /** Concise typographic wordmark or initials displayed in the site header. */
   wordmark: string;
-  /** Role or subtitle for metadata and About intro. */
   role: string;
-  /** Optional location; leave empty string to omit. */
-  location: string;
-  /** Short biography used in previews and metadata. */
-  shortBio: string;
-  /** Contact email address (editable). */
   email: string;
-  /** Primary social & repository links (leave empty string to omit). */
   links: {
     githubPrimary: string;
     githubSecondary?: string;
     telegram?: { handle: string; url: string };
     x?: { handle: string; url: string };
     linkedin?: string;
-    resumeUrl?: string;
   };
-  /** Optional production domain for canonical URLs (leave empty if unconfigured). */
   productionDomain: string;
   seo: {
     titleTemplate: string;
@@ -185,7 +173,6 @@ export interface FieldNote {
   dateLabel?: string;
   statusNote: string;
   summary: string;
-  /** Visitor-first overview and definitions, optional for archival data. */
   keyTakeaways?: string[];
   terms?: { term: string; definition: string }[];
   relatedProjectSlugs: string[];
@@ -198,13 +185,11 @@ export interface ExperienceEntry {
   title: string;
   context: string;
   summary: string;
-  isEditablePlaceholder?: boolean;
 }
 
 export interface AboutData {
   headline: string;
   intro: string;
-  previewCopy: string;
   explorationAreas: {
     title: string;
     description: string;

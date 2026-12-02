@@ -138,7 +138,7 @@ export const additionalProjects: Project[] = [
       ]
     },
     "repositoryUrl": "https://github.com/LazyGreed/quintet",
-    "repositoryNote": "Explore public source",
+    "repositoryNote": "View source on GitHub",
     "featuredRank": 3
   },
   {
@@ -200,7 +200,7 @@ export const additionalProjects: Project[] = [
         {
           "label": "FinTech OCR case study",
           "url": "/work/fintech-ocr",
-          "note": "Explore the recognition and document-structure toolkit."
+          "note": "Inspect the recognition and document-structure toolkit."
         },
         {
           "label": "Evidence basis",
@@ -402,7 +402,7 @@ export const additionalProjects: Project[] = [
       ]
     },
     "repositoryUrl": "https://github.com/0x1d1e/agyva",
-    "repositoryNote": "Explore public source"
+    "repositoryNote": "View source on GitHub"
   },
   {
     "slug": "khmer-decision-lab",
@@ -467,6 +467,6 @@ export const additionalProjects: Project[] = [
       ]
     },
     "repositoryUrl": "https://github.com/0x1d1e/khmer-decision-lab",
-    "repositoryNote": "Explore public source"
+    "repositoryNote": "View source on GitHub"
   }
 ];

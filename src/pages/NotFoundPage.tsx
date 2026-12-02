@@ -15,7 +15,7 @@ export function NotFoundPage() {
           <h1 className="mt-4 font-sans text-4xl sm:text-6xl font-bold tracking-[-0.035em] text-[#17191B]">
             Entry not found.
           </h1>
-          <p className="mt-4 max-w-[52ch] text-base sm:text-lg text-[#737775]">
+          <p className="mt-4 max-w-[52ch] text-base sm:text-lg text-[#656A67]">
             The requested case study, field note, or route does not exist in this notebook index.
           </p>
           <div className="mt-8">

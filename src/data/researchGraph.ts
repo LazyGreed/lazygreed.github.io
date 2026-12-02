@@ -119,9 +119,6 @@ const DOMAIN_PROJECT_RELATION_NOTES: Record<string, string> = {
   "systems-engineering:agyva": "Protects local credentials and supports recovery."
 };
 
-/**
- * Derive graph edges directly from the explicit project-to-domain model in projects.ts.
- */
 export function buildResearchEdges(allProjects: Project[]): ResearchEdge[] {
   const edges: ResearchEdge[] = [];
   for (const project of allProjects) {
@@ -132,7 +129,7 @@ export function buildResearchEdges(allProjects: Project[]): ResearchEdge[] {
         toProjectSlug: project.slug,
         relation:
           DOMAIN_PROJECT_RELATION_NOTES[key] ??
-          `${project.category} — connected research domain`,
+          `${project.category}: connected research domain`,
       });
     }
   }
